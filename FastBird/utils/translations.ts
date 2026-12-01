@@ -1,0 +1,308 @@
+export const translations = {
+  tr: {
+    // Welcome Screen
+    welcome: 'FastBird\'e Hoş Geldiniz',
+    selectLanguage: 'Dil Seçin',
+    continue: 'Devam Et',
+    description: 'Hızlı ve güvenilir kurye hizmetleri',
+    login: 'Giriş Yap',
+    register: 'Üye Ol',
+    alreadyMember: 'Zaten üye misiniz?',
+    
+    // Home Screen
+    homeTitle: 'Ana Sayfa',
+    mostUsed: 'En Çok Kullanılanlar',
+    courierWarningTitle: 'Kuryelik Yapmak İçin Üyelik İşlemlerinizi Tamamlayınız',
+    courierWarningText: 'Kazanmaya Başlayınız, Tamamlanana kadar Kurye Talepleri Size Ulaşamayacaktır.',
+    dontShowAgain: 'Bir daha gösterme',
+    continueSetup: 'Devam Et',
+    quickActionDescription: 'Gideceğiniz yeri belirleyin ve talep yapın, en yakın hizmet aracına hemen ulaşın',
+    otherCourierOptions: 'Diğer Kurye Seçenekleri',
+    
+    // Courier Types
+    motorcycleDriver: 'Sürücülü Özel\nMotosiklet',
+    carDriver: 'Sürücülü Özel\nAraç',
+    vanDriver: 'Sürücülü Özel\nKamyonet',
+    livePassengers: 'Canlı misafirler de taşınır',
+    heavyLoads: 'Ağır yükler',
+    
+    // Registration & Login
+    createAccount: 'Hesap Oluştur',
+    fullName: 'Ad Soyad',
+    fullNameRequired: 'Ad soyad gerekli',
+    email: 'E-posta',
+    phone: 'Telefon Numarası',
+    phoneInvalid: 'Geçerli telefon numarası girin',
+    city: 'Şehir',
+    district: 'İlçe/Semt',
+    neighborhood: 'Mahalle',
+    password: 'Şifre',
+    confirmPassword: 'Şifre Tekrarı',
+    passwordsDoNotMatch: 'Şifreler eşleşmiyor',
+    save: 'Kaydet',
+    back: 'Geri',
+    welcomeBack: 'Tekrar hoş geldiniz',
+    dontHaveAccount: 'Hesabınız yok mu? Üye olun',
+    alreadyHaveAccount: 'Zaten hesabınız var mı? Giriş yapın',
+    invalidCredentials: 'Geçersiz e-posta veya şifre',
+    loginFailed: 'Giriş başarısız',
+    enterVerificationCode: 'Doğrulama kodunu girin',
+    verificationCode: 'Doğrulama Kodu',
+    
+    // Validation Errors
+    nameRequired: 'Ad soyad gerekli',
+    emailRequired: 'E-posta gerekli',
+    emailInvalid: 'Geçerli e-posta adresi girin',
+    phoneRequired: 'Telefon numarası gerekli',
+    passwordRequired: 'Şifre gerekli',
+    passwordTooShort: 'Şifre en az 6 karakter olmalı',
+    passwordMismatch: 'Şifreler eşleşmiyor',
+    cityRequired: 'Şehir gerekli',
+    districtRequired: 'İlçe/Semt gerekli',
+    neighborhoodRequired: 'Mahalle gerekli',
+    
+    // Phone Verification
+    phoneVerification: 'Telefon Doğrulama',
+    verificationCodeSent: 'numarasına gönderilen 6 haneli kodu girin',
+    verify: 'Doğrula',
+    verificationError: 'Lütfen 6 haneli doğrulama kodunu girin.',
+    accountCreated: 'Hesabınız oluşturuldu!',
+    error: 'Hata',
+    success: 'Başarılı',
+    verificationCodeSent: 'Doğrulama kodu gönderildi',
+    invalidVerificationCode: 'Geçersiz doğrulama kodu',
+    registrationFailed: 'Kayıt başarısız',
+  },
+  
+  en: {
+    // Welcome Screen
+    welcome: 'Welcome to FastBird',
+    selectLanguage: 'Select Language',
+    continue: 'Continue',
+    description: 'Fast and reliable courier services',
+    login: 'Login',
+    register: 'Register',
+    alreadyMember: 'Already a member?',
+    
+    // Home Screen
+    homeTitle: 'Home',
+    mostUsed: 'Most Used',
+    courierWarningTitle: 'Complete Your Membership to Start Courier Work',
+    courierWarningText: 'Start Earning, Courier Requests Won\'t Reach You Until Completed.',
+    dontShowAgain: 'Don\'t show again',
+    continueSetup: 'Continue',
+    quickActionDescription: 'Set your destination and make a request, reach the nearest service vehicle immediately',
+    otherCourierOptions: 'Other Courier Options',
+    
+    // Courier Types
+    motorcycleDriver: 'Private Motorcycle\nwith Driver',
+    carDriver: 'Private Car\nwith Driver',
+    vanDriver: 'Private Van\nwith Driver',
+    livePassengers: 'Live passengers also transported',
+    heavyLoads: 'Heavy loads',
+    
+    // Registration & Login
+    createAccount: 'Create Account',
+    fullName: 'Full Name',
+    fullNameRequired: 'Full name required',
+    email: 'Email',
+    phone: 'Phone Number',
+    phoneInvalid: 'Enter valid phone number',
+    city: 'City',
+    district: 'District',
+    neighborhood: 'Neighborhood',
+    password: 'Password',
+    confirmPassword: 'Confirm Password',
+    passwordsDoNotMatch: 'Passwords do not match',
+    save: 'Save',
+    back: 'Back',
+    welcomeBack: 'Welcome back',
+    dontHaveAccount: 'Don\'t have an account? Register',
+    alreadyHaveAccount: 'Already have an account? Login',
+    invalidCredentials: 'Invalid email or password',
+    loginFailed: 'Login failed',
+    enterVerificationCode: 'Enter verification code',
+    verificationCode: 'Verification Code',
+    
+    // Validation Errors
+    nameRequired: 'Full name required',
+    emailRequired: 'Email required',
+    emailInvalid: 'Enter valid email address',
+    phoneRequired: 'Phone number required',
+    passwordRequired: 'Password required',
+    passwordTooShort: 'Password must be at least 6 characters',
+    passwordMismatch: 'Passwords do not match',
+    cityRequired: 'City required',
+    districtRequired: 'District required',
+    neighborhoodRequired: 'Neighborhood required',
+    
+    // Phone Verification
+    phoneVerification: 'Phone Verification',
+    verificationCodeSent: 'Enter the 6-digit code sent to',
+    verify: 'Verify',
+    verificationError: 'Please enter the 6-digit verification code.',
+    accountCreated: 'Your account has been created!',
+    error: 'Error',
+    success: 'Success',
+    verificationCodeSent: 'Verification code sent',
+    invalidVerificationCode: 'Invalid verification code',
+    registrationFailed: 'Registration failed',
+  },
+  
+  ar: {
+    // Welcome Screen
+    welcome: 'مرحباً بك في FastBird',
+    selectLanguage: 'اختر اللغة',
+    continue: 'متابعة',
+    description: 'خدمات توصيل سريعة وموثوقة',
+    login: 'تسجيل الدخول',
+    register: 'إنشاء حساب',
+    alreadyMember: 'هل أنت عضو بالفعل؟',
+    
+    // Home Screen
+    homeTitle: 'الرئيسية',
+    mostUsed: 'الأكثر استخداماً',
+    courierWarningTitle: 'أكمل عضويتك لبدء العمل كساعي',
+    courierWarningText: 'ابدأ في الكسب، طلبات التوصيل لن تصلك حتى الانتهاء.',
+    dontShowAgain: 'لا تظهر مرة أخرى',
+    continueSetup: 'متابعة',
+    quickActionDescription: 'حدد وجهتك واطلب، اوصل لأقرب مركبة خدمة فوراً',
+    otherCourierOptions: 'خيارات ساعي أخرى',
+    
+    // Courier Types
+    motorcycleDriver: 'دراجة نارية خاصة\nمع سائق',
+    carDriver: 'سيارة خاصة\nمع سائق',
+    vanDriver: 'شاحنة صغيرة خاصة\nمع سائق',
+    livePassengers: 'نقل الركاب الأحياء أيضاً',
+    heavyLoads: 'الأحمال الثقيلة',
+    
+    // Registration & Login
+    createAccount: 'إنشاء حساب',
+    fullName: 'الاسم الكامل',
+    fullNameRequired: 'الاسم الكامل مطلوب',
+    email: 'البريد الإلكتروني',
+    phone: 'رقم الهاتف',
+    phoneInvalid: 'أدخل رقم هاتف صحيح',
+    city: 'المدينة',
+    district: 'المنطقة',
+    neighborhood: 'الحي',
+    password: 'كلمة المرور',
+    confirmPassword: 'تأكيد كلمة المرور',
+    passwordsDoNotMatch: 'كلمات المرور غير متطابقة',
+    save: 'حفظ',
+    back: 'رجوع',
+    welcomeBack: 'مرحباً بعودتك',
+    dontHaveAccount: 'ليس لديك حساب؟ سجل',
+    alreadyHaveAccount: 'لديك حساب بالفعل؟ سجل الدخول',
+    invalidCredentials: 'بريد إلكتروني أو كلمة مرور غير صحيحة',
+    loginFailed: 'فشل تسجيل الدخول',
+    enterVerificationCode: 'أدخل رمز التحقق',
+    verificationCode: 'رمز التحقق',
+    
+    // Validation Errors
+    nameRequired: 'الاسم الكامل مطلوب',
+    emailRequired: 'البريد الإلكتروني مطلوب',
+    emailInvalid: 'أدخل عنوان بريد إلكتروني صحيح',
+    phoneRequired: 'رقم الهاتف مطلوب',
+    passwordRequired: 'كلمة المرور مطلوبة',
+    passwordTooShort: 'كلمة المرور يجب أن تكون 6 أحرف على الأقل',
+    passwordMismatch: 'كلمات المرور غير متطابقة',
+    cityRequired: 'المدينة مطلوبة',
+    districtRequired: 'المنطقة مطلوبة',
+    neighborhoodRequired: 'الحي مطلوب',
+    
+    // Phone Verification
+    phoneVerification: 'التحقق من الهاتف',
+    verificationCodeSent: 'أدخل الرمز المكون من 6 أرقام المرسل إلى',
+    verify: 'تحقق',
+    verificationError: 'يرجى إدخال رمز التحقق المكون من 6 أرقام.',
+    accountCreated: 'تم إنشاء حسابك!',
+    error: 'خطأ',
+    success: 'نجح',
+    verificationCodeSent: 'تم إرسال رمز التحقق',
+    invalidVerificationCode: 'رمز التحقق غير صحيح',
+    registrationFailed: 'فشل في التسجيل',
+  },
+  
+  ru: {
+    // Welcome Screen
+    welcome: 'Добро пожаловать в FastBird',
+    selectLanguage: 'Выберите язык',
+    continue: 'Продолжить',
+    description: 'Быстрые и надежные курьерские услуги',
+    login: 'Войти',
+    register: 'Регистрация',
+    alreadyMember: 'Уже зарегистрированы?',
+    
+    // Home Screen
+    homeTitle: 'Главная',
+    mostUsed: 'Наиболее используемые',
+    courierWarningTitle: 'Завершите регистрацию для работы курьером',
+    courierWarningText: 'Начните зарабатывать, заказы курьера не будут доходить до завершения.',
+    dontShowAgain: 'Больше не показывать',
+    continueSetup: 'Продолжить',
+    quickActionDescription: 'Укажите пункт назначения и сделайте запрос, немедленно свяжитесь с ближайшим транспортом',
+    otherCourierOptions: 'Другие варианты курьера',
+    
+    // Courier Types
+    motorcycleDriver: 'Частный мотоцикл\nс водителем',
+    carDriver: 'Частная машина\nс водителем',
+    vanDriver: 'Частный фургон\nс водителем',
+    livePassengers: 'Живые пассажиры также перевозятся',
+    heavyLoads: 'Тяжелые грузы',
+    
+    // Registration & Login
+    createAccount: 'Создать аккаунт',
+    fullName: 'Полное имя',
+    fullNameRequired: 'Полное имя обязательно',
+    email: 'Электронная почта',
+    phone: 'Номер телефона',
+    phoneInvalid: 'Введите действительный номер телефона',
+    city: 'Город',
+    district: 'Район',
+    neighborhood: 'Квартал',
+    password: 'Пароль',
+    confirmPassword: 'Подтвердить пароль',
+    passwordsDoNotMatch: 'Пароли не совпадают',
+    save: 'Сохранить',
+    back: 'Назад',
+    welcomeBack: 'С возвращением',
+    dontHaveAccount: 'Нет аккаунта? Зарегистрируйтесь',
+    alreadyHaveAccount: 'Уже есть аккаунт? Войти',
+    invalidCredentials: 'Неверный email или пароль',
+    loginFailed: 'Ошибка входа',
+    enterVerificationCode: 'Введите код подтверждения',
+    verificationCode: 'Код подтверждения',
+    
+    // Validation Errors
+    nameRequired: 'Полное имя обязательно',
+    emailRequired: 'Электронная почта обязательна',
+    emailInvalid: 'Введите действительный адрес электронной почты',
+    phoneRequired: 'Номер телефона обязателен',
+    passwordRequired: 'Пароль обязателен',
+    passwordTooShort: 'Пароль должен содержать не менее 6 символов',
+    passwordMismatch: 'Пароли не совпадают',
+    cityRequired: 'Город обязателен',
+    districtRequired: 'Район обязателен',
+    neighborhoodRequired: 'Квартал обязателен',
+    
+    // Phone Verification
+    phoneVerification: 'Проверка телефона',
+    verificationCodeSent: 'Введите 6-значный код, отправленный на',
+    verify: 'Проверить',
+    verificationError: 'Пожалуйста, введите 6-значный код подтверждения.',
+    accountCreated: 'Ваш аккаунт создан!',
+    error: 'Ошибка',
+    success: 'Успех',
+    verificationCodeSent: 'Код подтверждения отправлен',
+    invalidVerificationCode: 'Неверный код подтверждения',
+    registrationFailed: 'Регистрация не удалась',
+  },
+};
+
+export type Language = keyof typeof translations;
+export type TranslationKey = keyof typeof translations.tr;
+
+export function getTranslation(language: Language, key: TranslationKey): string {
+  return translations[language]?.[key] || translations.tr[key];
+}

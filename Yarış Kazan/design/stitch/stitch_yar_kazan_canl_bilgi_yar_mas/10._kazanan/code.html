@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="tr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;background-color:#0d1322;color:#dde2f7;font-family:'Plus Jakarta Sans',sans-serif;-webkit-font-smoothing:antialiased;}body{overscroll-behavior:none;min-height:100vh;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: 'class', theme: { extend: { colors: { 'surface-dim': '#0d1322', 'on-error-container': '#ffdad6', 'inverse-surface': '#dde2f7', 'inverse-on-surface': '#2a3040', 'on-primary-fixed': '#351000', 'on-surface-variant': '#e2bfb0', 'surface': '#0d1322', 'on-tertiary-fixed-variant': '#005236', 'on-tertiary-fixed': '#002113', 'on-primary': '#561f00', 'tertiary-container': '#00ae78', 'on-background': '#dde2f7', 'secondary-fixed': '#ffddb8', 'on-tertiary': '#003824', 'on-surface': '#dde2f7', 'secondary': '#ffb95f', 'surface-container': '#191f2f', 'on-primary-fixed-variant': '#7a3000', 'on-tertiary-container': '#003925', 'surface-variant': '#2f3445', 'surface-tint': '#ffb693', 'secondary-container': '#ee9800', 'primary-fixed-dim': '#ffb693', 'on-secondary-fixed-variant': '#653e00', 'surface-container-lowest': '#080e1d', 'error': '#ffb4ab', 'primary': '#ffb693', 'surface-container-high': '#242a3a', 'primary-fixed': '#ffdbcc', 'tertiary-fixed-dim': '#4edea3', 'inverse-primary': '#a04100', 'outline-variant': '#5a4136', 'on-primary-container': '#572000', 'surface-container-highest': '#2f3445', 'on-secondary-fixed': '#2a1700', 'primary-container': '#ff6b00', 'surface-container-low': '#151b2b', 'surface-bright': '#333949', 'tertiary-fixed': '#6ffbbe', 'outline': '#a98a7d', 'secondary-fixed-dim': '#ffb95f', 'on-secondary-container': '#5b3800', 'tertiary': '#4edea3', 'background': '#0d1322', 'on-secondary': '#472a00', 'error-container': '#93000a', 'on-error': '#690005' }, borderRadius: { 'DEFAULT': '0.25rem', 'lg': '0.5rem', 'xl': '0.75rem', 'full': '9999px' }, spacing: { 'gutter-mobile': '0.75rem', 'space-xs': '0.25rem', 'margin': '1.5rem', 'space-xl': '2rem', 'space-md': '1rem', 'margin-mobile': '1rem', 'space-lg': '1.5rem', 'space-sm': '0.5rem', 'gutter': '1rem' }, fontFamily: { 'headline-xl-mobile': ['Plus Jakarta Sans'], 'label-sm': ['Plus Jakarta Sans'], 'headline-lg-mobile': ['Plus Jakarta Sans'], 'label-md': ['Plus Jakarta Sans'], 'body-lg': ['Plus Jakarta Sans'], 'body-md': ['Plus Jakarta Sans'], 'headline-lg': ['Plus Jakarta Sans'], 'headline-md': ['Plus Jakarta Sans'], 'label-currency': ['JetBrains Mono'], 'headline-xl': ['Plus Jakarta Sans'], 'body-sm': ['Plus Jakarta Sans'], 'label-timer': ['JetBrains Mono'], 'headline-sm': ['Plus Jakarta Sans'] }, fontSize: { 'headline-xl-mobile': ['28px', { lineHeight: '34px', fontWeight: '800' }], 'label-sm': ['11px', { lineHeight: '14px', fontWeight: '600' }], 'headline-lg-mobile': ['22px', { lineHeight: '28px', fontWeight: '700' }], 'label-md': ['13px', { lineHeight: '18px', fontWeight: '600' }], 'body-lg': ['16px', { lineHeight: '24px', fontWeight: '500' }], 'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }], 'headline-lg': ['28px', { lineHeight: '36px', fontWeight: '700' }], 'headline-md': ['20px', { lineHeight: '26px', fontWeight: '700' }], 'label-currency': ['20px', { lineHeight: '24px', fontWeight: '700' }], 'headline-xl': ['36px', { lineHeight: '44px', fontWeight: '800' }], 'body-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }], 'label-timer': ['32px', { lineHeight: '36px', fontWeight: '700' }], 'headline-sm': ['18px', { lineHeight: '24px', fontWeight: '600' }] } } } }</script></head><body class="bg-surface text-on-surface flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.3)]"><div class="h-16 px-space-sm flex items-center justify-between"><div class="flex items-center gap-space-xs"><button class="w-11 h-11 flex items-center justify-center text-on-surface rounded-full hover:bg-surface-variant/40 transition-colors" onclick="history.back()"><span class="material-symbols-outlined text-2xl">arrow_back_ios_new</span></button><img alt="Yarış Kazan Logo" class="h-7 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDTo0AdjiLh0k6LvK5_ZjSqs42qUz95iCoIv7O3-NkUvpkrZphuCOYHlUt-kpXmQOJbWa9DIg8WKs0FP_fdc0VzyC6a7T4b5rJTASNPJ4u6K3ug_DBOtZW0yjs4znk4xiD2CAE91jgW1KZruP_W-DQxiKohdRcAxp8F9Ia54Tk2f3JaMDrik5z3KP-Hhc6CrWS6d1q_sOfKSo4hwSXWDJk4bpiKUQCqJoanzpkpyhvk"/><h1 class="text-headline-sm font-headline-sm text-on-surface truncate max-w-[140px]">Ödül Kasası Ve Çekim</h1></div><div class="flex items-center gap-space-sm"><div class="flex items-center gap-1 bg-surface-container-high/80 px-space-sm py-1 rounded-full shadow-[0_0_10px_rgba(238,152,0,0.2)]"><span class="material-symbols-outlined text-secondary text-sm">payments</span><span class="text-label-currency font-label-currency text-secondary text-xs font-bold">1.000.000 TL</span></div><img alt="Profile" class="w-8 h-8 rounded-full object-cover ring-1 ring-primary-container/40" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAxUdLlFKXHlO109Sr51hQQ5tiEffB8lD5tPxMSgdejvk7tl9Bn_S_rvC3PqeGYuip57F7X2DeRxaO1HQSqmUBkZbg1NtMXkIzDBXFRUXgoNeWieXi511sTZmhx2LhY6RIzaBs7DRDWpLwde_sS3QKa7X-xfw5Xu4WgCLm3EhIx9bGo58h7cMaUBlV8zeU21nwefUGojgl7lTwFPk_EzhXjADtPLpFOMaffKk1SfHRA"/></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 pb-safe bg-surface"><div class="flex flex-col w-full relative overflow-hidden px-margin-mobile pb-space-xl">
+<!-- Dynamic Confetti & Glow Background Particles -->
+<div class="pointer-events-none absolute inset-0 z-0 overflow-hidden" id="particle-canvas">
+<div class="absolute -top-12 left-1/2 -translate-x-1/2 w-80 h-80 bg-secondary/15 rounded-full blur-3xl"></div>
+<div class="absolute top-48 -left-10 w-48 h-48 bg-primary-container/20 rounded-full blur-2xl"></div>
+<div class="absolute top-72 -right-10 w-56 h-56 bg-tertiary-container/15 rounded-full blur-3xl"></div>
+</div>
+<!-- Hero & Victory Showcase -->
+<div class="relative z-10 flex flex-col items-center text-center mt-space-md mb-space-lg">
+<!-- Crown & Trophy Crest Visual -->
+<div class="relative flex items-center justify-center mb-space-sm">
+<div class="absolute inset-0 bg-secondary/20 rounded-full blur-xl animate-pulse"></div>
+<!-- Golden Glow Shield Ring -->
+<div class="relative w-36 h-36 rounded-full bg-surface-container-high/80 p-2 shadow-xl flex items-center justify-center">
+<img class="w-full h-full object-cover rounded-full shadow-inner" data-alt="Magnificent 3D rendered shining gold trophy cup with glowing golden lightning bolts, glowing stars, and grand winner laurels in dark futuristic quiz show arena studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCIWE0w5W2yjD246sVGIn1tof3HE3BCKiGsoSGGW-KQeAxTSqqIxPi2p7yync_cr_cEhq28bn-NKtPh8urInZVQGhGBuMmvg2n7x9gSKVnTkPAHenzhXx4pNQGc1n1kD8c-SyzzV5IimD9v4zz1G7EJRRPK8GGWloQU-m1Ahoe7j59HQOtf0yPoRD3K2Rgy43zc3efxBLqhDw9YhhaaDatlfqST4zis6i9im4bXTMbQ"/>
+<!-- Victor Badge Floating Accent -->
+<div class="absolute -top-2 bg-gradient-to-r from-secondary to-primary-container text-on-primary-container font-label-sm text-label-sm uppercase px-space-sm py-0.5 rounded-full shadow-md flex items-center gap-1">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">military_tech</span>
+          Şampiyon
+        </div>
+</div>
+</div>
+<!-- Victory Typography -->
+<div class="inline-flex items-center gap-1.5 px-space-sm py-1 rounded-full bg-surface-container-highest/80 text-secondary mb-space-xs shadow-sm">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">stars</span>
+<span class="font-label-md text-label-md uppercase tracking-wider">Büyük Canlı Final Zaferi</span>
+</div>
+<h2 class="font-headline-xl-mobile text-headline-xl-mobile text-on-surface tracking-tight drop-shadow-md">
+      TEBRİKLER ŞAMPİYON!
+    </h2>
+<!-- Big Cash Prize Banner -->
+<div class="mt-space-xs relative px-space-md py-space-xs bg-surface-container/90 rounded-xl shadow-lg">
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Kazanılan Büyük İkramiye</p>
+<div class="flex items-center justify-center gap-2">
+<span class="text-secondary font-headline-xl text-3xl font-extrabold tracking-tight drop-shadow-[0_0_18px_rgba(255,185,95,0.4)]">
+          ₺1.000.000
+        </span>
+<span class="material-symbols-outlined text-secondary text-2xl" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+<p class="font-body-sm text-body-sm text-tertiary font-semibold flex items-center justify-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-sm">check_circle</span>
+        Kesintisiz Net Nakit Ödül
+      </p>
+</div>
+</div>
+<!-- Trust & Automated Transfer Schedule Card -->
+<div class="relative z-10 bg-surface-container/95 rounded-xl p-space-md shadow-md mb-space-md">
+<div class="flex items-start gap-space-sm">
+<div class="w-10 h-10 rounded-full bg-secondary-container/20 text-secondary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">schedule</span>
+</div>
+<div class="flex-1 min-w-0">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Ödül Aktarım Takvimi</h3>
+<p class="font-body-md text-body-md text-secondary font-semibold mt-0.5">
+          Ödülün yarın sabah 08:00'de banka hesabına yatacaktır.
+        </p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+          Yarışma kuralları gereği gece canlı yayın denetimi tamamlandıktan sonra FAST/EFT ile anında transfer edilir.
+        </p>
+</div>
+</div>
+<!-- Verified Charity Task Subcard -->
+<div class="mt-space-md pt-space-sm bg-surface-container-high/60 rounded-lg p-space-sm flex items-center gap-space-sm">
+<div class="w-9 h-9 rounded-full bg-tertiary-container/25 text-tertiary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">volunteer_activism</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-label-sm text-label-sm text-tertiary uppercase font-bold tracking-wider">Sosyal Görev Onaylandı</span>
+<span class="material-symbols-outlined text-tertiary text-xs" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface line-clamp-2">
+<strong class="font-semibold">Engelliler Vakfı</strong> bağışın sistemde doğrulanmıştır, çekim hakkın hazır.
+        </p>
+</div>
+</div>
+</div>
+<!-- Verified Identity & IBAN Claim Form -->
+<div class="relative z-10 bg-surface-container-high/90 rounded-xl p-space-md shadow-lg mb-space-lg">
+<div class="flex items-center justify-between mb-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary-container text-xl" style="font-variation-settings: 'FILL' 1;">account_balance</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">IBAN &amp; Hesap Onayı</h3>
+</div>
+<span class="font-label-sm text-label-sm text-tertiary bg-tertiary/10 px-space-xs py-0.5 rounded-full font-bold">256-Bit SSL</span>
+</div>
+<form class="space-y-space-sm" id="prize-claim-form" onsubmit="event.preventDefault(); handleClaimConfirm();">
+<!-- Full Name (Locked / Verified) -->
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant uppercase mb-1">Ad Soyad (Doğrulanmış Kimlik)</label>
+<div class="flex items-center justify-between bg-surface-container-low px-space-md py-2.5 rounded-lg text-on-surface">
+<span class="font-body-md text-body-md font-semibold">Caner Yılmaz</span>
+<span class="material-symbols-outlined text-tertiary text-lg" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+</div>
+</div>
+<!-- Masked National ID -->
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant uppercase mb-1">T.C. Kimlik No</label>
+<div class="flex items-center justify-between bg-surface-container-low px-space-md py-2.5 rounded-lg text-on-surface font-label-currency text-sm">
+<span>284*****102</span>
+<span class="material-symbols-outlined text-on-surface-variant text-base">lock</span>
+</div>
+</div>
+<!-- Bank Selection Input -->
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant uppercase mb-1" for="bank-name">Banka Adı</label>
+<div class="relative">
+<input class="w-full bg-surface-container-lowest px-space-md py-2.5 rounded-lg text-on-surface placeholder:text-on-surface-variant/40 font-body-md text-body-md focus:outline-none focus:ring-0 focus:bg-surface-container-low transition-colors" id="bank-name" placeholder="Örn: Garanti BBVA" required="" type="text" value="Garanti BBVA"/>
+<span class="material-symbols-outlined absolute right-3 top-2.5 text-on-surface-variant text-lg">corporate_fare</span>
+</div>
+</div>
+<!-- IBAN Input with Live Formatter -->
+<div>
+<div class="flex items-center justify-between mb-1">
+<label class="font-label-sm text-label-sm text-on-surface-variant uppercase" for="iban-input">IBAN Numarası</label>
+<span class="font-label-sm text-label-sm text-secondary font-mono">TR Hesabı</span>
+</div>
+<div class="relative">
+<input class="w-full bg-surface-container-lowest px-space-md py-2.5 rounded-lg text-on-surface font-label-currency text-sm tracking-wide focus:outline-none focus:ring-0 focus:bg-surface-container-low transition-colors uppercase" id="iban-input" maxlength="32" placeholder="TR__ ____ ____ ____ ____ ____ __" required="" type="text" value="TR62 0006 2000 0001 2345 6789 01"/>
+<span class="material-symbols-outlined absolute right-3 top-2.5 text-tertiary text-lg" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</div>
+<!-- Action Button -->
+<button class="w-full mt-space-md py-3.5 px-space-md bg-gradient-to-r from-primary-container to-secondary-container hover:opacity-95 active:scale-[0.98] transition-all text-on-primary-container font-headline-sm text-headline-sm rounded-xl shadow-lg shadow-primary-container/25 flex items-center justify-center gap-2" id="confirm-btn" type="submit">
+<span class="material-symbols-outlined text-2xl font-bold">send_money</span>
+<span>Ödülün Aktarılacağı IBAN'ı Onayla</span>
+</button>
+</form>
+<div class="hidden mt-space-sm p-space-sm bg-tertiary-container/30 text-on-surface rounded-lg flex items-center gap-2" id="confirmation-toast">
+<span class="material-symbols-outlined text-tertiary text-lg">done_all</span>
+<p class="font-body-sm text-body-sm">Bilgileriniz kaydedildi. Yarın 08:00'de transfer emri işleme alınacak!</p>
+</div>
+</div>
+<!-- Social Viral Share Matrix -->
+<div class="relative z-10 bg-surface-container/70 rounded-xl p-space-md shadow-md mb-space-md">
+<div class="flex items-center gap-space-xs mb-space-sm">
+<span class="material-symbols-outlined text-secondary text-xl">share</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Zaferini Paylaş</h3>
+</div>
+<div class="grid grid-cols-4 gap-space-xs">
+<!-- Instagram Story -->
+<button class="flex flex-col items-center justify-center p-space-sm bg-surface-container-high rounded-xl hover:bg-surface-bright active:scale-95 transition-all group" onclick="triggerShare('Instagram')">
+<div class="w-10 h-10 rounded-full bg-gradient-to-tr from-secondary-container to-primary-container flex items-center justify-center text-on-primary mb-1 shadow-sm">
+<span class="material-symbols-outlined text-xl">photo_camera</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface group-hover:text-secondary truncate w-full text-center">Story</span>
+</button>
+<!-- WhatsApp -->
+<button class="flex flex-col items-center justify-center p-space-sm bg-surface-container-high rounded-xl hover:bg-surface-bright active:scale-95 transition-all group" onclick="triggerShare('WhatsApp')">
+<div class="w-10 h-10 rounded-full bg-tertiary-container flex items-center justify-center text-on-tertiary mb-1 shadow-sm">
+<span class="material-symbols-outlined text-xl">chat</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface group-hover:text-tertiary truncate w-full text-center">WhatsApp</span>
+</button>
+<!-- X / Twitter -->
+<button class="flex flex-col items-center justify-center p-space-sm bg-surface-container-high rounded-xl hover:bg-surface-bright active:scale-95 transition-all group" onclick="triggerShare('X / Twitter')">
+<div class="w-10 h-10 rounded-full bg-surface-container-lowest flex items-center justify-center text-on-surface mb-1 shadow-sm">
+<span class="material-symbols-outlined text-xl">tag</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface group-hover:text-secondary truncate w-full text-center">X / Twitter</span>
+</button>
+<!-- TikTok -->
+<button class="flex flex-col items-center justify-center p-space-sm bg-surface-container-high rounded-xl hover:bg-surface-bright active:scale-95 transition-all group" onclick="triggerShare('TikTok')">
+<div class="w-10 h-10 rounded-full bg-surface-variant flex items-center justify-center text-secondary mb-1 shadow-sm">
+<span class="material-symbols-outlined text-xl">music_note</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface group-hover:text-secondary truncate w-full text-center">TikTok</span>
+</button>
+</div>
+<!-- Download Winner Certificate Card -->
+<button class="w-full mt-space-md py-3 px-space-md bg-surface-container-high hover:bg-surface-bright active:scale-[0.98] transition-all rounded-xl flex items-center justify-between text-on-surface group" onclick="downloadCertificate()">
+<div class="flex items-center gap-space-sm text-left">
+<div class="w-9 h-9 rounded-lg bg-secondary/15 text-secondary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-xl">workspace_premium</span>
+</div>
+<div>
+<p class="font-headline-sm text-headline-sm text-on-surface">Kazanan Sertifikasını İndir (PDF)</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Resmi Yarış Kazan Mühürlü Dijital Belge</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-secondary group-hover:translate-y-0.5 transition-transform">download</span>
+</button>
+</div>
+</div>
+<script>
+  // Confetti Particle Generator
+  (function createParticles() {
+    const container = document.getElementById('particle-canvas');
+    if (!container) return;
+    const colors = ['#ffb95f', '#ff6b00', '#4edea3', '#ffdbcc', '#ee9800'];
+    const totalParticles = 28;
+
+    for (let i = 0; i < totalParticles; i++) {
+      const p = document.createElement('div');
+      const size = Math.random() * 8 + 4;
+      const left = Math.random() * 100;
+      const top = Math.random() * 80;
+      const duration = Math.random() * 3 + 2;
+      const delay = Math.random() * 2;
+      const color = colors[Math.floor(Math.random() * colors.length)];
+
+      p.className = 'absolute rounded-sm pointer-events-none opacity-80';
+      p.style.width = `${size}px`;
+      p.style.height = `${size * (Math.random() > 0.5 ? 1 : 1.8)}px`;
+      p.style.left = `${left}%`;
+      p.style.top = `${top}%`;
+      p.style.backgroundColor = color;
+      p.style.transform = `rotate(${Math.random() * 360}deg)`;
+      p.style.animation = `bounce ${duration}s ease-in-out ${delay}s infinite alternate`;
+      container.appendChild(p);
+    }
+  })();
+
+  // Format IBAN input with spaced chunks
+  const ibanInput = document.getElementById('iban-input');
+  if (ibanInput) {
+    ibanInput.addEventListener('input', (e) => {
+      let value = e.target.value.replace(/\s+/g, '').toUpperCase();
+      if (!value.startsWith('TR')) {
+        value = 'TR' + value.replace(/^TR/, '');
+      }
+      const parts = value.match(/.{1,4}/g);
+      e.target.value = parts ? parts.join(' ') : value;
+    });
+  }
+
+  // Handle confirmation
+  function handleClaimConfirm() {
+    const toast = document.getElementById('confirmation-toast');
+    const btn = document.getElementById('confirm-btn');
+    if (toast) {
+      toast.classList.remove('hidden');
+    }
+    if (btn) {
+      btn.innerHTML = '<span class="material-symbols-outlined text-2xl font-bold">check</span><span>IBAN Başarıyla Onaylandı!</span>';
+      btn.classList.remove('from-primary-container', 'to-secondary-container');
+      btn.classList.add('bg-tertiary-container', 'text-on-tertiary-container');
+      btn.disabled = true;
+    }
+  }
+
+  // Social sharing placeholder handler
+  function triggerShare(platform) {
+    if (navigator.share) {
+      navigator.share({
+        title: 'Yarış Kazan Şampiyonu!',
+        text: 'Canlı finalde 1.000.000 TL büyük ödülü kazandım! 🏆✨',
+        url: window.location.href,
+      }).catch(() => {});
+    } else {
+      alert(`${platform} üzerinden paylaşıldı: '1.000.000 TL kazandım!'`);
+    }
+  }
+
+  // Certificate Download Action
+  function downloadCertificate() {
+    alert('Şampiyonluk Sertifikanız hazırlanıyor. İndirme birazdan başlayacak...');
+  }
+</script></main></body></html>

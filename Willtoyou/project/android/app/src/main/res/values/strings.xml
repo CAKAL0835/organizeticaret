@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">WillToYou</string>
+    <string name="title_activity_main">WillToYou</string>
+    <string name="package_name">com.willtoyou.app</string>
+    <string name="custom_url_scheme">com.willtoyou.app</string>
+</resources>

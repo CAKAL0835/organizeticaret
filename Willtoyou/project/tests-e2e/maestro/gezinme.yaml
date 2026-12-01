@@ -1,0 +1,41 @@
+# Telefonda (gerçek cihaz ya da emülatör) giriş yapıp ana ekranları gezer ve butonlara basar.
+# Çalıştırma:  maestro test -e TEST_EMAIL=... -e TEST_PASSWORD=... tests-e2e/maestro/gezinme.yaml
+# Hesap bilgileri dosyada tutulmaz; her çalıştırmada komuttan verilir.
+appId: com.willtoyou.app
+---
+- launchApp:
+    clearState: true
+- runFlow:
+    when:
+      visible: 'Atla'
+    commands:
+      - tapOn: 'Atla'
+- tapOn:
+    text: 'E-posta.*'
+    optional: true
+- inputText: ${TEST_EMAIL}
+- hideKeyboard
+- tapOn:
+    text: 'Şifre.*'
+    optional: true
+- inputText: ${TEST_PASSWORD}
+- hideKeyboard
+- tapOn: 'Giriş Yap'
+- extendedWaitUntil:
+    visible: 'Mektup ve Video Ata'
+    timeout: 20000
+# Ana sayfa düğmeleri
+- tapOn: 'Aile Üyesi Ekle'
+- assertVisible: 'Ekle'
+- back
+- tapOn: 'Mektup Yaz'
+- assertVisible: 'Başıma bir şey gelirse gönder'
+- back
+# Alt menü
+- tapOn: 'Aile'
+- assertVisible: 'Aile Üyeleri'
+- tapOn: 'Mektuplar'
+- tapOn: 'Videolar'
+- tapOn: 'Daha fazla'
+- tapOn: 'Ayarlar'
+- assertVisible: 'Gizlilik'

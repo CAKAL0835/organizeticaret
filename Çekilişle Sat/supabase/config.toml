@@ -1,0 +1,17 @@
+project_id = "cekilisle-sat"
+
+# PayTR bildirimini PayTR sunucusu gönderir (Supabase oturumu taşımaz); imza fonksiyon içinde doğrulanır.
+[functions.paytr-callback]
+verify_jwt = false
+
+# PayTR müşteriyi ödeme sonrası buraya yönlendirir (oturum taşımaz); yalnızca düz metin döner.
+[functions.paytr-return]
+verify_jwt = false
+
+# Ödeme formunun imzasını yalnızca giriş yapmış kullanıcı alabilir.
+[functions.paytr-create-payment]
+verify_jwt = true
+
+# Zamanlayıcı (pg_cron) çağırır; oturum taşımaz. Yalnızca zamanı gelmiş çekilişleri işler.
+[functions.auto-draw]
+verify_jwt = false

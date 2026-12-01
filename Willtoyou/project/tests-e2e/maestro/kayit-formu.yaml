@@ -1,0 +1,13 @@
+# Giriş gerektirmez: kayıt formundaki telefon alanının telefonda göründüğünü kontrol eder.
+appId: com.willtoyou.app
+---
+- launchApp:
+    clearState: true
+- runFlow:
+    when:
+      visible: 'Atla'
+    commands:
+      - tapOn: 'Atla'
+- tapOn: 'Kayıt Olun'
+- assertVisible: 'Telefon Numarası'
+- assertVisible: '555 123 4567'

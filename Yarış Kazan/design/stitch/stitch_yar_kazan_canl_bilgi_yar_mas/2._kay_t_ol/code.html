@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="tr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_blank" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;background-color:#0d1322;color:#dde2f7;font-family:'Plus Jakarta Sans',sans-serif;-webkit-font-smoothing:antialiased;}body{overscroll-behavior:none;min-height:100vh;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: 'class', theme: { extend: { colors: { 'surface-dim': '#0d1322', 'on-error-container': '#ffdad6', 'inverse-surface': '#dde2f7', 'inverse-on-surface': '#2a3040', 'on-primary-fixed': '#351000', 'on-surface-variant': '#e2bfb0', 'surface': '#0d1322', 'on-tertiary-fixed-variant': '#005236', 'on-tertiary-fixed': '#002113', 'on-primary': '#561f00', 'tertiary-container': '#00ae78', 'on-background': '#dde2f7', 'secondary-fixed': '#ffddb8', 'on-tertiary': '#003824', 'on-surface': '#dde2f7', 'secondary': '#ffb95f', 'surface-container': '#191f2f', 'on-primary-fixed-variant': '#7a3000', 'on-tertiary-container': '#003925', 'surface-variant': '#2f3445', 'surface-tint': '#ffb693', 'secondary-container': '#ee9800', 'primary-fixed-dim': '#ffb693', 'on-secondary-fixed-variant': '#653e00', 'surface-container-lowest': '#080e1d', 'error': '#ffb4ab', 'primary': '#ffb693', 'surface-container-high': '#242a3a', 'primary-fixed': '#ffdbcc', 'tertiary-fixed-dim': '#4edea3', 'inverse-primary': '#a04100', 'outline-variant': '#5a4136', 'on-primary-container': '#572000', 'surface-container-highest': '#2f3445', 'on-secondary-fixed': '#2a1700', 'primary-container': '#ff6b00', 'surface-container-low': '#151b2b', 'surface-bright': '#333949', 'tertiary-fixed': '#6ffbbe', 'outline': '#a98a7d', 'secondary-fixed-dim': '#ffb95f', 'on-secondary-container': '#5b3800', 'tertiary': '#4edea3', 'background': '#0d1322', 'on-secondary': '#472a00', 'error-container': '#93000a', 'on-error': '#690005' }, borderRadius: { 'DEFAULT': '0.25rem', 'lg': '0.5rem', 'xl': '0.75rem', 'full': '9999px' }, spacing: { 'gutter-mobile': '0.75rem', 'space-xs': '0.25rem', 'margin': '1.5rem', 'space-xl': '2rem', 'space-md': '1rem', 'margin-mobile': '1rem', 'space-lg': '1.5rem', 'space-sm': '0.5rem', 'gutter': '1rem' }, fontFamily: { 'headline-xl-mobile': ['Plus Jakarta Sans'], 'label-sm': ['Plus Jakarta Sans'], 'headline-lg-mobile': ['Plus Jakarta Sans'], 'label-md': ['Plus Jakarta Sans'], 'body-lg': ['Plus Jakarta Sans'], 'body-md': ['Plus Jakarta Sans'], 'headline-lg': ['Plus Jakarta Sans'], 'headline-md': ['Plus Jakarta Sans'], 'label-currency': ['JetBrains Mono'], 'headline-xl': ['Plus Jakarta Sans'], 'body-sm': ['Plus Jakarta Sans'], 'label-timer': ['JetBrains Mono'], 'headline-sm': ['Plus Jakarta Sans'] }, fontSize: { 'headline-xl-mobile': ['28px', { lineHeight: '34px', fontWeight: '800' }], 'label-sm': ['11px', { lineHeight: '14px', fontWeight: '600' }], 'headline-lg-mobile': ['22px', { lineHeight: '28px', fontWeight: '700' }], 'label-md': ['13px', { lineHeight: '18px', fontWeight: '600' }], 'body-lg': ['16px', { lineHeight: '24px', fontWeight: '500' }], 'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }], 'headline-lg': ['28px', { lineHeight: '36px', fontWeight: '700' }], 'headline-md': ['20px', { lineHeight: '26px', fontWeight: '700' }], 'label-currency': ['20px', { lineHeight: '24px', fontWeight: '700' }], 'headline-xl': ['36px', { lineHeight: '44px', fontWeight: '800' }], 'body-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }], 'label-timer': ['32px', { lineHeight: '36px', fontWeight: '700' }], 'headline-sm': ['18px', { lineHeight: '24px', fontWeight: '600' }] } } } }</script></head><body class="bg-surface text-on-surface pt-safe pb-safe min-h-screen flex flex-col"><main class="flex-1 flex flex-col relative w-full bg-surface"><div class="flex flex-col w-full relative px-margin-mobile pb-space-xl">
+<!-- Dynamic Studio Lighting & Atmosphere Background -->
+<div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+<div class="absolute -top-24 left-1/2 -translate-x-1/2 w-80 h-80 rounded-full bg-primary-container/15 blur-[90px]"></div>
+<div class="absolute top-1/3 -right-20 w-64 h-64 rounded-full bg-secondary-container/10 blur-[80px]"></div>
+<div class="absolute bottom-10 -left-20 w-72 h-72 rounded-full bg-tertiary-container/10 blur-[100px]"></div>
+</div>
+<div class="relative z-10 flex flex-col w-full">
+<!-- Header Hero Banner with Trophy Visual -->
+<div class="flex items-center justify-between pt-space-xs pb-space-sm">
+<button aria-label="Geri Dön" class="w-10 h-10 rounded-full bg-surface-container/80 backdrop-blur-md flex items-center justify-center text-on-surface hover:bg-surface-container-high transition-transform active:scale-95 shadow-md" type="button">
+<span class="material-symbols-outlined text-[20px]">arrow_back_ios_new</span>
+</button>
+<div class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-high/90 backdrop-blur-md shadow-inner">
+<span class="material-symbols-outlined text-[16px] text-secondary" style="font-variation-settings: 'FILL' 1;">stars</span>
+<span class="font-label-sm text-label-sm text-secondary tracking-wide uppercase">Yarış Kazan Arenası</span>
+</div>
+<div class="w-10 h-10 rounded-full bg-surface-container/60 backdrop-blur-md flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">verified_user</span>
+</div>
+</div>
+<!-- Title & Grand Prize Subheader -->
+<div class="mt-space-sm mb-space-md text-center flex flex-col items-center">
+<div class="relative mb-2">
+<div class="w-16 h-16 rounded-2xl bg-surface-container-high/70 backdrop-blur-lg flex items-center justify-center shadow-lg relative overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-tr from-primary-container/20 to-transparent"></div>
+<span class="material-symbols-outlined text-[36px] text-primary" style="font-variation-settings: 'FILL' 1;">military_tech</span>
+</div>
+<div class="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shadow-md">
+<span class="material-symbols-outlined text-[14px]">bolt</span>
+</div>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface tracking-tight">
+        Aramıza Katıl
+      </h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-[290px] mt-1 text-center">
+<span class="text-secondary font-semibold font-label-currency text-body-md">₺1.000.000</span> ödül ve iyilik hareketinin bir parçası ol.
+      </p>
+<!-- Stepper Badge & Visual Progress -->
+<div class="w-full mt-4 max-w-xs flex flex-col gap-1.5">
+<div class="flex justify-between items-center px-1">
+<span class="font-label-sm text-label-sm text-primary font-semibold flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+            Adım 1/2: Kişisel Bilgiler
+          </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">50% Tamamlandı</span>
+</div>
+<div class="w-full h-1.5 rounded-full bg-surface-container-highest overflow-hidden p-0.5">
+<div class="h-full rounded-full bg-gradient-to-r from-secondary-container via-primary-container to-primary w-1/2 transition-all duration-500 shadow-[0_0_8px_rgba(255,107,0,0.6)]"></div>
+</div>
+</div>
+</div>
+<!-- Registration Glassmorphic Card Container -->
+<div class="w-full rounded-xl bg-surface-container/70 backdrop-blur-xl p-space-md shadow-xl flex flex-col gap-space-md relative overflow-hidden">
+<!-- Ambient Inner Card Glow -->
+<div class="absolute -top-12 -right-12 w-32 h-32 rounded-full bg-primary-container/10 blur-2xl pointer-events-none"></div>
+<form class="flex flex-col gap-3.5 relative z-10" id="registerForm" onsubmit="event.preventDefault();">
+<!-- Ad Soyad Input Field -->
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface flex items-center justify-between">
+<span>Ad Soyad</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Zorunlu</span>
+</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3.5 text-on-surface-variant text-[20px] pointer-events-none">person</span>
+<input class="w-full h-12 pl-11 pr-4 rounded-lg bg-surface-dim/80 text-on-surface font-body-md text-body-md placeholder:text-on-surface-variant/50 focus:outline-none focus:bg-surface-container-low transition-colors shadow-inner" placeholder="Adınız ve Soyadınız" required="" type="text"/>
+</div>
+</div>
+<!-- E-posta Adresi Input Field -->
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface flex items-center justify-between">
+<span>E-posta Adresi</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Doğrulama için</span>
+</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3.5 text-on-surface-variant text-[20px] pointer-events-none">alternate_email</span>
+<input class="w-full h-12 pl-11 pr-4 rounded-lg bg-surface-dim/80 text-on-surface font-body-md text-body-md placeholder:text-on-surface-variant/50 focus:outline-none focus:bg-surface-container-low transition-colors shadow-inner" placeholder="ornek@hesap.com" required="" type="email"/>
+</div>
+</div>
+<!-- Telefon Numarası Input Field -->
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface flex items-center justify-between">
+<span>Telefon Numarası</span>
+<span class="font-label-sm text-label-sm text-secondary flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[13px]">sms</span> SMS Doğrulaması
+            </span>
+</label>
+<div class="relative flex items-center">
+<div class="absolute left-3 flex items-center gap-1 text-on-surface-variant font-label-currency text-body-sm pointer-events-none pr-2">
+<span class="w-5 h-3.5 bg-error-container rounded-xs overflow-hidden flex flex-col justify-center items-center">
+<span class="w-full h-1/2 bg-red-600 block"></span>
+<span class="w-full h-1/2 bg-red-600 block"></span>
+</span>
+<span class="text-on-surface font-semibold ml-1">+90</span>
+</div>
+<input class="w-full h-12 pl-20 pr-4 rounded-lg bg-surface-dim/80 text-on-surface font-label-currency text-body-md placeholder:text-on-surface-variant/50 focus:outline-none focus:bg-surface-container-low transition-colors shadow-inner tracking-wide" id="phoneInput" maxlength="13" placeholder="5XX XXX XX XX" required="" type="tel"/>
+</div>
+</div>
+<!-- Şehir Seçim Kutusu -->
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface">Şehir</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3.5 text-on-surface-variant text-[20px] pointer-events-none">location_city</span>
+<select class="w-full h-12 pl-11 pr-10 rounded-lg bg-surface-dim/80 text-on-surface font-body-md text-body-md appearance-none focus:outline-none focus:bg-surface-container-low transition-colors shadow-inner" required="">
+<option class="bg-surface-container-highest text-on-surface-variant" disabled="" selected="" value="">Şehrinizi Seçin</option>
+<option class="bg-surface-container-highest text-on-surface" value="34">İstanbul</option>
+<option class="bg-surface-container-highest text-on-surface" value="06">Ankara</option>
+<option class="bg-surface-container-highest text-on-surface" value="35">İzmir</option>
+<option class="bg-surface-container-highest text-on-surface" value="01">Adana</option>
+<option class="bg-surface-container-highest text-on-surface" value="07">Antalya</option>
+<option class="bg-surface-container-highest text-on-surface" value="16">Bursa</option>
+<option class="bg-surface-container-highest text-on-surface" value="other">Diğer Şehirler...</option>
+</select>
+<span class="material-symbols-outlined absolute right-3.5 text-on-surface-variant text-[20px] pointer-events-none">expand_more</span>
+</div>
+</div>
+<!-- Yaş ve Cinsiyet Seçimi (Yan yana) -->
+<div class="grid grid-cols-5 gap-2.5">
+<!-- Yaş Kutusu -->
+<div class="col-span-2 flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface">Yaş</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-on-surface-variant text-[18px] pointer-events-none">cake</span>
+<input class="w-full h-12 pl-9 pr-2 rounded-lg bg-surface-dim/80 text-on-surface font-label-currency text-body-md placeholder:text-on-surface-variant/50 focus:outline-none focus:bg-surface-container-low transition-colors shadow-inner text-center" max="99" min="12" placeholder="Örn: 24" required="" type="number"/>
+</div>
+</div>
+<!-- Cinsiyet Seçim Kutusu -->
+<div class="col-span-3 flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface">Cinsiyet</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-on-surface-variant text-[18px] pointer-events-none">wc</span>
+<select class="w-full h-12 pl-9 pr-8 rounded-lg bg-surface-dim/80 text-on-surface font-body-md text-body-sm appearance-none focus:outline-none focus:bg-surface-container-low transition-colors shadow-inner" required="">
+<option class="bg-surface-container-highest text-on-surface-variant" disabled="" selected="" value="">Seçiniz</option>
+<option class="bg-surface-container-highest text-on-surface" value="male">Erkek</option>
+<option class="bg-surface-container-highest text-on-surface" value="female">Kadın</option>
+<option class="bg-surface-container-highest text-on-surface" value="unspecified">Belirtmek İstemiyorum</option>
+</select>
+<span class="material-symbols-outlined absolute right-2.5 text-on-surface-variant text-[18px] pointer-events-none">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Şifre ve Şifre Tekrar Alanları -->
+<div class="grid grid-cols-1 gap-2.5">
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface">Şifre Oluştur</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3.5 text-on-surface-variant text-[20px] pointer-events-none">lock</span>
+<input class="w-full h-12 pl-11 pr-11 rounded-lg bg-surface-dim/80 text-on-surface font-body-md text-body-md placeholder:text-on-surface-variant/50 focus:outline-none focus:bg-surface-container-low transition-colors shadow-inner" id="passwordInput" placeholder="En az 6 karakter" required="" type="password"/>
+<button aria-label="Şifreyi Göster" class="absolute right-3.5 text-on-surface-variant hover:text-on-surface transition-colors" onclick="const p = document.getElementById('passwordInput'); p.type = p.type === 'password' ? 'text' : 'password';" type="button">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</button>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface">Şifre Tekrarı</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3.5 text-on-surface-variant text-[20px] pointer-events-none">lock_reset</span>
+<input class="w-full h-12 pl-11 pr-4 rounded-lg bg-surface-dim/80 text-on-surface font-body-md text-body-md placeholder:text-on-surface-variant/50 focus:outline-none focus:bg-surface-container-low transition-colors shadow-inner" placeholder="Şifrenizi tekrar yazın" required="" type="password"/>
+</div>
+</div>
+</div>
+<!-- Davet Kodu (Joker & Can Ödülü) -->
+<div class="p-3 rounded-lg bg-surface-container-high/60 backdrop-blur-md flex flex-col gap-2 shadow-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-secondary text-[18px]" style="font-variation-settings: 'FILL' 1;">redeem</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold">Davet Kodu (İsteğe Bağlı)</span>
+</div>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-tertiary/20 text-tertiary flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]" style="font-variation-settings: 'FILL' 1;">favorite</span>
+              +1 Can Hakkı
+            </span>
+</div>
+<div class="relative flex items-center">
+<input class="w-full h-11 pl-3.5 pr-20 uppercase rounded bg-surface-dim/90 text-secondary font-label-currency text-body-sm placeholder:normal-case placeholder:font-body-md placeholder:text-on-surface-variant/50 focus:outline-none transition-colors" placeholder="Arkadaşının kodunu gir, avantaj kazan" type="text"/>
+<button class="absolute right-1.5 px-3 py-1.5 rounded bg-surface-container-highest text-on-surface font-label-sm text-label-sm hover:bg-surface-bright active:scale-95 transition-all" type="button">
+              Uygula
+            </button>
+</div>
+</div>
+<!-- KVKK ve Kullanım Koşulları Checkbox -->
+<label class="flex items-start gap-2.5 mt-1 cursor-pointer select-none group">
+<div class="relative flex items-center justify-center mt-0.5">
+<input class="peer sr-only" required="" type="checkbox"/>
+<div class="w-5 h-5 rounded bg-surface-dim peer-checked:bg-primary-container peer-checked:shadow-[0_0_10px_rgba(255,107,0,0.5)] transition-all flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-container text-[16px] font-bold opacity-0 peer-checked:opacity-100 transition-opacity">check</span>
+</div>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+<a class="text-primary hover:underline font-semibold" href="#">Kullanım Koşulları</a> ve <a class="text-primary hover:underline font-semibold" href="#">KVKK Aydınlatma Metnini</a> okudum, yarışma şartlarını onaylıyorum.
+          </span>
+</label>
+<!-- CTA Action Button: Devam Et & SMS Doğrula -->
+<button class="w-full h-14 mt-2 rounded-xl bg-gradient-to-r from-primary-container to-secondary-container text-on-primary font-headline-sm text-headline-sm flex items-center justify-center gap-2 shadow-[0_4px_20px_rgba(255,107,0,0.35)] active:scale-[0.98] transition-all duration-150 hover:brightness-110" type="submit">
+<span>Devam Et &amp; SMS Doğrula</span>
+<span class="material-symbols-outlined text-[20px] font-bold">arrow_forward</span>
+</button>
+</form>
+</div>
+<!-- Login Link Footer Anchor -->
+<div class="mt-space-md mb-space-sm text-center">
+<p class="font-body-md text-body-md text-on-surface-variant">
+        Zaten bir hesabın var mı? 
+        <a class="font-label-md text-label-md text-primary font-bold hover:underline ml-1 inline-flex items-center gap-0.5" href="#">
+          Giriş Yap
+          <span class="material-symbols-outlined text-[14px]">open_in_new</span>
+</a>
+</p>
+</div>
+<!-- Live Guarantee Mini Badge -->
+<div class="flex items-center justify-center gap-4 py-2 opacity-75">
+<div class="flex items-center gap-1 text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px] text-tertiary">lock</span>
+        256-Bit SSL Koruma
+      </div>
+<div class="w-1 h-1 rounded-full bg-surface-container-highest"></div>
+<div class="flex items-center gap-1 text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px] text-secondary">verified</span>
+        Resmi Lisanslı Çekiliş
+      </div>
+</div>
+</div>
+</div>
+<script>
+  // Simple phone number auto-formatter for Turkish mobile format: 5XX XXX XX XX
+  const phoneEl = document.getElementById('phoneInput');
+  if (phoneEl) {
+    phoneEl.addEventListener('input', function (e) {
+      let x = e.target.value.replace(/\D/g, '').match(/(\d{0,3})(\d{0,3})(\d{0,2})(\d{0,2})/);
+      if (!x[2]) {
+        e.target.value = x[1];
+      } else {
+        e.target.value = x[1] + ' ' + x[2] + (x[3] ? ' ' + x[3] : '') + (x[4] ? ' ' + x[4] : '');
+      }
+    });
+  }
+</script></main></body></html>

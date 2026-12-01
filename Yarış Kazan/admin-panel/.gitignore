@@ -1,0 +1,9 @@
+node_modules
+dist
+.env
+*.local
+
+# Android imza anahtarları (asla paylaşmayın)
+*.jks
+*.keystore
+keystore.properties

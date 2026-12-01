@@ -1,0 +1,35 @@
+project_id = "wjoymbjnixcqtweipnxc"
+
+# Bu üç fonksiyon kendi doğrulamasını yapar (cron gizli anahtarı / tek kullanımlık bağlantı belirteci).
+[functions.engine-tick]
+verify_jwt = false
+
+[functions.get-delivery]
+verify_jwt = false
+
+[functions.death-check]
+verify_jwt = false
+
+[functions.engine-watch]
+verify_jwt = false
+
+[functions.report-error]
+verify_jwt = false
+
+[functions.admin-code]
+verify_jwt = false
+
+[functions.form]
+verify_jwt = false
+
+[functions.paytr-callback]
+verify_jwt = false
+
+[functions.geo]
+verify_jwt = false
+
+[functions.subscription-renew]
+verify_jwt = false
+
+[functions.paytr-return]
+verify_jwt = false

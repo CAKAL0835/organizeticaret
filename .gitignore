@@ -1,0 +1,32 @@
+﻿# Bagimliliklar ve derleme ciktilari
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+dist/
+build/
+.gradle/
+.cxx/
+.expo/
+CIKTI/
+release/
+*.apk
+*.aab
+*.exe
+*.so
+*.log
+
+# Gizli bilgiler ve imza anahtarlari (GitHub'a asla gonderilmez)
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+*.pem
+*.p12
+android-signing/
+eski-imza-anahtari/
+set-paytr-secrets.cmd
+
+# Ucuncu taraf arac (kendi git deposu var)
+Willtoyou/araclar/Mobile-Security-Framework-MobSF/

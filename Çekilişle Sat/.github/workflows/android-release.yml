@@ -1,0 +1,83 @@
+# "v1.0.1" gibi bir etiket gönderince iki uygulamanın da imzalı AAB ve APK'sını üretir.
+# Kullanıcı uygulaması ayrıca Google Play "iç test" kanalına yüklenir.
+# Gerekli gizli değerler (GitHub > Settings > Secrets and variables > Actions): bkz. ANDROID-BUILD.md
+name: Android yayın
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - app: user
+            dir: android
+            ks_b64: ANDROID_KEYSTORE_BASE64
+            ks_pass: ANDROID_KEYSTORE_PASSWORD
+            ks_alias: ANDROID_KEY_ALIAS
+            jks: cekilislesat-release.jks
+            package: com.cekilislesat.app
+          - app: admin
+            dir: android-admin
+            ks_b64: ANDROID_ADMIN_KEYSTORE_BASE64
+            ks_pass: ANDROID_ADMIN_KEYSTORE_PASSWORD
+            ks_alias: ANDROID_ADMIN_KEY_ALIAS
+            jks: cekilislesat-admin-release.jks
+            package: com.cekilislesat.admin
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Bağımlılıklar ve tür kontrolü
+        run: |
+          npm ci
+          npx tsc --noEmit
+
+      - name: İmza anahtarını hazırla (${{ matrix.app }})
+        working-directory: ${{ matrix.dir }}
+        env:
+          KS_B64: ${{ secrets[matrix.ks_b64] }}
+          KS_PASS: ${{ secrets[matrix.ks_pass] }}
+          KS_ALIAS: ${{ secrets[matrix.ks_alias] }}
+          JKS: ${{ matrix.jks }}
+        run: |
+          echo "$KS_B64" | base64 -d > "$JKS"
+          printf 'storeFile=%s\nstorePassword=%s\nkeyAlias=%s\nkeyPassword=%s\n' "$JKS" "$KS_PASS" "$KS_ALIAS" "$KS_PASS" > keystore.properties
+
+      - name: AAB ve APK derle (${{ matrix.app }})
+        working-directory: ${{ matrix.dir }}
+        run: ./gradlew bundleRelease assembleRelease --no-daemon -PversionCode=${{ github.run_number }} -PversionName=${{ github.ref_name }}
+        env:
+          APP_VARIANT: ${{ matrix.app }}
+          EXPO_PUBLIC_SUPABASE_URL: ${{ secrets.EXPO_PUBLIC_SUPABASE_URL }}
+          EXPO_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.EXPO_PUBLIC_SUPABASE_ANON_KEY }}
+
+      # Yönetim uygulaması Play'e yüklenmez; AAB/APK artefaktından alınır (isterseniz bu adımı admin için de açın)
+      - name: Google Play iç test kanalına yükle
+        if: matrix.app == 'user'
+        uses: r0adkll/upload-google-play@v1
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          packageName: ${{ matrix.package }}
+          releaseFiles: ${{ matrix.dir }}/app/build/outputs/bundle/release/app-release.aab
+          track: internal
+          status: completed
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-${{ matrix.app }}-release
+          path: |
+            ${{ matrix.dir }}/app/build/outputs/bundle/release/app-release.aab
+            ${{ matrix.dir }}/app/build/outputs/apk/release/app-release.apk

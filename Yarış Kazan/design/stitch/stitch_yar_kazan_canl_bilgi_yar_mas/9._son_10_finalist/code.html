@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="tr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;background-color:#0d1322;color:#dde2f7;font-family:'Plus Jakarta Sans',sans-serif;-webkit-font-smoothing:antialiased;}body{overscroll-behavior:none;min-height:100vh;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: 'class', theme: { extend: { colors: { 'surface-dim': '#0d1322', 'on-error-container': '#ffdad6', 'inverse-surface': '#dde2f7', 'inverse-on-surface': '#2a3040', 'on-primary-fixed': '#351000', 'on-surface-variant': '#e2bfb0', 'surface': '#0d1322', 'on-tertiary-fixed-variant': '#005236', 'on-tertiary-fixed': '#002113', 'on-primary': '#561f00', 'tertiary-container': '#00ae78', 'on-background': '#dde2f7', 'secondary-fixed': '#ffddb8', 'on-tertiary': '#003824', 'on-surface': '#dde2f7', 'secondary': '#ffb95f', 'surface-container': '#191f2f', 'on-primary-fixed-variant': '#7a3000', 'on-tertiary-container': '#003925', 'surface-variant': '#2f3445', 'surface-tint': '#ffb693', 'secondary-container': '#ee9800', 'primary-fixed-dim': '#ffb693', 'on-secondary-fixed-variant': '#653e00', 'surface-container-lowest': '#080e1d', 'error': '#ffb4ab', 'primary': '#ffb693', 'surface-container-high': '#242a3a', 'primary-fixed': '#ffdbcc', 'tertiary-fixed-dim': '#4edea3', 'inverse-primary': '#a04100', 'outline-variant': '#5a4136', 'on-primary-container': '#572000', 'surface-container-highest': '#2f3445', 'on-secondary-fixed': '#2a1700', 'primary-container': '#ff6b00', 'surface-container-low': '#151b2b', 'surface-bright': '#333949', 'tertiary-fixed': '#6ffbbe', 'outline': '#a98a7d', 'secondary-fixed-dim': '#ffb95f', 'on-secondary-container': '#5b3800', 'tertiary': '#4edea3', 'background': '#0d1322', 'on-secondary': '#472a00', 'error-container': '#93000a', 'on-error': '#690005' }, borderRadius: { 'DEFAULT': '0.25rem', 'lg': '0.5rem', 'xl': '0.75rem', 'full': '9999px' }, spacing: { 'gutter-mobile': '0.75rem', 'space-xs': '0.25rem', 'margin': '1.5rem', 'space-xl': '2rem', 'space-md': '1rem', 'margin-mobile': '1rem', 'space-lg': '1.5rem', 'space-sm': '0.5rem', 'gutter': '1rem' }, fontFamily: { 'headline-xl-mobile': ['Plus Jakarta Sans'], 'label-sm': ['Plus Jakarta Sans'], 'headline-lg-mobile': ['Plus Jakarta Sans'], 'label-md': ['Plus Jakarta Sans'], 'body-lg': ['Plus Jakarta Sans'], 'body-md': ['Plus Jakarta Sans'], 'headline-lg': ['Plus Jakarta Sans'], 'headline-md': ['Plus Jakarta Sans'], 'label-currency': ['JetBrains Mono'], 'headline-xl': ['Plus Jakarta Sans'], 'body-sm': ['Plus Jakarta Sans'], 'label-timer': ['JetBrains Mono'], 'headline-sm': ['Plus Jakarta Sans'] }, fontSize: { 'headline-xl-mobile': ['28px', { lineHeight: '34px', fontWeight: '800' }], 'label-sm': ['11px', { lineHeight: '14px', fontWeight: '600' }], 'headline-lg-mobile': ['22px', { lineHeight: '28px', fontWeight: '700' }], 'label-md': ['13px', { lineHeight: '18px', fontWeight: '600' }], 'body-lg': ['16px', { lineHeight: '24px', fontWeight: '500' }], 'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }], 'headline-lg': ['28px', { lineHeight: '36px', fontWeight: '700' }], 'headline-md': ['20px', { lineHeight: '26px', fontWeight: '700' }], 'label-currency': ['20px', { lineHeight: '24px', fontWeight: '700' }], 'headline-xl': ['36px', { lineHeight: '44px', fontWeight: '800' }], 'body-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }], 'label-timer': ['32px', { lineHeight: '36px', fontWeight: '700' }], 'headline-sm': ['18px', { lineHeight: '24px', fontWeight: '600' }] } } } }</script></head><body class="bg-surface text-on-surface flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.3)]"><div class="h-16 px-space-sm flex items-center justify-between"><div class="flex items-center gap-space-xs"><button class="w-11 h-11 flex items-center justify-center text-on-surface rounded-full hover:bg-surface-variant/40 transition-colors" onclick="history.back()"><span class="material-symbols-outlined text-2xl">arrow_back_ios_new</span></button><img alt="Yarış Kazan Logo" class="h-7 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDTo0AdjiLh0k6LvK5_ZjSqs42qUz95iCoIv7O3-NkUvpkrZphuCOYHlUt-kpXmQOJbWa9DIg8WKs0FP_fdc0VzyC6a7T4b5rJTASNPJ4u6K3ug_DBOtZW0yjs4znk4xiD2CAE91jgW1KZruP_W-DQxiKohdRcAxp8F9Ia54Tk2f3JaMDrik5z3KP-Hhc6CrWS6d1q_sOfKSo4hwSXWDJk4bpiKUQCqJoanzpkpyhvk"/><h1 class="text-headline-sm font-headline-sm text-on-surface truncate max-w-[140px]">Canlı Yarışma Arenası</h1></div><div class="flex items-center gap-space-sm"><div class="flex items-center gap-1 bg-surface-container-high/80 px-space-sm py-1 rounded-full shadow-[0_0_10px_rgba(238,152,0,0.2)]"><span class="material-symbols-outlined text-secondary text-sm">payments</span><span class="text-label-currency font-label-currency text-secondary text-xs font-bold">1.000.000 TL</span></div><img alt="Profile" class="w-8 h-8 rounded-full object-cover ring-1 ring-primary-container/40" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAxUdLlFKXHlO109Sr51hQQ5tiEffB8lD5tPxMSgdejvk7tl9Bn_S_rvC3PqeGYuip57F7X2DeRxaO1HQSqmUBkZbg1NtMXkIzDBXFRUXgoNeWieXi511sTZmhx2LhY6RIzaBs7DRDWpLwde_sS3QKa7X-xfw5Xu4WgCLm3EhIx9bGo58h7cMaUBlV8zeU21nwefUGojgl7lTwFPk_EzhXjADtPLpFOMaffKk1SfHRA"/></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 pb-safe bg-surface"><div class="flex flex-col w-full pb-24">
+<!-- GLOW AMBIENT SPOTLIGHT -->
+<div class="w-full relative px-margin-mobile pt-space-sm pb-space-xs">
+<div class="bg-gradient-to-r from-secondary/20 via-primary-container/25 to-secondary/15 rounded-xl p-space-sm shadow-xl relative overflow-hidden backdrop-blur-md">
+<div class="flex items-center justify-between mb-1">
+<span class="inline-flex items-center gap-1.5 px-space-xs py-0.5 rounded-full bg-secondary-container text-on-secondary font-label-sm text-label-sm uppercase tracking-wider shadow-sm">
+<span class="material-symbols-outlined text-xs animate-pulse" style="font-variation-settings: 'FILL' 1;">emoji_events</span>
+          Canlı Yayın
+        </span>
+<div class="flex items-center gap-1 text-tertiary font-label-currency text-label-sm">
+<span class="w-2 h-2 rounded-full bg-tertiary animate-ping"></span>
+<span>10 / 10 CANLI</span>
+</div>
+</div>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-secondary font-extrabold tracking-tight drop-shadow">
+        🏆 BÜYÜK FİNAL: SON 10 KİŞİ!
+      </h2>
+<p class="font-body-md text-body-md text-on-surface font-semibold mt-0.5">
+        1.000.000 TL İçin Canlı Görüntülü Mücadele
+      </p>
+<div class="flex items-center gap-1.5 mt-1 text-primary-fixed-dim font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-sm">lock_clock</span>
+<span>Tek kişi kalana kadar yarışma amansız devam ediyor!</span>
+</div>
+</div>
+</div>
+<!-- 10'LU FINALIST VIDEO GRID (2 SÜTUN) -->
+<div class="px-margin-mobile py-space-xs">
+<div class="grid grid-cols-2 gap-space-xs">
+<!-- 1. YARIŞMACI (KULLANICI) -->
+<div class="relative aspect-video rounded-lg overflow-hidden bg-surface-container-high shadow-lg group">
+<img class="w-full h-full object-cover" data-alt="Close up video selfie of a focused young Turkish finalist looking intently into the camera wearing headphones with dynamic neon blue and amber studio rim lighting on face" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCT2MZGPg8Aq-fVQ4xFiZiaPDlhgC0XkkEHcKhOSxyVNSmIYFpHiAc-BP93d3OYdhi9I5KBDU3Qi_5vOeOEkE2bE4BuOHsNay2ejoHvq4eOXB716hhAusgIQU7eGafyCtNaTzY_UQc_YpKS1w09Q3G_qfodugKN4FmNbiK3gtM760ORkYOeTQxrMD2DzZi9PwIJLD_UBq6As8BoHhSrl-wn4L-VVVlG5a8_Gw0ZVucw"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest/90 via-transparent to-surface-container-lowest/40"></div>
+<div class="absolute top-1 left-1 flex items-center gap-1 bg-primary-container/90 px-1.5 py-0.5 rounded-full shadow-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-on-primary animate-ping"></span>
+<span class="font-label-sm text-label-sm text-on-primary font-bold">SEN</span>
+</div>
+<div class="absolute top-1 right-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-xs text-tertiary bg-surface-container-lowest/70 p-0.5 rounded-full">mic</span>
+<span class="material-symbols-outlined text-xs text-secondary bg-surface-container-lowest/70 p-0.5 rounded-full">videocam</span>
+</div>
+<div class="absolute bottom-1 left-1.5 right-1.5 flex items-center justify-between text-on-surface">
+<span class="font-label-sm text-label-sm font-bold truncate">Sen (İstanbul)</span>
+<span class="font-label-currency text-label-sm text-secondary">₺1M</span>
+</div>
+</div>
+<!-- 2. CAN -->
+<div class="relative aspect-video rounded-lg overflow-hidden bg-surface-container-high shadow-lg">
+<img class="w-full h-full object-cover" data-alt="Portrait stream feed of a cheerful Turkish man named Can from Izmir smiling competitively under warm golden television studio light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-2NBnpYRhpIOARmOVUiT_xCBAIeabIpgLj2P5cgFW6zi-qa35e1YrXWQeeDgIuM3XrGU6yEmIWHlPcfF0r1iTlNWe0AVQyo5bQqkBngzoZs3aFqrdgiIvE3pefeKwUz2bnMVi0BLFDc6ypjNOBOlQdWxWsFzP3_SRcy_ANQoH9y8ZBGf75ekHzArpbGgOkrx1rcLlscDLO_mm8GZlBhflhtsY3nupnEXBTGSo-VqK"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest/90 via-transparent to-surface-container-lowest/40"></div>
+<div class="absolute top-1 right-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-xs text-tertiary bg-surface-container-lowest/70 p-0.5 rounded-full">mic</span>
+</div>
+<div class="absolute bottom-1 left-1.5 right-1.5 flex items-center justify-between text-on-surface">
+<span class="font-label-sm text-label-sm font-semibold truncate">Can (İzmir)</span>
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary animate-pulse"></span>
+</div>
+</div>
+<!-- 3. MERVE -->
+<div class="relative aspect-video rounded-lg overflow-hidden bg-surface-container-high shadow-lg">
+<img class="w-full h-full object-cover" data-alt="Webcam stream frame of a young woman Merve from Berlin with modern studio glasses concentrating intensely on a quiz game" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZ45s9Z_FN_UW835GCa_rPjJUH6lB7G41JN1R7KzWcKlP8VmeWyx_rHCye3x5DzGT6k8f2xElFEvHxiX5CafeQPAywvPevMleHseI9H9yvvuRmTx00o4OahjaHbyZ2UG7eyNl-j1vuYGmQ_cei-CbOt8k9v0bUBHZXcomucGETXvERBb6YQGZIl7mIXUGuXXTjsSPCvREkEZF3-xnXjUcXARYKEq8HmHGVVDq131dr"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest/90 via-transparent to-surface-container-lowest/40"></div>
+<div class="absolute top-1 right-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-xs text-tertiary bg-surface-container-lowest/70 p-0.5 rounded-full">mic</span>
+</div>
+<div class="absolute bottom-1 left-1.5 right-1.5 flex items-center justify-between text-on-surface">
+<span class="font-label-sm text-label-sm font-semibold truncate">Merve (Berlin)</span>
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+</div>
+</div>
+<!-- 4. BARIŞ -->
+<div class="relative aspect-video rounded-lg overflow-hidden bg-surface-container-high shadow-lg">
+<img class="w-full h-full object-cover" data-alt="High quality webcam video of a young stylish man Baris from Ankara thinking under cinematic dark blue quiz show stage lights" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHiri0o3tP9unHdL1H3S6kv_RqeC7AMG4uBxDDOaTYATX0YRzvNF9C7STZldQ8QLy2r13q5Wmd9tOoZ_mwZ8xJ9LdFm7xvILeQRw68eaE7GbaBgkdK7eyhinITm0d2cBfQ0PmshgAiHGzF5hHJ0iakpBM8uAPTz7Oo35QiZjfp7aQ6Ptp6P4d6kk_9fV5mdNtXoqirR1_VN9Ran4YphsnRNJNzFP38_V2iF5Bga2xV"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest/90 via-transparent to-surface-container-lowest/40"></div>
+<div class="absolute top-1 right-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-xs text-outline bg-surface-container-lowest/70 p-0.5 rounded-full">mic_off</span>
+</div>
+<div class="absolute bottom-1 left-1.5 right-1.5 flex items-center justify-between text-on-surface">
+<span class="font-label-sm text-label-sm font-semibold truncate">Barış (Ankara)</span>
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+</div>
+</div>
+<!-- 5. SELEN -->
+<div class="relative aspect-video rounded-lg overflow-hidden bg-surface-container-high shadow-lg">
+<img class="w-full h-full object-cover" data-alt="Video feed shot of Selen from Bursa with an excited and eager expression under golden tournament lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD6LDUEjOIPpHfSM0EK7DDpbeoVNT8_Tkg_xgu3EJjJjzoFWSXqVAQxZrIIqwKlZdDu49g99LeA6Dg8kJYGhuJI6F0j7_JB1CsdGaaYvmnSKAEajIM6nWNg__pGWpxP8yeGoI2a5-ATcHn-pKQCI-N1gWezP1bpSXSChYA2PV90OAJR_5jAX2rm5fi5m7KF8ReYoo1n6f3t5oevy7pWz9DF8fcZwnh6rWStLeipLPiI"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest/90 via-transparent to-surface-container-lowest/40"></div>
+<div class="absolute top-1 right-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-xs text-tertiary bg-surface-container-lowest/70 p-0.5 rounded-full">mic</span>
+</div>
+<div class="absolute bottom-1 left-1.5 right-1.5 flex items-center justify-between text-on-surface">
+<span class="font-label-sm text-label-sm font-semibold truncate">Selen (Bursa)</span>
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+</div>
+</div>
+<!-- 6. DENİZ -->
+<div class="relative aspect-video rounded-lg overflow-hidden bg-surface-container-high shadow-lg">
+<img class="w-full h-full object-cover" data-alt="Live camera stream of Deniz from Antalya wearing casual dark hoodie looking at quiz timer intensely" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAfM1gxiY0KIfvC2NY1zdzGl41w8bcp5aDsoqI9He3wf0ckY0YrluIhbookClXciClyDOq-Se5P8140_mvGjksl1JMxK7XOxTJP0NsAfaraXLpxiFZ25kOXZhsawdMjz-gzlvgunatNZtoVe1v5gN1sLdUWAgN8ozBzr6pQrPWYQNNCeXK9jrSEI61Npf-tGIK-h8-Mpaf2dRYNnpRkv3IFJc1-2fCke_Sk0pm8_QMG"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest/90 via-transparent to-surface-container-lowest/40"></div>
+<div class="absolute top-1 right-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-xs text-tertiary bg-surface-container-lowest/70 p-0.5 rounded-full">mic</span>
+</div>
+<div class="absolute bottom-1 left-1.5 right-1.5 flex items-center justify-between text-on-surface">
+<span class="font-label-sm text-label-sm font-semibold truncate">Deniz (Antalya)</span>
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+</div>
+</div>
+<!-- 7. ZEYNEP -->
+<div class="relative aspect-video rounded-lg overflow-hidden bg-surface-container-high shadow-lg">
+<img class="w-full h-full object-cover" data-alt="Live camera portrait of Zeynep from Eskisehir looking focused with slight smirk and confident posture in game show stream" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAU7QbD4NQdmXOz0iehQ0bgdIKJQ3wqQ6utIFFWjU8zohhErIekyoYVkGeH_DXK9mNAZsLYUORUgAujYfxDPXQHW-zfrdOdSdl6p9VtIXKqT8T6jvwqQFThxx8RIQ9_f0UFBtt_z2w9S6fnrlnmg1FnpEhAWwUaHTZfQjQzvDKbZ52CZgf8qKMIS_We6v8UipmQU88IhjBJ28tF4WkrMGXb4_27qJcbNFuQW5ip4T9p"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest/90 via-transparent to-surface-container-lowest/40"></div>
+<div class="absolute top-1 right-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-xs text-tertiary bg-surface-container-lowest/70 p-0.5 rounded-full">mic</span>
+</div>
+<div class="absolute bottom-1 left-1.5 right-1.5 flex items-center justify-between text-on-surface">
+<span class="font-label-sm text-label-sm font-semibold truncate">Zeynep (Eskişehir)</span>
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+</div>
+</div>
+<!-- 8. EMRE -->
+<div class="relative aspect-video rounded-lg overflow-hidden bg-surface-container-high shadow-lg">
+<img class="w-full h-full object-cover" data-alt="Live webcam frame of Emre from Trabzon with headset microphone giving an energetic thumbs up gesture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC4gOsZQQ8WmoTcB_j2ToYWned9_-1xidXUxoys6G-ukUUjjkRrmUcJze_bGbb4YeUPsAy7SwsNiMhQ6TjeDMjqiX2RwSBMcy9HSbvh0tAyNV6tD7Q-iH-8bXYMFSasXWmdGGZiMWB0C4g3vS2mNcF33W3TtkQYUoZaV9wPXEl1tJI7QDrF7vzcINW6rhpOWHWvRKLo8bdNvlY8ppyEHwdDTQnhPusHVS-O_4KOF5Xs"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest/90 via-transparent to-surface-container-lowest/40"></div>
+<div class="absolute top-1 right-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-xs text-outline bg-surface-container-lowest/70 p-0.5 rounded-full">mic_off</span>
+</div>
+<div class="absolute bottom-1 left-1.5 right-1.5 flex items-center justify-between text-on-surface">
+<span class="font-label-sm text-label-sm font-semibold truncate">Emre (Trabzon)</span>
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+</div>
+</div>
+<!-- 9. AYŞE -->
+<div class="relative aspect-video rounded-lg overflow-hidden bg-surface-container-high shadow-lg">
+<img class="w-full h-full object-cover" data-alt="Live broadcast card of Ayse from Adana biting her lip nervously awaiting next quiz challenge question" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB20PLE-BnH1Q9M1tZpFwudeiuipaLSfiARFc74Tll_-gfruailqmyvcbyy3P5dqeGhFI7U2t5-mWRTZK2vtn9ubBQOpEKRY6RnMQfNVxWB8fzqY0F9vrD4BrPckon5eLuK2MIRlsXI8VjthUwRkkufUmq80ckh8bsJS5MSfWcX3QrFRwMrbCMumNm_yG9OV1jEVL694B5VefAvMEAjAilejGWzsJv2ekCbpJlA6kBE"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest/90 via-transparent to-surface-container-lowest/40"></div>
+<div class="absolute top-1 right-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-xs text-tertiary bg-surface-container-lowest/70 p-0.5 rounded-full">mic</span>
+</div>
+<div class="absolute bottom-1 left-1.5 right-1.5 flex items-center justify-between text-on-surface">
+<span class="font-label-sm text-label-sm font-semibold truncate">Ayşe (Adana)</span>
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+</div>
+</div>
+<!-- 10. BERK -->
+<div class="relative aspect-video rounded-lg overflow-hidden bg-surface-container-high shadow-lg">
+<img class="w-full h-full object-cover" data-alt="Live webcam video stream of Berk from London wearing glasses and dark turtleneck in a modern flat with neon background ambiance" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBUacmv7AaG8VO5VtJ-lJsqltvO6UOqQtGBEFWdZcvesuNwpdaaY9KRB56u1UwW0fl2eYiFFJ5TOt8zh5MHRoSy0lNpKSVj3qjJJfcFncrBw06yzCmZ6tyOOzQmU2ljBMily0CazSqRAR9xby41W2QzZFQSUjXDGfguJMCD0Ty23avRpHljIzqoGn-0ZfE-h5uxigkob_g5jC4HJSAVKj63BarVBWRqtdFfZgnPIBdb"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest/90 via-transparent to-surface-container-lowest/40"></div>
+<div class="absolute top-1 right-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-xs text-tertiary bg-surface-container-lowest/70 p-0.5 rounded-full">mic</span>
+</div>
+<div class="absolute bottom-1 left-1.5 right-1.5 flex items-center justify-between text-on-surface">
+<span class="font-label-sm text-label-sm font-semibold truncate">Berk (Londra)</span>
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+</div>
+</div>
+</div>
+</div>
+<!-- AKTİF FİNAL SORUSU KARTI -->
+<div class="px-margin-mobile pt-space-xs pb-space-sm">
+<div class="bg-surface-container-high rounded-xl p-space-md shadow-2xl relative overflow-hidden backdrop-blur-xl">
+<!-- TIMER & BADGE BAR -->
+<div class="flex items-center justify-between mb-space-xs">
+<span class="px-space-xs py-0.5 rounded-full bg-primary-container text-on-primary font-label-sm text-label-sm uppercase font-bold tracking-wider shadow-sm">
+          FİNAL SORU 15
+        </span>
+<div class="flex items-center gap-1.5 bg-surface-container-lowest/80 px-space-sm py-1 rounded-full shadow-inner">
+<span class="material-symbols-outlined text-primary-container text-sm animate-pulse">timer</span>
+<span class="font-label-timer text-headline-sm text-primary-container font-black tracking-widest" id="countdown-val">08</span>
+<span class="font-label-sm text-label-sm text-outline">sn</span>
+</div>
+</div>
+<!-- QUESTION TEXT -->
+<h3 class="font-headline-md text-headline-md text-on-surface font-bold leading-snug my-space-xs">
+        James Webb Uzay Teleskobu'nun konuşlandığı Lagrange noktası hangisidir?
+      </h3>
+<!-- 4 OPTIONS COMPACT GRID -->
+<div class="grid grid-cols-2 gap-space-xs mt-space-sm">
+<button class="group flex items-center gap-space-xs p-space-xs rounded-lg bg-surface-container hover:bg-surface-variant active:scale-95 transition-all text-left" type="button">
+<span class="w-7 h-7 flex-shrink-0 flex items-center justify-center rounded-md bg-surface-container-highest text-secondary font-label-currency text-label-md font-bold">A</span>
+<span class="font-body-md text-body-md text-on-surface font-medium truncate">L1 Noktası</span>
+</button>
+<button class="group flex items-center gap-space-xs p-space-xs rounded-lg bg-primary-container/20 shadow-[0_0_12px_rgba(255,107,0,0.35)] active:scale-95 transition-all text-left" type="button">
+<span class="w-7 h-7 flex-shrink-0 flex items-center justify-center rounded-md bg-primary-container text-on-primary font-label-currency text-label-md font-bold">B</span>
+<span class="font-body-md text-body-md text-on-surface font-semibold truncate">L2 Noktası</span>
+</button>
+<button class="group flex items-center gap-space-xs p-space-xs rounded-lg bg-surface-container hover:bg-surface-variant active:scale-95 transition-all text-left" type="button">
+<span class="w-7 h-7 flex-shrink-0 flex items-center justify-center rounded-md bg-surface-container-highest text-secondary font-label-currency text-label-md font-bold">C</span>
+<span class="font-body-md text-body-md text-on-surface font-medium truncate">L3 Noktası</span>
+</button>
+<button class="group flex items-center gap-space-xs p-space-xs rounded-lg bg-surface-container hover:bg-surface-variant active:scale-95 transition-all text-left" type="button">
+<span class="w-7 h-7 flex-shrink-0 flex items-center justify-center rounded-md bg-surface-container-highest text-secondary font-label-currency text-label-md font-bold">D</span>
+<span class="font-body-md text-body-md text-on-surface font-medium truncate">L4 Noktası</span>
+</button>
+</div>
+</div>
+</div>
+<!-- FIXED BOTTOM CONTROLS FOR USER FEED -->
+<div class="fixed bottom-0 left-0 right-0 z-40 bg-surface-container-lowest/90 backdrop-blur-xl px-margin-mobile py-2.5 shadow-[0_-4px_20px_rgba(0,0,0,0.5)]">
+<div class="max-w-md mx-auto flex items-center justify-between">
+<!-- MIKROFON -->
+<button class="flex flex-col items-center gap-1 text-tertiary active:scale-90 transition-transform" id="btn-mic" type="button">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center shadow-md">
+<span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">mic</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface">Mikrofon</span>
+</button>
+<!-- KAMERA DEĞİŞTİR -->
+<button class="flex flex-col items-center gap-1 text-on-surface active:scale-90 transition-transform" id="btn-cam" type="button">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center shadow-md">
+<span class="material-symbols-outlined text-xl">flip_camera_ios</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface">Kamera</span>
+</button>
+<!-- YAYIN KALİTESİ HD -->
+<div class="flex flex-col items-center gap-1 text-secondary">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center shadow-md">
+<span class="material-symbols-outlined text-xl">hd</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary font-bold">1080p Canlı</span>
+</div>
+<!-- KULAKLIK / SES DÜZEYİ -->
+<button class="flex flex-col items-center gap-1 text-on-surface active:scale-90 transition-transform" id="btn-audio" type="button">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center shadow-md">
+<span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">headphones</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface">Stüdyo</span>
+</button>
+<!-- ACİL JOKER BUTONU -->
+<button class="flex flex-col items-center gap-1 text-primary-container active:scale-90 transition-transform" type="button">
+<div class="w-10 h-10 rounded-full bg-primary-container/20 flex items-center justify-center shadow-[0_0_12px_rgba(255,107,0,0.4)]">
+<span class="material-symbols-outlined text-xl text-primary-container font-black">bolt</span>
+</div>
+<span class="font-label-sm text-label-sm text-primary-container font-bold">Pas Geç (1)</span>
+</button>
+</div>
+</div>
+</div>
+<script>
+  (function() {
+    let timeLeft = 8;
+    const timerElem = document.getElementById('countdown-val');
+    if (timerElem) {
+      const interval = setInterval(() => {
+        timeLeft--;
+        if (timeLeft >= 0) {
+          timerElem.textContent = timeLeft < 10 ? '0' + timeLeft : timeLeft;
+        } else {
+          clearInterval(interval);
+        }
+      }, 1000);
+    }
+
+    const micBtn = document.getElementById('btn-mic');
+    if (micBtn) {
+      let micOpen = true;
+      micBtn.addEventListener('click', () => {
+        micOpen = !micOpen;
+        const icon = micBtn.querySelector('.material-symbols-outlined');
+        if (icon) {
+          icon.textContent = micOpen ? 'mic' : 'mic_off';
+          micBtn.className = micOpen 
+            ? 'flex flex-col items-center gap-1 text-tertiary active:scale-90 transition-transform' 
+            : 'flex flex-col items-center gap-1 text-error active:scale-90 transition-transform';
+        }
+      });
+    }
+  })();
+</script></main></body></html>

@@ -1,0 +1,33 @@
+# Gizli bilgiler (asla depoya girmez)
+.env
+.env.*
+!.env.example
+**/keystore.properties
+*.jks
+*.keystore
+**/local.properties
+*.pem
+
+# Derleme çıktıları ve bağımlılıklar
+node_modules/
+dist/
+**/android/build/
+**/android/app/build/
+**/android/.gradle/
+**/android/capacitor-cordova-android-plugins/
+**/android/app/src/main/assets/public/
+**/android/app/src/main/assets/capacitor.*.json
+**/android/app/src/main/assets/native-bridge.js
+.gradle/
+
+# Bu bilgisayara özel araçlar ve teslim dosyaları
+araclar/
+CIKTI/
+.vscode/
+*.log
+.idea/
+
+test-results/
+playwright-report/
+
+*.tsbuildinfo

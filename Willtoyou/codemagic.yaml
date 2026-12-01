@@ -1,0 +1,53 @@
+# iOS: Mac gerekmeden bulutta derler, imzalar ve TestFlight'a yükler.
+# Kurulum adımları için YAYIN-HATTI.md dosyasına bakın (Apple hesabı ve App Store Connect API anahtarı gerekir).
+workflows:
+  ios-testflight:
+    name: iOS TestFlight
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    integrations:
+      app_store_connect: WillToYou-ASC   # Codemagic > Teams > Integrations içinde tanımlanır
+    environment:
+      node: 22
+      xcode: latest
+      groups:
+        - willtoyou_env                 # VITE_SUPABASE_URL, VITE_SUPABASE_ANON_KEY, VITE_PUBLIC_URL
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.willtoyou.app
+      vars:
+        BUNDLE_ID: com.willtoyou.app
+    triggering:
+      events:
+        - tag
+      tag_patterns:
+        - pattern: 'v*'
+          include: true
+    scripts:
+      - name: Bağımlılıklar ve web derlemesi
+        script: |
+          cd project
+          npm ci
+          npm test
+          npm run build
+      - name: iOS projesini ekle ve eşitle
+        script: |
+          cd project
+          [ -d ios ] || npx cap add ios
+          npx cap sync ios
+      - name: İmzalama ayarı
+        script: |
+          xcode-project use-profiles --project project/ios/App/App.xcodeproj
+      - name: Sürüm numarasını artır
+        script: |
+          cd project/ios/App
+          agvtool new-version -all $(($BUILD_NUMBER + 1))
+      - name: IPA derle
+        script: |
+          xcode-project build-ipa --project project/ios/App/App.xcodeproj --scheme App
+    artifacts:
+      - build/ios/ipa/*.ipa
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true

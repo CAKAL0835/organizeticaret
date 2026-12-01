@@ -1,0 +1,63 @@
+# "v1.0.1" gibi bir etiket gönderince: imzalı AAB üretir ve Google Play "iç test" kanalına yükler.
+# Gerekli gizli değerler (GitHub > Settings > Secrets and variables > Actions): bkz. YAYIN-HATTI.md
+name: Android yayın
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: project/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Web derlemesi
+        working-directory: project
+        run: |
+          npm ci
+          npm test
+          npm run build
+          npx cap sync android
+        env:
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+          VITE_PUBLIC_URL: ${{ secrets.VITE_PUBLIC_URL }}
+
+      - name: İmza anahtarını hazırla
+        working-directory: project/android
+        env:
+          KS_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KS_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+        run: |
+          echo "$KS_B64" | base64 -d > willtoyou-upload.jks
+          printf 'storeFile=willtoyou-upload.jks\nstorePassword=%s\nkeyAlias=%s\nkeyPassword=%s\n' "$KS_PASS" "$KS_ALIAS" "$KS_PASS" > keystore.properties
+
+      - name: AAB derle
+        working-directory: project/android
+        run: ./gradlew bundleRelease --no-daemon -PversionCode=${{ github.run_number }} -PversionName=${{ github.ref_name }}
+
+      - name: Google Play iç test kanalına yükle
+        uses: r0adkll/upload-google-play@v1
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          packageName: com.willtoyou.app
+          releaseFiles: project/android/app/build/outputs/bundle/release/app-release.aab
+          track: internal
+          status: completed
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aab
+          path: project/android/app/build/outputs/bundle/release/app-release.aab

@@ -1,0 +1,46 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; overflow-x: hidden; }
+  html, body, #root { max-width: 100%; }
+  input, select, textarea { min-width: 0; max-width: 100%; }
+  body {
+    overflow-x: clip;
+    @apply bg-gray-50 text-gray-800 antialiased;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+  h1, h2 { font-family: 'Fraunces', Georgia, serif; letter-spacing: -0.015em; }
+  button, a { transition-property: color, background-color, border-color, box-shadow, transform, opacity; transition-duration: .2s; }
+  button:not(:disabled):active { transform: scale(.97); }
+  ::selection { background: #fed7aa; color: #7c2d12; }
+}
+
+/* Panel geçişi: aktif sekme değişince içerik yumuşakça gelir */
+.page-enter { animation: fade-up .5s cubic-bezier(.2,.7,.2,1) backwards; }
+
+/* Izgaralardaki kartlar sırayla belirir */
+.page-enter .grid > * { animation: fade-up .55s cubic-bezier(.2,.7,.2,1) backwards; }
+.page-enter .grid > *:nth-child(1) { animation-delay: .04s; }
+.page-enter .grid > *:nth-child(2) { animation-delay: .09s; }
+.page-enter .grid > *:nth-child(3) { animation-delay: .14s; }
+.page-enter .grid > *:nth-child(4) { animation-delay: .19s; }
+.page-enter .grid > *:nth-child(5) { animation-delay: .24s; }
+.page-enter .grid > *:nth-child(6) { animation-delay: .29s; }
+.page-enter .grid > *:nth-child(n+7) { animation-delay: .34s; }
+
+/* Kartlar: hafif yükselme */
+.page-enter .group { transition: transform .25s ease, box-shadow .25s ease; }
+.page-enter .group:hover { transform: translateY(-3px); }
+
+/* Modallar: arka plan solar, pencere büyüyerek gelir */
+.fixed.inset-0.z-50 { animation: fade-in .25s ease-out both; }
+.fixed.inset-0.z-50 > div { animation: scale-in .35s cubic-bezier(.2,.8,.2,1) both; }
+
+/* Form alanları: odakta yumuşak halka */
+input, textarea, select { transition: box-shadow .2s ease, border-color .2s ease; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+}
