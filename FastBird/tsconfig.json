@@ -6,6 +6,7 @@
       "@/*": ["./*"]
     }
   },
+  "exclude": ["_unused", "_admin_separate", "node_modules", "supabase/functions"],
   "include": [
     "**/*.ts",
     "**/*.tsx",

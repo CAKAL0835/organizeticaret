@@ -36,6 +36,8 @@ export default function SearchingView({ requestId }: { requestId: string }) {
   const [offer, setOffer] = useState<OfferRow | null>(null);
   const [history, setHistory] = useState<OfferRow[]>([]);
   const [noneAvailable, setNoneAvailable] = useState(false);
+  const [serviceDown, setServiceDown] = useState(false);
+  const failures = useRef(0);
   const [nearbyCount, setNearbyCount] = useState<number | null>(null);
   const [courier, setCourier] = useState<{ full_name: string; phone: string } | null>(null);
   const [now, setNow] = useState(Date.now());
@@ -89,6 +91,8 @@ export default function SearchingView({ requestId }: { requestId: string }) {
     inflight.current = true;
     try {
       const result = await dispatchService.tick(requestId);
+      failures.current = 0;
+      setServiceDown(false);
       if (result.status !== 'searching') {
         applyRequest(await dispatchService.getRequest(requestId));
         return;
@@ -103,6 +107,9 @@ export default function SearchingView({ requestId }: { requestId: string }) {
       }
     } catch (e) {
       console.log('Dispatch tick error:', e);
+      // Üst üste hata: eşleştirme servisi kapalı olabilir; kullanıcıya sessiz kalma
+      failures.current += 1;
+      if (failures.current >= 2) setServiceDown(true);
       nextTickAt.current = Date.now() + NO_COURIER_RETRY_MS;
     } finally {
       inflight.current = false;
@@ -320,7 +327,7 @@ export default function SearchingView({ requestId }: { requestId: string }) {
             {offer ? fmt(t.searching.searchingNth, { n: offer.position }) : t.searching.searchingNearest}
           </Text>
           <Text style={[styles.muted, { textAlign: 'center' }]}>
-            {noneAvailable && !offer ? t.searching.noneAvailable : t.searching.sortingInfo}
+            {serviceDown ? t.searching.serviceDown : noneAvailable && !offer ? t.searching.noneAvailable : t.searching.sortingInfo}
           </Text>
 
           <View style={{ marginVertical: 18 }}>
@@ -475,9 +482,9 @@ const styles = StyleSheet.create({
   routeLine: { flex: 1, width: 0, borderLeftWidth: 2, borderStyle: 'dashed', borderColor: colors.primarySoftBorder, marginVertical: 4 },
   routeLabel: { fontFamily: fonts.bold, fontSize: 11, letterSpacing: 0.6 },
   routeText: { fontFamily: fonts.medium, fontSize: 15, color: colors.text, marginTop: 2 },
-  metaBar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', backgroundColor: colors.cardTint, borderRadius: radius.lg, padding: 10, marginTop: 16 },
+  metaBar: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, alignItems: 'center', justifyContent: 'space-between', backgroundColor: colors.cardTint, borderRadius: radius.lg, padding: 10, marginTop: 16 },
   metaText: { fontFamily: fonts.semibold, fontSize: 13, color: colors.text },
-  tariff: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#FFFFFF', borderRadius: radius.md, paddingHorizontal: 8, paddingVertical: 4 },
+  tariff: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', flexShrink: 1, gap: 4, backgroundColor: '#FFFFFF', borderRadius: radius.md, paddingHorizontal: 8, paddingVertical: 4 },
   tariffLabel: { fontFamily: fonts.semibold, fontSize: 11, color: colors.primaryText },
   tariffValue: { fontFamily: fonts.bold, fontSize: 12, color: colors.text },
 

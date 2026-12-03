@@ -1,8 +1,9 @@
+import { clearLocalSession } from '../../utils/session';
 import React, { useCallback, useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, Pressable, Share, Alert, Platform } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { User, Share2, Gift, Pencil, Shield, LogOut, TrendingUp, ListChecks, CircleCheck, CircleX, Zap } from 'lucide-react-native';
+import { User, Share2, Gift, Pencil, Shield, LogOut, TrendingUp, ListChecks, CircleCheck, CircleX, Zap, IdCard } from 'lucide-react-native';
 import AppHeader from '../../components/ui/AppHeader';
 import { supabase } from '../../utils/supabase';
 import { dispatchService, CourierRequestRow } from '../../services/dispatch';
@@ -50,7 +51,7 @@ export default function ProfileScreen() {
   const logout = async () => {
     const doLogout = async () => {
       await supabase.auth.signOut().catch(() => {});
-      await AsyncStorage.clear();
+      await clearLocalSession();
       router.replace('/auth/login');
     };
     if (Platform.OS === 'web') {
@@ -131,11 +132,13 @@ export default function ProfileScreen() {
               </Pressable>
             </View>
 
-            {/* Admin — yalnızca admin hesaplarına */}
-            {profile.user_type === 'admin' && (
-              <Pressable style={[card, styles.row, { padding: 14 }]} onPress={() => router.push('/admin')}>
-                <Shield size={20} color={colors.navy} />
-                <Text style={[styles.menuText, { flex: 1 }]}>{t.profile.admin}</Text>
+            {/* Kurye belgeleri */}
+            {profile.user_type === 'courier' && (
+              <Pressable style={[card, styles.row, { padding: 14 }]} onPress={() => router.push('/courier-docs' as any)}>
+                <View style={styles.oppIcon}>
+                  <IdCard size={20} color={colors.emerald} />
+                </View>
+                <Text style={[styles.menuText, { flex: 1 }]}>{t.ai.docsTitle}</Text>
                 <Chev size={18} color={colors.textSoft} />
               </Pressable>
             )}

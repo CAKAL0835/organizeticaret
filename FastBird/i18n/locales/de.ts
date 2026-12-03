@@ -164,6 +164,7 @@ const de: Dict = {
   },
 
   searching: {
+    serviceDown: "Der Vermittlungsdienst ist nicht erreichbar. Es wird automatisch erneut versucht...",
     liveRadar: 'LIVE-RADAR',
     coverage: '{{count}} Kuriere in Reichweite',
     liveSync: 'Live synchronisiert',
@@ -330,7 +331,7 @@ const de: Dict = {
         subtitle: 'Wachstumschance im Ökosystem',
         badge: 'Anteilsverkauf aktiv',
         description:
-          'Anteilsverkauf für To You, die neue App im FastBird-Ökosystem. Frühe Investitionspartnerschaft exklusiv für FastBird-Nutzer und -Kuriere.',
+          'Anteilsverkauf für WillToYou, die neue App im FastBird-Ökosystem. Frühe Investitionspartnerschaft exklusiv für FastBird-Nutzer und -Kuriere.',
         highlight: '',
       },
       'acil-destek': {
@@ -481,6 +482,8 @@ const de: Dict = {
   },
 
   profileEdit: {
+    street: "Straße",
+    building: "Hausnr. / Wohnung",
     title: 'Profil bearbeiten',
     personal: 'Persönliche Daten',
     fullName: 'Vollständiger Name',
@@ -580,6 +583,15 @@ const de: Dict = {
   },
 
   payment: {
+    secureTitle: 'Sichere Zahlung',
+    secureInfo: 'Die Zahlung erfolgt auf der sicheren PayTR-Zahlungsseite. Ihre Kartendaten werden weder an FastBird übermittelt noch gespeichert.',
+    payButton: 'Weiter zur Zahlung — {{amount}} USD',
+    waiting: 'Warte auf Zahlung… Schließen Sie die Zahlung auf der geöffneten Seite ab.',
+    failed: 'Die Zahlung konnte nicht abgeschlossen werden. Bitte versuchen Sie es erneut.',
+    timeout: 'Noch keine Zahlungsbestätigung. Wenn Sie bezahlt haben, wird Ihre Mitgliedschaft in wenigen Minuten automatisch aktiviert.',
+    unavailable: 'Die Online-Zahlung ist derzeit nicht verfügbar. Bitte versuchen Sie es später erneut.',
+    trialNote: 'Die Online-Zahlung ist noch nicht aktiv: Ihre Mitgliedschaft startet als kostenlose Testphase.',
+    trialButton: 'Kostenlos starten',
     cardInvalid: 'Gültige Kartennummer eingeben',
     expiryInvalid: 'Gültiges Ablaufdatum eingeben',
     cvvInvalid: 'Gültige CVV eingeben',
@@ -608,6 +620,10 @@ const de: Dict = {
   },
 
   deposit: {
+    paymentsOff: 'Ihre Anfrage wurde gespeichert. Die Online-Anzahlung ist noch nicht aktiv; unser Team meldet sich bei Ihnen.',
+    submitError: 'Die Anfrage konnte nicht gespeichert werden. Stellen Sie sicher, dass Sie angemeldet sind.',
+    secureInfo: 'Die Zahlung erfolgt auf der sicheren PayTR-Seite. Ihre Kartendaten werden nicht an FastBird übermittelt.',
+    payNow: 'Weiter zur sicheren Zahlung',
     vipCar: 'VIP-Limousine',
     vipMinibus: 'VIP-Minibus',
     fillCard: 'Bitte füllen Sie alle Kartendaten aus',
@@ -657,6 +673,7 @@ const de: Dict = {
   },
 
   contact: {
+    sendError: 'Die Anfrage konnte nicht gesendet werden. Stellen Sie sicher, dass Sie angemeldet sind und die Angaben stimmen.',
     fillAll: 'Bitte füllen Sie alle Felder aus.',
     sentTitle: 'Erfolgreich',
     sentText: 'Ihre Kontaktanfrage wurde gesendet! Wir melden uns so bald wie möglich.',
@@ -675,6 +692,75 @@ const de: Dict = {
     send: 'Anfrage senden',
   },
 
+  social: {
+    signInGoogle: "Mit Google anmelden",
+    signUpGoogle: "Mit Google registrieren",
+    or: "oder",
+    failed: "Anmeldung mit Google fehlgeschlagen. Bitte versuchen Sie es erneut.",
+    working: "Anmeldung wird abgeschlossen...",
+    completeTitle: "Registrierung abschließen",
+    completeSubtitle: "Sie haben sich mit Ihrem Google-Konto angemeldet. Füllen Sie die restlichen Angaben aus, um die App zu nutzen.",
+    signedInAs: "Angemeldet als {{email}}",
+    submit: "Registrierung abschließen",
+    useOther: "Mit einem anderen Konto fortfahren",
+    saveFailed: "Ihre Angaben konnten nicht gespeichert werden. Bitte erneut versuchen.",
+  },
+
+  picker: {
+    search: "Suchen",
+    noResults: "Keine Ergebnisse",
+    selectCityFirst: "Wählen Sie zuerst die Provinz",
+    selectCity: "Provinz wählen",
+    selectDistrict: "Bezirk wählen",
+  },
+
+  ai: {
+    title: 'KI fragen',
+    greeting: 'Hallo! Ich bin der FastBird-Assistent. Ich beantworte Fragen zu Kurierbestellung, Mitgliedschaft, Zahlung und VIP.',
+    placeholder: 'Frage eingeben…',
+    disclaimer: 'KI kann Fehler machen. Wenden Sie sich bei wichtigen Anliegen an den Support.',
+    suggestions: ['Wie bestelle ich einen Kurier?', 'Was kostet die Kuriermitgliedschaft?', 'Wie funktioniert das Matching?', 'Was ist der VIP-Service?'],
+    errUnavailable: 'Der Assistent ist gerade nicht verfügbar. Bitte später erneut versuchen.',
+    errBusy: 'Der Assistent ist ausgelastet. Versuchen Sie es in ein paar Sekunden erneut.',
+    errLimit: 'Das heutige Fragenlimit ist erreicht. Versuchen Sie es morgen erneut.',
+    errFailed: 'Keine Antwort erhalten. Bitte erneut versuchen.',
+    askButton: 'KI fragen',
+    docsTitle: 'Meine Dokumente',
+    docsIntro: 'Laden Sie Ausweis, Führerschein, Fahrzeugschein und ein Fahrzeugfoto hoch. Dokumente liegen in einem privaten, verschlüsselten Speicher; nur Sie und ein Administrator sehen sie.',
+    docTypes: { id_card: 'Ausweis', driver_license: 'Führerschein', vehicle_registration: 'Fahrzeugschein', vehicle_photo: 'Fahrzeugfoto' },
+    choose: 'Foto wählen',
+    uploading: 'Wird hochgeladen und geprüft…',
+    statuses: { uploaded: 'Hochgeladen', ai_ok: 'Vorprüfung bestanden', ai_flagged: 'In Prüfung (Hinweise)', ai_error: 'Vorprüfung nicht möglich', approved: 'Genehmigt', rejected: 'Abgelehnt' },
+    consent: 'Ich erlaube eine KI-Vorprüfung meines Dokuments. Sie dient nur der Verifizierung; die endgültige Entscheidung trifft ein Administrator.',
+    consentNeeded: 'Bitte das Einverständnis ankreuzen.',
+    analysisOff: 'Die KI-Vorprüfung ist derzeit aus; Ihr Dokument geht an einen Administrator.',
+    uploadError: 'Das Dokument konnte nicht hochgeladen werden. Bitte erneut versuchen.',
+    onlyCouriers: 'Dieser Bereich ist nur für Kurierkonten.',
+    empty: 'Sie haben noch keine Dokumente hochgeladen.',
+    reviewNote: 'Die endgültige Entscheidung trifft ein Administrator.',
+    pickType: 'Dokumenttyp wählen',
+  },
+  onboarding: {
+    art: {
+      notifTitle: 'Neue Kurieranfrage',
+      notifTime: '10 Sek.',
+      notifBody: 'Vom Nächsten zum Entferntesten…',
+      perMonth: '/ Monat',
+      planWalking: 'Fußkurier',
+      planMoto: 'Motokurier',
+      planVip: 'VIP-Kurier',
+      invest: 'Chancen & Investments',
+    },
+    start: 'Los geht’s',
+    skip: 'Überspringen',
+    slides: [
+      { title: 'Schnelle Kurierlösungen überall auf der Welt', text: 'Ob in der Stadt oder weltweit – alle Ihre Kurierbedürfnisse jetzt in einer App!' },
+      { title: 'Alle Fahrzeuge, eine Plattform', text: 'Flexible Kurieroptionen zu Fuß, per Fahrrad, Motorrad, Auto, Transporter, LKW, Sattelzug, Hubschrauber, Flugzeug und VIP-Fahrzeug.' },
+      { title: 'Intelligentes Matching', text: 'Restaurants oder Privatpersonen erstellen eine Anfrage vom Standort bis zur Zieladresse. Der nächste Kurier wird innerhalb von 10 Sekunden benachrichtigt und übernimmt den Auftrag.' },
+      { title: 'Flexible Mitgliedschaften', text: 'Fuß- und Fahrradkuriere zahlen {{p1}}, Motorrad-, Auto- und Transporterkuriere {{p2}}, LKW-, Sattelzug-, Flugzeug- und VIP-Kuriere {{p3}}. Wer einen Kurier braucht, zahlt nichts.' },
+      { title: 'Chancen und Investitionen', text: 'Investieren Sie in Aktienverkäufe und Sonderangebote von Projekten im FastBird-Ökosystem und gestalten Sie die Zukunft gemeinsam.' },
+    ],
+  },
   welcome: {
     admin: 'Admin-Anmeldung',
   },

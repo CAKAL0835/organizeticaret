@@ -1,6 +1,6 @@
-import { Tabs } from 'expo-router';
-import { Platform } from 'react-native';
-import { Home, Rocket, IdCard, Store } from 'lucide-react-native';
+import { Tabs, router } from 'expo-router';
+import { Platform, View, Pressable } from 'react-native';
+import { Home, Rocket, IdCard, Store, Bot } from 'lucide-react-native';
 import MotorcycleIcon from '../../components/ui/MotorcycleIcon';
 import { colors, fonts } from '../../constants/theme';
 import { useI18n } from '../../i18n';
@@ -8,6 +8,7 @@ import { useI18n } from '../../i18n';
 export default function TabLayout() {
   const { t } = useI18n();
   return (
+    <View style={{ flex: 1 }}>
     <Tabs
       screenOptions={{
         headerShown: false,
@@ -53,5 +54,19 @@ export default function TabLayout() {
       <Tabs.Screen name="language" options={{ href: null }} />
       <Tabs.Screen name="settings" options={{ href: null }} />
     </Tabs>
+    {/* AI'a Sor: tüm sekmelerde yüzen düğme */}
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={t.ai.askButton}
+      onPress={() => router.push('/ai-assistant' as any)}
+      style={{
+        position: 'absolute', end: 16, bottom: (Platform.OS === 'ios' ? 86 : 68) + 14, width: 54, height: 54, borderRadius: 27,
+        backgroundColor: colors.navy, alignItems: 'center', justifyContent: 'center',
+        shadowColor: '#000', shadowOpacity: 0.25, shadowRadius: 8, shadowOffset: { width: 0, height: 4 }, elevation: 6,
+      }}
+    >
+      <Bot size={26} color="#FFFFFF" />
+    </Pressable>
+    </View>
   );
 }

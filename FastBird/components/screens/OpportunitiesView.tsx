@@ -1,9 +1,10 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { View, Text, StyleSheet, Pressable, ScrollView, ImageBackground } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import { Sparkles, Users, Zap, ArrowRight, CircleCheck, BadgeCheck, Trophy, Scale, ChevronRight, Rocket } from 'lucide-react-native';
-import { ROUNDS, PERKS } from '../../constants/opportunities';
+import { PERKS, InvestmentRound } from '../../constants/opportunities';
+import { investmentService, Round } from '../../services/payments';
 import { colors, fonts, radius, shadows, card, type } from '../../constants/theme';
 import { useI18n, fmt, tx, useDirIcons } from '../../i18n';
 
@@ -14,9 +15,30 @@ export default function OpportunitiesView() {
   const { t } = useI18n();
   const { Fwd, Back, Chev } = useDirIcons();
   const rt = (id: string) => tx<RoundText | undefined>(t.opps.rounds, id);
-  const open = ROUNDS.filter((r) => r.status === 'open');
-  const completed = ROUNDS.filter((r) => r.status === 'completed');
-  const totalInvestors = ROUNDS.reduce((n, r) => n + (r.investorCount ?? 0), 0);
+  const [rounds, setRounds] = useState<InvestmentRound[]>([]);
+  useEffect(() => {
+    investmentService.rounds().then((rows) =>
+      setRounds(rows.map((r: Round) => ({
+        id: r.id,
+        title: r.title,
+        subtitle: r.subtitle ?? '',
+        description: r.description ?? '',
+        status: r.status,
+        badge: r.badge ?? undefined,
+        imageUrl: r.image_url,
+        targetValuation: r.target_valuation,
+        minInvestment: r.min_investment,
+        fundedPercent: r.funded_percent,
+        closesInDays: r.closes_in_days,
+        investorCount: r.investor_count,
+        highlight: r.highlight,
+        perks: r.perks ?? [],
+      }))),
+    ).catch(() => setRounds([]));
+  }, []);
+  const open = rounds.filter((r) => r.status === 'open');
+  const completed = rounds.filter((r) => r.status === 'completed');
+  const totalInvestors = rounds.reduce((n, r) => n + (r.investorCount ?? 0), 0);
 
   return (
     <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
@@ -34,9 +56,9 @@ export default function OpportunitiesView() {
               <View style={styles.heroStatIcon}>
                 <Users size={18} color="#FFB596" />
               </View>
-              <View>
-                <Text style={styles.heroStatLabel}>{t.opps.partners}</Text>
-                <Text style={styles.heroStatValue}>{fmt(t.opps.investors, { count: totalInvestors })}</Text>
+              <View style={{ alignSelf: 'stretch' }}>
+                <Text style={styles.heroStatLabel} numberOfLines={2}>{t.opps.partners}</Text>
+                <Text style={styles.heroStatValue} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{fmt(t.opps.investors, { count: totalInvestors })}</Text>
               </View>
             </View>
           )}
@@ -44,9 +66,9 @@ export default function OpportunitiesView() {
             <View style={styles.heroStatIcon}>
               <Rocket size={18} color="#9DD1BE" />
             </View>
-            <View>
-              <Text style={styles.heroStatLabel}>{t.opps.openRound}</Text>
-              <Text style={styles.heroStatValue}>{fmt(t.opps.projects, { count: open.length })}</Text>
+            <View style={{ alignSelf: 'stretch' }}>
+              <Text style={styles.heroStatLabel} numberOfLines={2}>{t.opps.openRound}</Text>
+              <Text style={styles.heroStatValue} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{fmt(t.opps.projects, { count: open.length })}</Text>
             </View>
           </View>
         </View>
@@ -222,7 +244,7 @@ const styles = StyleSheet.create({
   heroTitle: { fontFamily: fonts.bold, fontSize: 24, lineHeight: 30, color: '#FFFFFF', letterSpacing: -0.4 },
   heroText: { fontFamily: fonts.regular, fontSize: 14, lineHeight: 20, color: '#CFE8DE' },
   heroStats: { flexDirection: 'row', gap: 8, marginTop: 6 },
-  heroStat: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: 'rgba(0,0,0,0.2)', borderRadius: radius.lg, padding: 10 },
+  heroStat: { flex: 1, flexBasis: 0, minWidth: 0, flexDirection: 'column', alignItems: 'flex-start', gap: 8, backgroundColor: 'rgba(0,0,0,0.2)', borderRadius: radius.lg, padding: 12 },
   heroStatIcon: { width: 34, height: 34, borderRadius: 17, backgroundColor: 'rgba(255,255,255,0.1)', alignItems: 'center', justifyContent: 'center' },
   heroStatLabel: { fontFamily: fonts.medium, fontSize: 11, color: '#CFE8DE' },
   heroStatValue: { fontFamily: fonts.bold, fontSize: 14, color: '#FFFFFF' },

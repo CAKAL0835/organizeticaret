@@ -1,3 +1,4 @@
+import { clearLocalSession } from '../../utils/session';
 import React, { useState } from 'react';
 import {
   View,
@@ -34,7 +35,7 @@ export default function SettingsScreen() {
       if (error) console.log("Supabase çıkış hatası:", error.message);
 
       // 2. Telefon/Tarayıcı hafızasını tamamen temizle
-      await AsyncStorage.clear();
+      await clearLocalSession();
 
       // 3. Giriş ekranına yönlendir
       router.replace('/auth/login');

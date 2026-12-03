@@ -1,7 +1,9 @@
+import '../utils/webAlert';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useFrameworkReady } from '../hooks/useFrameworkReady';
 import CourierOfferManager from '../components/CourierOfferManager';
+import AuthGate from '../components/AuthGate';
 import { I18nProvider } from '../i18n';
 import {
   useFonts,
@@ -58,10 +60,13 @@ export default function RootLayout() {
     <I18nProvider>
       <Stack screenOptions={{ headerShown: false }}>
         <Stack.Screen name="index" options={{ headerShown: false }} />
+        <Stack.Screen name="onboarding" options={{ headerShown: false, animation: 'fade' }} />
+        <Stack.Screen name="ai-assistant" options={{ headerShown: false }} />
+        <Stack.Screen name="courier-docs" options={{ headerShown: false }} />
+        <Stack.Screen name="legal" options={{ headerShown: false }} />
         <Stack.Screen name="welcome" options={{ headerShown: false }} />
         <Stack.Screen name="auth" options={{ headerShown: false }} />
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="admin" options={{ headerShown: false }} />
         <Stack.Screen name="opportunities" options={{ headerShown: false }} />
         <Stack.Screen name="request" options={{ headerShown: false }} />
         <Stack.Screen name="opportunity" options={{ headerShown: false }} />
@@ -70,6 +75,7 @@ export default function RootLayout() {
         <Stack.Screen name="+not-found" />
       </Stack>
       <CourierOfferManager />
+      <AuthGate />
       <StatusBar style="dark" />
     </I18nProvider>
   );

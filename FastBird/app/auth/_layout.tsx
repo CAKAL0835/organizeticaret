@@ -5,6 +5,8 @@ export default function AuthLayout() {
     <Stack screenOptions={{ headerShown: false }}>
       <Stack.Screen name="login" />
       <Stack.Screen name="register" />
+      <Stack.Screen name="callback" />
+      <Stack.Screen name="complete-profile" />
       <Stack.Screen name="courier-setup" />
       <Stack.Screen name="payment" />
     </Stack>

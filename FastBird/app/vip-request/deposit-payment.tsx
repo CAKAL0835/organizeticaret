@@ -1,49 +1,55 @@
-import React, { useState } from 'react';
-import { View, Text, StyleSheet, ScrollView, Pressable, TextInput } from 'react-native';
+import React, { useRef, useState } from 'react';
+import { View, Text, StyleSheet, ScrollView, Pressable, Alert, ActivityIndicator } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
-import { ArrowLeft, CreditCard, Building2, Shield, CheckCircle2 } from 'lucide-react-native';
+import { ArrowLeft, Shield, CheckCircle2 } from 'lucide-react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import Logo from '../../components/Logo';
 import { useI18n, fmt } from '../../i18n';
-import { BANK_TRANSFER } from '../../constants/payments';
+import { paymentsEnabled, payWithPayTR, vipService } from '../../services/payments';
 
 export default function DepositPayment() {
   const params = useLocalSearchParams();
   const { t } = useI18n();
   const d = t.deposit;
-  const [paymentMethod, setPaymentMethod] = useState<'card' | 'transfer'>('card');
-  const [cardNumber, setCardNumber] = useState('');
-  const [cardName, setCardName] = useState('');
-  const [expiryDate, setExpiryDate] = useState('');
-  const [cvv, setCvv] = useState('');
-  const [iban, setIban] = useState('');
+  const [busy, setBusy] = useState(false);
+  const requestId = useRef<string | null>(null);
 
   const depositAmount = Number(params.depositAmount) || 20;
   const vehicleType = params.type === 'car' ? d.vipCar : d.vipMinibus;
-  const transferAvailable = !!BANK_TRANSFER.iban;
 
-  const handlePayment = () => {
-    if (paymentMethod === 'card') {
-      if (!cardNumber || !cardName || !expiryDate || !cvv) {
-        alert(d.fillCard);
+  const handlePayment = async () => {
+    setBusy(true);
+    try {
+      // Talep bir kez kaydedilir (yeniden denemede çoğaltılmaz)
+      if (!requestId.current) {
+        requestId.current = await vipService.create({
+          segment: String(params.type),
+          vehicleCount: Number(params.vehicleCount) || 1,
+          pickup: String(params.pickup ?? ''),
+          dropoff: String(params.dropoff ?? ''),
+          when: `${params.date ?? ''} ${params.time ?? ''}`.trim(),
+          protocols: String(params.protocols ?? '').split(',').filter(Boolean),
+        });
+      }
+      if (!(await paymentsEnabled())) {
+        Alert.alert(t.common.ok, d.paymentsOff, [{ text: t.common.ok, onPress: () => router.replace('/(tabs)') }]);
         return;
       }
-    } else {
-      if (!iban) {
-        alert(d.fillIban);
-        return;
-      }
+      const { result, merchantOid } = await payWithPayTR('vip_deposit', { vip_request_id: requestId.current });
+      if (result === 'paid') {
+        router.replace({
+          pathname: '/vip-request/payment-success',
+          params: { ...params, amount: depositAmount, oid: merchantOid, vipId: requestId.current },
+        } as any);
+      } else if (result === 'not_configured') Alert.alert(t.common.error, t.payment.unavailable);
+      else if (result === 'timeout') Alert.alert(t.common.warning, t.payment.timeout);
+      else if (result === 'failed') Alert.alert(t.common.error, t.payment.failed);
+    } catch (e: any) {
+      Alert.alert(t.common.error, d.submitError);
+    } finally {
+      setBusy(false);
     }
-
-    router.push({
-      pathname: '/vip-request/payment-success',
-      params: {
-        ...params,
-        paymentMethod,
-        amount: depositAmount
-      }
-    });
   };
 
   return (
@@ -93,136 +99,21 @@ export default function DepositPayment() {
             </Text>
           </View>
 
-          <View style={styles.section}>
-            <Text style={styles.sectionTitle}>{d.method}</Text>
-
-            <View style={styles.paymentMethodsContainer}>
-              <Pressable
-                style={[styles.paymentMethodButton, paymentMethod === 'card' && styles.paymentMethodButtonActive]}
-                onPress={() => setPaymentMethod('card')}
-              >
-                <CreditCard size={24} color={paymentMethod === 'card' ? '#ffffff' : '#64748b'} />
-                <Text style={[styles.paymentMethodText, paymentMethod === 'card' && styles.paymentMethodTextActive]}>
-                  {d.card}
-                </Text>
-              </Pressable>
-
-              {transferAvailable && (
-              <Pressable
-                style={[styles.paymentMethodButton, paymentMethod === 'transfer' && styles.paymentMethodButtonActive]}
-                onPress={() => setPaymentMethod('transfer')}
-              >
-                <Building2 size={24} color={paymentMethod === 'transfer' ? '#ffffff' : '#64748b'} />
-                <Text style={[styles.paymentMethodText, paymentMethod === 'transfer' && styles.paymentMethodTextActive]}>
-                  {d.transfer}
-                </Text>
-              </Pressable>
-              )}
-            </View>
-          </View>
-
-          {paymentMethod === 'card' ? (
-            <View style={styles.section}>
-              <Text style={styles.sectionTitle}>{d.cardInfo}</Text>
-
-              <View style={styles.inputGroup}>
-                <Text style={styles.label}>{d.cardNumber}</Text>
-                <TextInput
-                  style={styles.input}
-                  value={cardNumber}
-                  onChangeText={setCardNumber}
-                  placeholder="1234 5678 9012 3456"
-                  placeholderTextColor="#94a3b8"
-                  keyboardType="numeric"
-                  maxLength={19}
-                />
-              </View>
-
-              <View style={styles.inputGroup}>
-                <Text style={styles.label}>{d.cardName}</Text>
-                <TextInput
-                  style={styles.input}
-                  value={cardName}
-                  onChangeText={setCardName}
-                  placeholder={d.cardNamePlaceholder}
-                  placeholderTextColor="#94a3b8"
-                  autoCapitalize="characters"
-                />
-              </View>
-
-              <View style={styles.row}>
-                <View style={[styles.inputGroup, { flex: 1 }]}>
-                  <Text style={styles.label}>{d.expiry}</Text>
-                  <TextInput
-                    style={styles.input}
-                    value={expiryDate}
-                    onChangeText={setExpiryDate}
-                    placeholder="MM/YY"
-                    placeholderTextColor="#94a3b8"
-                    keyboardType="numeric"
-                    maxLength={5}
-                  />
-                </View>
-
-                <View style={[styles.inputGroup, { flex: 1 }]}>
-                  <Text style={styles.label}>{d.cvv}</Text>
-                  <TextInput
-                    style={styles.input}
-                    value={cvv}
-                    onChangeText={setCvv}
-                    placeholder="123"
-                    placeholderTextColor="#94a3b8"
-                    keyboardType="numeric"
-                    maxLength={3}
-                    secureTextEntry
-                  />
-                </View>
-              </View>
-            </View>
-          ) : (
-            <View style={styles.section}>
-              <Text style={styles.sectionTitle}>{d.transferInfo}</Text>
-
-              <View style={styles.bankInfoBox}>
-                <Text style={styles.bankInfoText}>{fmt(d.bank, { bank: BANK_TRANSFER.bank })}</Text>
-                <Text style={styles.bankInfoText}>{fmt(d.iban, { iban: BANK_TRANSFER.iban })}</Text>
-                <Text style={styles.bankInfoText}>{fmt(d.recipient, { name: BANK_TRANSFER.recipient })}</Text>
-              </View>
-
-              <View style={styles.inputGroup}>
-                <Text style={styles.label}>{d.senderIban}</Text>
-                <TextInput
-                  style={styles.input}
-                  value={iban}
-                  onChangeText={setIban}
-                  placeholder="IBAN"
-                  placeholderTextColor="#94a3b8"
-                  autoCapitalize="characters"
-                />
-              </View>
-
-              <Text style={styles.transferNote}>
-                {d.transferNote}
-              </Text>
-            </View>
-          )}
 
           <View style={styles.securityBox}>
             <Shield size={20} color="#4caf50" />
             <Text style={styles.securityText}>
-              {d.secure}
+              {d.secureInfo}
             </Text>
           </View>
 
-          <Pressable style={styles.payButton} onPress={handlePayment}>
+          <Pressable style={[styles.payButton, busy && { opacity: 0.6 }]} disabled={busy} onPress={handlePayment}>
             <LinearGradient
               colors={['#FFD700', '#FFA500']}
               style={styles.payGradient}
             >
-              <CheckCircle2 size={24} color="#000000" />
-              <Text style={styles.payButtonText}>
-                {paymentMethod === 'card' ? d.complete : d.transferDone}
-              </Text>
+              {busy ? <ActivityIndicator color="#000000" /> : <CheckCircle2 size={24} color="#000000" />}
+              <Text style={styles.payButtonText}>{d.payNow}</Text>
             </LinearGradient>
           </Pressable>
         </View>

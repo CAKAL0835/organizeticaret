@@ -1,4 +1,5 @@
 import { supabase } from '../utils/supabase';
+import { deviceCountry } from '../constants/fx';
 
 export interface RegisterData {
   email: string;
@@ -10,11 +11,38 @@ export interface RegisterData {
   district?: string;
   neighborhood?: string;
   address_type?: string;
+  street?: string;
+  building_number?: string;
+  /** Kullanıcının uygulama dili; doğrulama e-postası bu dilde gönderilir */
+  language?: string;
 }
 
 export interface LoginData {
   email: string;
   password: string;
+}
+
+/**
+ * profiles tablosuna satır ekler. `street` / `building_number` sütunları henüz eklenmediyse
+ * (migration çalıştırılmadıysa) bunlarsız yeniden dener; böylece kayıt hiçbir zaman bozulmaz.
+ */
+export async function insertProfileRow(row: Record<string, any>) {
+  row = { country: deviceCountry(), ...row };
+  let { error } = await supabase.from('profiles').insert(row);
+  if (error && /street|building_number|country|column/i.test(error.message)) {
+    const { street, building_number, country, ...rest } = row;
+    ({ error } = await supabase.from('profiles').insert(rest));
+  }
+  return error;
+}
+
+export async function updateProfileRow(id: string, row: Record<string, any>) {
+  let { error } = await supabase.from('profiles').update(row).eq('id', id);
+  if (error && /street|building_number|country|column/i.test(error.message)) {
+    const { street, building_number, country, ...rest } = row;
+    ({ error } = await supabase.from('profiles').update(rest).eq('id', id));
+  }
+  return error;
 }
 
 export const authService = {
@@ -23,6 +51,8 @@ export const authService = {
       const { data: authData, error: authError } = await supabase.auth.signUp({
         email: data.email,
         password: data.password,
+        // E-posta şablonunda {{ .Data.language }} olarak kullanılır
+        options: { data: { language: data.language ?? 'en', full_name: data.full_name } },
       });
 
       if (authError) {
@@ -99,19 +129,19 @@ export const authService = {
 
   async insertProfile(data: RegisterData, userId: string) {
     try {
-      const { error: profileError } = await supabase
-        .from('profiles')
-        .insert({
-          id: userId,
-          email: data.email,
-          full_name: data.full_name,
-          phone: data.phone,
-          user_type: data.user_type,
-          city: data.city || null,
-          district: data.district || null,
-          neighborhood: data.neighborhood || null,
-          address_type: data.address_type || null,
-        });
+      const profileError = await insertProfileRow({
+        id: userId,
+        email: data.email,
+        full_name: data.full_name,
+        phone: data.phone,
+        user_type: data.user_type,
+        city: data.city || null,
+        district: data.district || null,
+        neighborhood: data.neighborhood || null,
+        address_type: data.address_type || null,
+        street: data.street || null,
+        building_number: data.building_number || null,
+      });
 
       if (profileError) throw profileError;
 

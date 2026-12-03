@@ -13,7 +13,9 @@ import { useRouter, useLocalSearchParams } from 'expo-router';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useI18n } from '../../i18n';
 import Logo from '../../components/Logo';
+import GoogleButton from '../../components/GoogleButton';
 import { authService } from '../../services/auth';
+import { routeAfterSignIn } from '../../services/googleAuth';
 
 export default function LoginScreen() {
   const router = useRouter();
@@ -55,6 +57,13 @@ export default function LoginScreen() {
         password,
       });
 
+      // Giriş doğru ama profil kaydı tamamlanmamış (ör. kayıt yarıda kalmış): bilgi formuna gönder
+      if (result.success && !result.profile) {
+        setLoading(false);
+        await routeAfterSignIn(router);
+        return;
+      }
+
       if (result.success && result.profile) {
         await AsyncStorage.setItem('isLoggedIn', 'true');
         await AsyncStorage.setItem('userType', result.profile.user_type);
@@ -62,14 +71,12 @@ export default function LoginScreen() {
 
         setLoading(false);
 
-        if (result.profile.user_type === 'admin') {
-          router.replace('/admin');
-        } else {
-          router.replace('/(tabs)');
-        }
+        router.replace('/(tabs)');
       } else {
         setLoading(false);
-        Alert.alert(t.error, result.error || t.invalidCredentials);
+        // Supabase hata metni İngilizce gelir; bilinen durumu kullanıcının dilinde göster
+        const known = /invalid login credentials/i.test(result.error ?? '');
+        Alert.alert(t.error, known || !result.error ? t.invalidCredentials : result.error);
       }
     } catch (error) {
       setLoading(false);
@@ -129,6 +136,8 @@ export default function LoginScreen() {
             <Text style={styles.buttonText}>{t.login}</Text>
           )}
         </TouchableOpacity>
+
+        <GoogleButton mode="login" />
 
         <TouchableOpacity
           style={styles.linkButton}

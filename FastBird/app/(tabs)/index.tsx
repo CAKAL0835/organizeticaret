@@ -84,12 +84,20 @@ export default function HomeScreen() {
   };
 
   const checkCourierStatus = async () => {
-    const [userType, setupDone, dontShow] = await Promise.all([
-      AsyncStorage.getItem('userType'),
-      AsyncStorage.getItem('courierSetupComplete'),
-      AsyncStorage.getItem('dontShowCourierWarning'),
-    ]);
-    if (userType === 'courier' && setupDone !== 'true' && dontShow !== 'true') setShowCourierWarning(true);
+    // Kurye hesabı ama aktif üyeliği yoksa uyar (durum veritabanından okunur; yeniden kurulumda kaybolmaz)
+    const dontShow = await AsyncStorage.getItem('dontShowCourierWarning');
+    if (dontShow === 'true') return;
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) return;
+    const { data: profile } = await supabase.from('profiles').select('user_type').eq('id', user.id).maybeSingle();
+    if (profile?.user_type !== 'courier') return;
+    const { data: status } = await supabase
+      .from('courier_status')
+      .select('membership_expires_at')
+      .eq('courier_id', user.id)
+      .maybeSingle();
+    const active = status?.membership_expires_at && new Date(status.membership_expires_at) > new Date();
+    if (!active) setShowCourierWarning(true);
   };
 
   const slide = slides[slideIndex % slides.length];

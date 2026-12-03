@@ -3,7 +3,10 @@ import { View, Text, StyleSheet, ScrollView, Pressable, TextInput, Alert, Activi
 import { router } from 'expo-router';
 import { Eye, EyeOff } from 'lucide-react-native';
 import AppHeader from '../../components/ui/AppHeader';
+import ProvinceDistrictFields from '../../components/ui/ProvinceDistrictFields';
+import { isDistrictOf } from '../../constants/turkeyLocations';
 import { supabase } from '../../utils/supabase';
+import { updateProfileRow } from '../../services/auth';
 import { useI18n } from '../../i18n';
 import { colors, fonts, radius, shadows, card } from '../../constants/theme';
 
@@ -13,6 +16,8 @@ interface Form {
   city: string;
   district: string;
   neighborhood: string;
+  street: string;
+  building_number: string;
 }
 
 export default function EditProfileScreen() {
@@ -20,7 +25,7 @@ export default function EditProfileScreen() {
   const p = t.profileEdit;
   const [userId, setUserId] = useState<string | null>(null);
   const [email, setEmail] = useState('');
-  const [form, setForm] = useState<Form>({ full_name: '', phone: '', city: '', district: '', neighborhood: '' });
+  const [form, setForm] = useState<Form>({ full_name: '', phone: '', city: '', district: '', neighborhood: '', street: '', building_number: '' });
   const [newPassword, setNewPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -38,7 +43,7 @@ export default function EditProfileScreen() {
       setEmail(user.email ?? '');
       const { data, error } = await supabase
         .from('profiles')
-        .select('full_name, phone, city, district, neighborhood')
+        .select('*')
         .eq('id', user.id)
         .maybeSingle();
       if (error) Alert.alert(t.common.error, p.loadFailed);
@@ -49,6 +54,8 @@ export default function EditProfileScreen() {
           city: data.city ?? '',
           district: data.district ?? '',
           neighborhood: data.neighborhood ?? '',
+          street: data.street ?? '',
+          building_number: data.building_number ?? '',
         });
       }
       setLoading(false);
@@ -77,16 +84,15 @@ export default function EditProfileScreen() {
 
     setSaving(true);
     try {
-      const { error } = await supabase
-        .from('profiles')
-        .update({
-          full_name: form.full_name.trim(),
-          phone: form.phone.trim(),
-          city: form.city.trim() || null,
-          district: form.district.trim() || null,
-          neighborhood: form.neighborhood.trim() || null,
-        })
-        .eq('id', userId);
+      const error = await updateProfileRow(userId, {
+        full_name: form.full_name.trim(),
+        phone: form.phone.trim(),
+        city: form.city.trim() || null,
+        district: form.district.trim() || null,
+        neighborhood: form.neighborhood.trim() || null,
+        street: form.street.trim() || null,
+        building_number: form.building_number.trim() || null,
+      });
       if (error) throw error;
 
       if (newPassword) {
@@ -152,9 +158,14 @@ export default function EditProfileScreen() {
 
           <View style={[card, styles.section]}>
             <Text style={styles.sectionTitle}>{p.location}</Text>
-            {Field({ label: p.city, value: form.city, onChange: set('city') })}
-            {Field({ label: p.district, value: form.district, onChange: set('district') })}
+            <ProvinceDistrictFields
+              city={form.city}
+              district={form.district}
+              onChange={({ city, district }) => setForm((f) => ({ ...f, city, district }))}
+            />
             {Field({ label: p.neighborhood, value: form.neighborhood, onChange: set('neighborhood') })}
+            {Field({ label: p.street, value: form.street, onChange: set('street') })}
+            {Field({ label: p.building, value: form.building_number, onChange: set('building_number') })}
           </View>
 
           <View style={[card, styles.section]}>

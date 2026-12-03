@@ -6,7 +6,6 @@ export default function VipRequestLayout() {
       <Stack.Screen name="create" />
       <Stack.Screen name="deposit-payment" />
       <Stack.Screen name="payment-success" />
-      <Stack.Screen name="rating" />
     </Stack>
   );
 }

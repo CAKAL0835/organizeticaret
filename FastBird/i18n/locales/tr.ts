@@ -166,6 +166,7 @@ const tr = {
   },
 
   searching: {
+    serviceDown: "Eşleştirme servisine ulaşılamıyor. Otomatik olarak yeniden deneniyor...",
     liveRadar: 'CANLI RADAR',
     coverage: '{{count}} Kurye Kapsama Alanında',
     liveSync: 'Canlı Senkronize',
@@ -332,7 +333,7 @@ const tr = {
         subtitle: 'Ekosistem Büyüme Fırsatı',
         badge: 'Hisse Satışı Aktif',
         description:
-          'FastBird ekosisteminin yeni uygulaması To You için hisse satışı fırsatı. FastBird kullanıcılarına ve kuryelerine özel erken yatırım ortaklığı.',
+          'FastBird ekosisteminin yeni uygulaması WillToYou için hisse satışı fırsatı. FastBird kullanıcılarına ve kuryelerine özel erken yatırım ortaklığı.',
         highlight: '',
       },
       'acil-destek': {
@@ -483,6 +484,8 @@ const tr = {
   },
 
   profileEdit: {
+    street: "Sokak",
+    building: "Bina / Daire No",
     title: 'Profili Düzenle',
     personal: 'Kişisel Bilgiler',
     fullName: 'Ad Soyad',
@@ -582,6 +585,15 @@ const tr = {
   },
 
   payment: {
+    secureTitle: 'Güvenli ödeme',
+    secureInfo: 'Ödeme PayTR güvenli ödeme sayfasında yapılır. Kart bilgileriniz FastBird\'e iletilmez ve saklanmaz.',
+    payButton: 'Ödemeye Geç — {{amount}} USD',
+    waiting: 'Ödeme bekleniyor… Açılan sayfada ödemeyi tamamlayın.',
+    failed: 'Ödeme tamamlanamadı. Lütfen tekrar deneyin.',
+    timeout: 'Ödeme onayı alınamadı. Ödemeyi yaptıysanız birkaç dakika sonra üyeliğiniz otomatik aktif olur.',
+    unavailable: 'Online ödeme şu an kullanılamıyor. Lütfen daha sonra tekrar deneyin.',
+    trialNote: 'Online ödeme henüz aktif değil: üyeliğiniz ücretsiz deneme olarak başlatılır.',
+    trialButton: 'Ücretsiz Başlat',
     cardInvalid: 'Geçerli kart numarası girin',
     expiryInvalid: 'Geçerli son kullanma tarihi girin',
     cvvInvalid: 'Geçerli CVV girin',
@@ -610,6 +622,10 @@ const tr = {
   },
 
   deposit: {
+    paymentsOff: 'Talebiniz kaydedildi. Online kaparo ödemesi henüz aktif değil; ekibimiz sizinle iletişime geçecek.',
+    submitError: 'Talep kaydedilemedi. Giriş yaptığınızdan emin olun.',
+    secureInfo: 'Ödeme PayTR güvenli ödeme sayfasında yapılır. Kart bilgileriniz FastBird\'e iletilmez.',
+    payNow: 'Güvenli Ödemeye Geç',
     vipCar: 'VIP Binek Araç',
     vipMinibus: 'VIP Minibüs',
     fillCard: 'Lütfen tüm kart bilgilerini doldurun',
@@ -659,6 +675,7 @@ const tr = {
   },
 
   contact: {
+    sendError: 'Talep gönderilemedi. Giriş yaptığınızdan ve bilgilerin doğru olduğundan emin olun.',
     fillAll: 'Lütfen tüm alanları doldurun.',
     sentTitle: 'Başarılı',
     sentText: 'İletişim talebiniz gönderildi! En kısa sürede size dönüş yapılacaktır.',
@@ -677,6 +694,75 @@ const tr = {
     send: 'Talep Gönder',
   },
 
+  social: {
+    signInGoogle: "Google ile giriş yap",
+    signUpGoogle: "Google ile kayıt ol",
+    or: "veya",
+    failed: "Google ile giriş yapılamadı. Lütfen tekrar deneyin.",
+    working: "Giriş tamamlanıyor...",
+    completeTitle: "Kaydını tamamla",
+    completeSubtitle: "Google hesabınla giriş yaptın. Uygulamayı kullanabilmek için kalan bilgileri doldur.",
+    signedInAs: "{{email}} olarak giriş yapıldı",
+    submit: "Kaydı Tamamla",
+    useOther: "Farklı bir hesapla devam et",
+    saveFailed: "Bilgiler kaydedilemedi. Lütfen tekrar deneyin.",
+  },
+
+  picker: {
+    search: "İl veya ilçe ara",
+    noResults: "Sonuç bulunamadı",
+    selectCityFirst: "Önce il seçin",
+    selectCity: "İl Seçin",
+    selectDistrict: "İlçe Seçin",
+  },
+
+  ai: {
+    title: 'AI\'a Sor',
+    greeting: 'Merhaba! Ben FastBird Asistan. Kurye çağırma, üyelik, ödeme veya VIP hakkında sorularını yanıtlayabilirim.',
+    placeholder: 'Sorunuzu yazın…',
+    disclaimer: 'Yapay zeka hata yapabilir. Önemli konularda destek ekibine yazın.',
+    suggestions: ['Kurye nasıl çağırırım?', 'Kurye üyelik ücretleri nedir?', 'Eşleştirme nasıl çalışır?', 'VIP hizmeti nedir?'],
+    errUnavailable: 'Asistan şu an kullanılamıyor. Lütfen daha sonra tekrar deneyin.',
+    errBusy: 'Asistan şu an yoğun. Birkaç saniye sonra tekrar deneyin.',
+    errLimit: 'Bugünlük soru hakkınız doldu. Yarın tekrar deneyin.',
+    errFailed: 'Cevap alınamadı. Lütfen tekrar deneyin.',
+    askButton: 'AI\'a Sor',
+    docsTitle: 'Belgelerim',
+    docsIntro: 'Kimlik, ehliyet, ruhsat ve araç fotoğrafını yükleyin. Belgeler özel ve şifreli depoda tutulur; yalnızca siz ve yönetici görebilir.',
+    docTypes: { id_card: 'Kimlik', driver_license: 'Ehliyet', vehicle_registration: 'Araç ruhsatı', vehicle_photo: 'Araç fotoğrafı' },
+    choose: 'Fotoğraf Seç',
+    uploading: 'Yükleniyor ve inceleniyor…',
+    statuses: { uploaded: 'Yüklendi', ai_ok: 'Ön kontrol uygun', ai_flagged: 'İncelemede (uyarı var)', ai_error: 'Ön kontrol yapılamadı', approved: 'Onaylandı', rejected: 'Reddedildi' },
+    consent: 'Belgemin yapay zeka ile ön kontrolden geçirilmesine izin veriyorum. Belge yalnızca doğrulama için kullanılır; son kararı yönetici verir.',
+    consentNeeded: 'Devam etmek için onay kutusunu işaretleyin.',
+    analysisOff: 'Yapay zeka ön kontrolü şu an kapalı; belgeniz yöneticiye iletilir.',
+    uploadError: 'Belge yüklenemedi. Lütfen tekrar deneyin.',
+    onlyCouriers: 'Bu bölüm yalnızca kurye hesapları içindir.',
+    empty: 'Henüz belge yüklemediniz.',
+    reviewNote: 'Son onayı yönetici verir.',
+    pickType: 'Yüklenecek belgenin türünü seçin',
+  },
+  onboarding: {
+    art: {
+      notifTitle: 'Yeni Kurye Talebi',
+      notifTime: '10 sn',
+      notifBody: 'En yakından uzağa doğru…',
+      perMonth: '/ Aylık',
+      planWalking: 'Yaya Kurye',
+      planMoto: 'Moto Kurye',
+      planVip: 'VIP Kurye',
+      invest: 'Yatırım Fırsatları',
+    },
+    start: 'Başla',
+    skip: 'Atla',
+    slides: [
+      { title: 'Dünyanın Her Yerinde Hızlı Kurye Çözümleri', text: 'İster şehir içinde ister dünyanın her yerinde, tüm kurye ihtiyaçlarınız artık tek uygulamada!' },
+      { title: 'Tüm Araçlar, Tek Platform', text: 'Yaya, bisiklet, motosiklet, araba, kamyonet, kamyon, tır, helikopter, uçak ve VIP araçlar için esnek kurye seçenekleri.' },
+      { title: 'Akıllı Eşleştirme Sistemi', text: 'Restoran veya bireyler, konumundan gideceği adrese kadar talep oluşturur. En yakın kurye, 10 saniye içinde bildirim alır ve işi üstlenir.' },
+      { title: 'Esnek Üyelik Planları', text: 'Yaya ve bisiklet kuryeleri {{p1}}, motosiklet, araba ve kamyonet kuryeleri {{p2}}, kamyon, tır, uçak ve VIP kuryeler {{p3}} ile üye olur. Kuryeye ihtiyaç duyanlar hiçbir ücret ödemez.' },
+      { title: 'Fırsatlar ve Yatırım İmkanları', text: 'FastBird ekosisteminde yer alan projelerin hisse satışları ve özel fırsatlarıyla yatırım yapın, geleceğe birlikte yön verin.' },
+    ],
+  },
   welcome: {
     admin: 'Admin Giriş',
   },

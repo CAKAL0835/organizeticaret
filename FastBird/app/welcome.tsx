@@ -10,7 +10,7 @@ export default function WelcomeScreen() {
   const router = useRouter();
   const { t: all, lang, setLanguage } = useI18n();
   const { Fwd, Back, Chev } = useDirIcons();
-  const t = { ...all.auth, admin: all.welcome.admin };
+  const t = all.auth;
   const [showLanguageSelector, setShowLanguageSelector] = useState(false);
 
   const handleLanguageSelect = async (languageCode: string) => {
@@ -83,13 +83,6 @@ export default function WelcomeScreen() {
             onPress={() => router.push('/auth/login')}
           >
             <Text style={styles.loginButtonText}>{t.login}</Text>
-          </TouchableOpacity>
-
-          <TouchableOpacity
-            style={styles.adminButton}
-            onPress={() => router.push('/auth/admin-login')}
-          >
-            <Text style={styles.adminButtonText}>{t.admin}</Text>
           </TouchableOpacity>
 
           <Text style={styles.alreadyMemberText}>{t.alreadyMember}</Text>

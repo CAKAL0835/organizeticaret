@@ -13,6 +13,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { ArrowLeft, Send, User, Mail, Phone, MessageCircle } from 'lucide-react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useI18n } from '../../i18n';
+import { investmentService } from '../../services/payments';
 
 export default function OpportunityContactScreen() {
   const { opportunityId, requestedAmount } = useLocalSearchParams<{ 
@@ -38,18 +39,21 @@ export default function OpportunityContactScreen() {
     }
 
     setSending(true);
-    
-    // Simulate sending
-    setTimeout(() => {
+    try {
+      await investmentService.send({
+        roundId: String(opportunityId ?? ''),
+        name: formData.name,
+        email: formData.email,
+        phone: formData.phone,
+        amount: formData.requestedAmount,
+        message: formData.message,
+      });
+      Alert.alert(c.sentTitle, c.sentText, [{ text: t.common.ok, onPress: () => router.back() }]);
+    } catch {
+      Alert.alert(t.common.error, c.sendError);
+    } finally {
       setSending(false);
-      Alert.alert(
-        c.sentTitle,
-        c.sentText,
-        [
-          { text: t.common.ok, onPress: () => router.back() }
-        ]
-      );
-    }, 2000);
+    }
   };
 
   const updateFormData = (key: string, value: string) => {

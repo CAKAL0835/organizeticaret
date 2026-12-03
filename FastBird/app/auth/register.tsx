@@ -13,13 +13,16 @@ import {
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useI18n, fmt } from '../../i18n';
+import GoogleButton from '../../components/GoogleButton';
+import ProvinceDistrictFields from '../../components/ui/ProvinceDistrictFields';
+import { isDistrictOf } from '../../constants/turkeyLocations';
 import Logo from '../../components/Logo';
 import { authService } from '../../services/auth';
 
 export default function RegisterScreen() {
   const router = useRouter();
   const { language = 'tr' } = useLocalSearchParams();
-  const { t: all } = useI18n();
+  const { t: all, lang } = useI18n();
   const t = all.auth;
   const r = all.register;
 
@@ -77,7 +80,7 @@ export default function RegisterScreen() {
         newErrors.city = t.cityRequired;
       }
 
-      if (!formData.district.trim()) {
+      if (!formData.district.trim() || !isDistrictOf(formData.city, formData.district)) {
         newErrors.district = t.districtRequired;
       }
 
@@ -131,6 +134,7 @@ export default function RegisterScreen() {
         district: formData.district || undefined,
         neighborhood: formData.neighborhood || undefined,
         address_type: addressType || undefined,
+        language: lang,
       });
 
       if (result.success) {
@@ -205,6 +209,8 @@ export default function RegisterScreen() {
           district: formData.district || undefined,
           neighborhood: formData.neighborhood || undefined,
           address_type: addressType || undefined,
+          street: formData.street || undefined,
+          building_number: formData.buildingNumber || undefined,
         },
         verifyResult.user.id
       );
@@ -387,25 +393,16 @@ export default function RegisterScreen() {
         {(userType === 'courier' || (userType === 'business' && addressType === 'fixed')) && (
           <>
             <View style={styles.inputContainer}>
-              <TextInput
-                style={[styles.input, errors.city && styles.inputError]}
-                value={formData.city}
-                onChangeText={(value) => updateFormData('city', value)}
-                placeholder={t.city}
-                placeholderTextColor="#999"
+              <ProvinceDistrictFields
+                city={formData.city}
+                district={formData.district}
+                cityError={errors.city}
+                districtError={errors.district}
+                onChange={({ city, district }) => {
+                  setFormData((prev) => ({ ...prev, city, district }));
+                  setErrors((prev) => ({ ...prev, city: '', district: '' }));
+                }}
               />
-              {errors.city && <Text style={styles.errorText}>{errors.city}</Text>}
-            </View>
-
-            <View style={styles.inputContainer}>
-              <TextInput
-                style={[styles.input, errors.district && styles.inputError]}
-                value={formData.district}
-                onChangeText={(value) => updateFormData('district', value)}
-                placeholder={t.district}
-                placeholderTextColor="#999"
-              />
-              {errors.district && <Text style={styles.errorText}>{errors.district}</Text>}
             </View>
 
             <View style={styles.inputContainer}>
@@ -483,6 +480,8 @@ export default function RegisterScreen() {
           )}
         </TouchableOpacity>
 
+        <GoogleButton mode="register" />
+
         <TouchableOpacity
           style={styles.linkButton}
           onPress={() => router.push(`/auth/login?language=${language}`)}
@@ -552,6 +551,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     padding: 15,
     fontSize: 16,
+    color: '#111827',
     backgroundColor: '#fff',
   },
   inputError: {

@@ -72,8 +72,8 @@ export default function KuryeCagirTab() {
               {[Timer, PhoneCall, Percent].map((Icon, i) => ({ Icon, ...t.call.features[i] })).map((f) => (
                 <View key={f.title} style={styles.feature}>
                   <f.Icon size={18} color={colors.primary} />
-                  <Text style={styles.featureTitle}>{f.title}</Text>
-                  <Text style={styles.featureSub}>{f.sub}</Text>
+                  <Text style={styles.featureTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{f.title}</Text>
+                  <Text style={styles.featureSub} numberOfLines={2}>{f.sub}</Text>
                 </View>
               ))}
             </View>
@@ -112,9 +112,9 @@ const styles = StyleSheet.create({
   pill: { flexDirection: 'row', alignItems: 'center', gap: 5, alignSelf: 'flex-start', backgroundColor: colors.primarySoft, borderRadius: radius.full, paddingHorizontal: 10, paddingVertical: 4, marginBottom: 10 },
   pillText: { fontFamily: fonts.bold, fontSize: 11, color: colors.primaryText, letterSpacing: 0.4 },
   features: { flexDirection: 'row', gap: 8, marginTop: 14 },
-  feature: { flex: 1, backgroundColor: '#FFFFFF', borderRadius: radius.lg, padding: 10, alignItems: 'center', gap: 2, borderWidth: 1, borderColor: colors.border },
-  featureTitle: { fontFamily: fonts.bold, fontSize: 13, color: colors.text },
-  featureSub: { fontFamily: fonts.regular, fontSize: 11, color: colors.textMuted },
+  feature: { flex: 1, flexBasis: 0, minWidth: 0, justifyContent: 'flex-start', backgroundColor: '#FFFFFF', borderRadius: radius.lg, padding: 10, alignItems: 'center', gap: 2, borderWidth: 1, borderColor: colors.border },
+  featureTitle: { alignSelf: 'stretch', textAlign: 'center', fontFamily: fonts.bold, fontSize: 13, color: colors.text },
+  featureSub: { alignSelf: 'stretch', textAlign: 'center', fontFamily: fonts.regular, fontSize: 11, color: colors.textMuted },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
   vehicle: { width: '48.5%', padding: 12, gap: 2 },
   vehicleIcon: { width: 40, height: 40, borderRadius: 10, backgroundColor: colors.primarySoft, alignItems: 'center', justifyContent: 'center', marginBottom: 6 },

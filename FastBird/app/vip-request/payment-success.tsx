@@ -13,7 +13,7 @@ export default function PaymentSuccess() {
   const s = t.paymentSuccess;
   const [countdown, setCountdown] = useState(5);
 
-  const transactionId = Math.random().toString(36).substring(2, 15).toUpperCase();
+  const transactionId = String(params.oid ?? '—');
   const currentDate = new Date().toLocaleDateString(locale);
   const vehicleType = params.type === 'car' ? t.deposit.vipCar : t.deposit.vipMinibus;
 

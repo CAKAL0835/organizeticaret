@@ -164,6 +164,7 @@ const zh: Dict = {
   },
 
   searching: {
+    serviceDown: "无法连接匹配服务，正在自动重试...",
     liveRadar: '实时雷达',
     coverage: '覆盖范围内有 {{count}} 名快递员',
     liveSync: '实时同步',
@@ -324,7 +325,7 @@ const zh: Dict = {
       'to-you': {
         subtitle: '生态增长机会',
         badge: '股份发售中',
-        description: 'FastBird 生态新应用 To You 的股份发售机会。仅面向 FastBird 用户和快递员的早期投资合作。',
+        description: 'FastBird 生态新应用 WillToYou 的股份发售机会。仅面向 FastBird 用户和快递员的早期投资合作。',
         highlight: '',
       },
       'acil-destek': {
@@ -474,6 +475,8 @@ const zh: Dict = {
   },
 
   profileEdit: {
+    street: "路名",
+    building: "楼号 / 门牌号",
     title: '编辑资料',
     personal: '个人信息',
     fullName: '姓名',
@@ -572,6 +575,15 @@ const zh: Dict = {
   },
 
   payment: {
+    secureTitle: '安全支付',
+    secureInfo: '支付在 PayTR 安全支付页面完成。您的银行卡信息不会发送给 FastBird，也不会被保存。',
+    payButton: '前往支付 — {{amount}} USD',
+    waiting: '等待支付…请在打开的页面中完成支付。',
+    failed: '支付未完成，请重试。',
+    timeout: '尚未收到支付确认。如已支付，会员资格将在几分钟内自动生效。',
+    unavailable: '在线支付暂不可用，请稍后再试。',
+    trialNote: '在线支付尚未启用：您的会员将以免费试用开始。',
+    trialButton: '免费开始',
     cardInvalid: '请输入有效的卡号',
     expiryInvalid: '请输入有效的有效期',
     cvvInvalid: '请输入有效的 CVV',
@@ -600,6 +612,10 @@ const zh: Dict = {
   },
 
   deposit: {
+    paymentsOff: '您的请求已保存。在线订金支付尚未启用，我们的团队会联系您。',
+    submitError: '无法保存请求。请确认已登录。',
+    secureInfo: '支付在 PayTR 安全页面完成。您的银行卡信息不会发送给 FastBird。',
+    payNow: '前往安全支付',
     vipCar: 'VIP 轿车',
     vipMinibus: 'VIP 小巴',
     fillCard: '请填写完整的卡信息',
@@ -649,6 +665,7 @@ const zh: Dict = {
   },
 
   contact: {
+    sendError: '无法发送请求。请确认已登录且信息正确。',
     fillAll: '请填写所有字段。',
     sentTitle: '成功',
     sentText: '您的联系请求已发送！我们会尽快回复您。',
@@ -667,6 +684,75 @@ const zh: Dict = {
     send: '提交请求',
   },
 
+  social: {
+    signInGoogle: "使用 Google 登录",
+    signUpGoogle: "使用 Google 注册",
+    or: "或",
+    failed: "无法使用 Google 登录，请重试。",
+    working: "正在完成登录...",
+    completeTitle: "完成注册",
+    completeSubtitle: "您已使用 Google 账户登录。请补全其余信息以开始使用应用。",
+    signedInAs: "已登录：{{email}}",
+    submit: "完成注册",
+    useOther: "使用其他账户继续",
+    saveFailed: "无法保存您的信息，请重试。",
+  },
+
+  picker: {
+    search: "搜索",
+    noResults: "没有找到结果",
+    selectCityFirst: "请先选择省份",
+    selectCity: "选择省份",
+    selectDistrict: "选择区县",
+  },
+
+  ai: {
+    title: '问 AI',
+    greeting: '您好！我是 FastBird 助手，可以解答叫快递员、会员、支付和 VIP 的相关问题。',
+    placeholder: '请输入您的问题…',
+    disclaimer: 'AI 可能出错。重要事项请联系客服团队。',
+    suggestions: ['如何叫快递员？', '快递员会员费是多少？', '匹配是如何运作的？', '什么是 VIP 服务？'],
+    errUnavailable: '助手暂时不可用，请稍后再试。',
+    errBusy: '助手繁忙，请几秒后再试。',
+    errLimit: '今天的提问次数已用完，请明天再试。',
+    errFailed: '未收到回复，请重试。',
+    askButton: '问 AI',
+    docsTitle: '我的证件',
+    docsIntro: '上传身份证、驾驶证、行驶证和车辆照片。证件保存在私有加密存储中，只有您和管理员可以查看。',
+    docTypes: { id_card: '身份证', driver_license: '驾驶证', vehicle_registration: '行驶证', vehicle_photo: '车辆照片' },
+    choose: '选择照片',
+    uploading: '正在上传并检查…',
+    statuses: { uploaded: '已上传', ai_ok: '初审通过', ai_flagged: '审核中（有提示）', ai_error: '无法初审', approved: '已批准', rejected: '已拒绝' },
+    consent: '我同意对我的证件进行 AI 初步检查。仅用于验证，最终由管理员决定。',
+    consentNeeded: '请勾选同意框后继续。',
+    analysisOff: 'AI 初审目前已关闭；您的证件将提交给管理员。',
+    uploadError: '证件上传失败，请重试。',
+    onlyCouriers: '此功能仅限快递员账号。',
+    empty: '您还没有上传任何证件。',
+    reviewNote: '最终由管理员决定。',
+    pickType: '选择要上传的证件类型',
+  },
+  onboarding: {
+    art: {
+      notifTitle: '新的快递请求',
+      notifTime: '10 秒',
+      notifBody: '由近及远…',
+      perMonth: '/ 月',
+      planWalking: '步行快递员',
+      planMoto: '摩托快递员',
+      planVip: 'VIP 快递员',
+      invest: '投资机会',
+    },
+    start: '开始',
+    skip: '跳过',
+    slides: [
+      { title: '全球各地的极速快递方案', text: '无论同城还是全球，您所有的快递需求现在都在一个应用中！' },
+      { title: '所有交通工具，一个平台', text: '步行、自行车、摩托车、汽车、厢式货车、卡车、牵引挂车、直升机、飞机和 VIP 车辆，灵活的快递选择。' },
+      { title: '智能匹配系统', text: '餐厅或个人从所在位置到目的地发起请求。最近的快递员会在 10 秒内收到通知并接单。' },
+      { title: '灵活的会员计划', text: '步行和自行车快递员 {{p1}}，摩托车、汽车和厢式货车快递员 {{p2}}，卡车、牵引挂车、飞机和 VIP 快递员 {{p3}}。需要快递的人无需支付任何费用。' },
+      { title: '机会与投资', text: '投资 FastBird 生态项目的股份发售和专属机会，共同塑造未来。' },
+    ],
+  },
   welcome: {
     admin: '管理员登录',
   },

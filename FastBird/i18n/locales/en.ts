@@ -164,6 +164,7 @@ const en: Dict = {
   },
 
   searching: {
+    serviceDown: "Cannot reach the matching service. Retrying automatically...",
     liveRadar: 'LIVE RADAR',
     coverage: '{{count}} Couriers in Range',
     liveSync: 'Live Sync',
@@ -330,7 +331,7 @@ const en: Dict = {
         subtitle: 'Ecosystem Growth Opportunity',
         badge: 'Share Sale Active',
         description:
-          'A share sale opportunity for To You, the new app in the FastBird ecosystem. Early investment partnership exclusively for FastBird users and couriers.',
+          'A share sale opportunity for WillToYou, the new app in the FastBird ecosystem. Early investment partnership exclusively for FastBird users and couriers.',
         highlight: '',
       },
       'acil-destek': {
@@ -481,6 +482,8 @@ const en: Dict = {
   },
 
   profileEdit: {
+    street: "Street",
+    building: "Building / Apt No",
     title: 'Edit Profile',
     personal: 'Personal Information',
     fullName: 'Full Name',
@@ -580,6 +583,15 @@ const en: Dict = {
   },
 
   payment: {
+    secureTitle: 'Secure payment',
+    secureInfo: 'Payment is made on the PayTR secure payment page. Your card details are never sent to or stored by FastBird.',
+    payButton: 'Continue to payment — {{amount}} USD',
+    waiting: 'Waiting for payment… Complete the payment on the page that opened.',
+    failed: 'The payment could not be completed. Please try again.',
+    timeout: 'No payment confirmation yet. If you paid, your membership will activate automatically in a few minutes.',
+    unavailable: 'Online payment is currently unavailable. Please try again later.',
+    trialNote: 'Online payment is not active yet: your membership starts as a free trial.',
+    trialButton: 'Start free',
     cardInvalid: 'Enter a valid card number',
     expiryInvalid: 'Enter a valid expiry date',
     cvvInvalid: 'Enter a valid CVV',
@@ -608,6 +620,10 @@ const en: Dict = {
   },
 
   deposit: {
+    paymentsOff: 'Your request has been saved. Online deposit payment is not active yet; our team will contact you.',
+    submitError: 'The request could not be saved. Make sure you are signed in.',
+    secureInfo: 'Payment is made on the PayTR secure page. Your card details are never sent to FastBird.',
+    payNow: 'Continue to secure payment',
     vipCar: 'VIP Sedan',
     vipMinibus: 'VIP Minibus',
     fillCard: 'Please fill in all card details',
@@ -657,6 +673,7 @@ const en: Dict = {
   },
 
   contact: {
+    sendError: 'The request could not be sent. Make sure you are signed in and the details are correct.',
     fillAll: 'Please fill in all fields.',
     sentTitle: 'Success',
     sentText: 'Your contact request has been sent! We will get back to you as soon as possible.',
@@ -675,6 +692,75 @@ const en: Dict = {
     send: 'Send Request',
   },
 
+  social: {
+    signInGoogle: "Sign in with Google",
+    signUpGoogle: "Sign up with Google",
+    or: "or",
+    failed: "Could not sign in with Google. Please try again.",
+    working: "Completing sign-in...",
+    completeTitle: "Complete your registration",
+    completeSubtitle: "You signed in with your Google account. Fill in the remaining details to start using the app.",
+    signedInAs: "Signed in as {{email}}",
+    submit: "Complete Registration",
+    useOther: "Continue with a different account",
+    saveFailed: "Your details could not be saved. Please try again.",
+  },
+
+  picker: {
+    search: "Search",
+    noResults: "No results found",
+    selectCityFirst: "Select a province first",
+    selectCity: "Select Province",
+    selectDistrict: "Select District",
+  },
+
+  ai: {
+    title: 'Ask AI',
+    greeting: 'Hi! I\'m the FastBird Assistant. I can answer your questions about calling a courier, membership, payments or VIP.',
+    placeholder: 'Type your question…',
+    disclaimer: 'AI can make mistakes. For important matters, contact the support team.',
+    suggestions: ['How do I call a courier?', 'What are the courier membership fees?', 'How does matching work?', 'What is the VIP service?'],
+    errUnavailable: 'The assistant is unavailable right now. Please try again later.',
+    errBusy: 'The assistant is busy. Please try again in a few seconds.',
+    errLimit: 'You\'ve reached today\'s question limit. Try again tomorrow.',
+    errFailed: 'No answer received. Please try again.',
+    askButton: 'Ask AI',
+    docsTitle: 'My documents',
+    docsIntro: 'Upload your ID, driver license, vehicle registration and a vehicle photo. Documents are kept in a private, encrypted store; only you and an administrator can see them.',
+    docTypes: { id_card: 'ID card', driver_license: 'Driver\'s license', vehicle_registration: 'Vehicle registration', vehicle_photo: 'Vehicle photo' },
+    choose: 'Choose photo',
+    uploading: 'Uploading and checking…',
+    statuses: { uploaded: 'Uploaded', ai_ok: 'Pre-check passed', ai_flagged: 'Under review (flagged)', ai_error: 'Pre-check unavailable', approved: 'Approved', rejected: 'Rejected' },
+    consent: 'I allow my document to go through an AI pre-check. It is used only for verification; an administrator makes the final decision.',
+    consentNeeded: 'Tick the consent box to continue.',
+    analysisOff: 'AI pre-check is currently off; your document will be sent to an administrator.',
+    uploadError: 'The document could not be uploaded. Please try again.',
+    onlyCouriers: 'This section is for courier accounts only.',
+    empty: 'You haven\'t uploaded any documents yet.',
+    reviewNote: 'An administrator makes the final decision.',
+    pickType: 'Choose the document type to upload',
+  },
+  onboarding: {
+    art: {
+      notifTitle: 'New Courier Request',
+      notifTime: '10 sec',
+      notifBody: 'From nearest to farthest…',
+      perMonth: '/ month',
+      planWalking: 'Walking Courier',
+      planMoto: 'Moto Courier',
+      planVip: 'VIP Courier',
+      invest: 'Investment Opportunities',
+    },
+    start: 'Get started',
+    skip: 'Skip',
+    slides: [
+      { title: 'Fast Courier Solutions Anywhere in the World', text: 'Whether across town or across the globe, all your courier needs are now in a single app!' },
+      { title: 'Every Vehicle, One Platform', text: 'Flexible courier options for walking, bicycle, motorcycle, car, van, truck, semi-trailer, helicopter, airplane and VIP vehicles.' },
+      { title: 'Smart Matching System', text: 'Restaurants or individuals create a request from their location to the destination. The nearest courier is notified within 10 seconds and takes the job.' },
+      { title: 'Flexible Membership Plans', text: 'Walking and bicycle couriers join for {{p1}}, motorcycle, car and van couriers for {{p2}}, truck, semi-trailer, aircraft and VIP couriers for {{p3}}. Those who need a courier pay nothing.' },
+      { title: 'Opportunities and Investments', text: 'Invest in share sales and special opportunities of projects in the FastBird ecosystem and shape the future together.' },
+    ],
+  },
   welcome: {
     admin: 'Admin Login',
   },

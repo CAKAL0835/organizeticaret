@@ -12,6 +12,7 @@ import { dispatchService } from '../../services/dispatch';
 import { VEHICLES, PACKAGES, PackageId, packageFor } from '../../constants/vehicles';
 import { colors, fonts, radius, shadows, card, type } from '../../constants/theme';
 import { useI18n, fmt } from '../../i18n';
+import { LEGAL_LINKS } from '../../constants/legal';
 
 const PKG_ICONS: Record<PackageId, (p: { size: number; color: string }) => React.ReactElement> = {
   light: (p) => VEHICLES[1].Icon(p),
@@ -26,7 +27,7 @@ interface Membership {
 
 /** Kurye Ol: üyelik paketleri + 3 adımda başvuru (Stitch "Kurye Üyelik Paketleri") */
 export default function CourierMembershipView() {
-  const { t, locale } = useI18n();
+  const { t, locale, lang } = useI18n();
   const [selected, setSelected] = useState<string[]>(['motorcycle']);
   const [accepted, setAccepted] = useState(false);
   const [membership, setMembership] = useState<Membership | null>(null);
@@ -208,21 +209,21 @@ export default function CourierMembershipView() {
 
       {/* 3 adımda başvuru */}
       <View style={[card, { padding: 16 }]}>
-        <View style={styles.rowBetween}>
-          <View>
+        <View style={[styles.rowBetween, { flexWrap: 'wrap' }]}>
+          <View style={{ flexShrink: 1 }}>
             <Text style={styles.applyLabel}>{t.membership.applyLabel}</Text>
             <Text style={type.h2}>{t.membership.applyTitle}</Text>
           </View>
-          <View style={styles.row}>
+          <View style={[styles.row, { flexShrink: 1 }]}>
             <Timer size={16} color={colors.text} />
-            <Text style={styles.muted}>{t.membership.duration}</Text>
+            <Text style={[styles.muted, { flexShrink: 1 }]}>{t.membership.duration}</Text>
           </View>
         </View>
 
-        <View style={[styles.stepHead, { marginTop: 16 }]}>
+        <View style={[styles.stepHead, { marginTop: 16, flexWrap: 'wrap' }]}>
           <View style={styles.stepNum}><Text style={styles.stepNumText}>1</Text></View>
-          <Text style={styles.stepTitle}>{t.membership.step1}</Text>
-          <Text style={[styles.muted, { marginLeft: 'auto' }]}>{t.membership.multi}</Text>
+          <Text style={[styles.stepTitle, { flexShrink: 1 }]}>{t.membership.step1}</Text>
+          <Text style={[styles.muted, { width: '100%', marginLeft: 36, marginTop: -4 }]}>{t.membership.multi}</Text>
         </View>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8, paddingVertical: 4 }}>
           {VEHICLES.map((v) => {
@@ -273,6 +274,14 @@ export default function CourierMembershipView() {
             {t.membership.consent}
           </Text>
         </Pressable>
+        <View style={{ marginTop: 8, marginLeft: 30, gap: 6 }}>
+          <Pressable hitSlop={8} onPress={() => router.push({ pathname: '/legal' as any, params: { type: 'contract' } })}>
+            <Text style={styles.legalLink}>{(LEGAL_LINKS[lang] ?? LEGAL_LINKS.en).contract}</Text>
+          </Pressable>
+          <Pressable hitSlop={8} onPress={() => router.push({ pathname: '/legal' as any, params: { type: 'kvkk' } })}>
+            <Text style={styles.legalLink}>{(LEGAL_LINKS[lang] ?? LEGAL_LINKS.en).kvkk}</Text>
+          </Pressable>
+        </View>
 
         <Pressable style={styles.cta} onPress={apply}>
           <Rocket size={20} color="#FFFFFF" />
@@ -344,6 +353,7 @@ const styles = StyleSheet.create({
   docSub: { fontFamily: fonts.regular, fontSize: 11, color: colors.textMuted },
   regionBox: { flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: colors.cardTint, borderRadius: radius.lg, padding: 12 },
   checkbox: { width: 22, height: 22, borderRadius: 6, borderWidth: 2, borderColor: colors.primary, alignItems: 'center', justifyContent: 'center', marginTop: 2 },
+  legalLink: { fontFamily: fonts.bold, fontSize: 13, color: colors.primary, textDecorationLine: 'underline' },
   checkboxOn: { backgroundColor: colors.primary },
   cta: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, backgroundColor: colors.primary, borderRadius: radius.xl, minHeight: 54, paddingHorizontal: 12, marginTop: 16, ...shadows.glow },
   ctaText: { fontFamily: fonts.bold, fontSize: 15, color: '#FFFFFF', textAlign: 'center', flexShrink: 1 },

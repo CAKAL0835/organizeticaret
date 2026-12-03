@@ -164,6 +164,7 @@ const fr: Dict = {
   },
 
   searching: {
+    serviceDown: "Impossible de joindre le service de mise en relation. Nouvelle tentative automatique...",
     liveRadar: 'RADAR EN DIRECT',
     coverage: '{{count}} coursiers à portée',
     liveSync: 'Synchro en direct',
@@ -330,7 +331,7 @@ const fr: Dict = {
         subtitle: "Opportunité de croissance de l'écosystème",
         badge: 'Vente de parts ouverte',
         description:
-          "Vente de parts de To You, la nouvelle application de l'écosystème FastBird. Partenariat d'investissement précoce réservé aux utilisateurs et coursiers FastBird.",
+          "Vente de parts de WillToYou, la nouvelle application de l'écosystème FastBird. Partenariat d'investissement précoce réservé aux utilisateurs et coursiers FastBird.",
         highlight: '',
       },
       'acil-destek': {
@@ -481,6 +482,8 @@ const fr: Dict = {
   },
 
   profileEdit: {
+    street: "Rue",
+    building: "N° de bâtiment / appt",
     title: 'Modifier le profil',
     personal: 'Informations personnelles',
     fullName: 'Nom complet',
@@ -580,6 +583,15 @@ const fr: Dict = {
   },
 
   payment: {
+    secureTitle: 'Paiement sécurisé',
+    secureInfo: 'Le paiement s\'effectue sur la page sécurisée PayTR. Vos données de carte ne sont ni transmises à FastBird ni conservées.',
+    payButton: 'Passer au paiement — {{amount}} USD',
+    waiting: 'En attente du paiement… Terminez le paiement sur la page ouverte.',
+    failed: 'Le paiement n\'a pas pu être finalisé. Veuillez réessayer.',
+    timeout: 'Aucune confirmation de paiement pour l\'instant. Si vous avez payé, votre abonnement s\'activera automatiquement dans quelques minutes.',
+    unavailable: 'Le paiement en ligne est momentanément indisponible. Réessayez plus tard.',
+    trialNote: 'Le paiement en ligne n\'est pas encore actif : votre abonnement démarre en essai gratuit.',
+    trialButton: 'Démarrer gratuitement',
     cardInvalid: 'Saisissez un numéro de carte valide',
     expiryInvalid: "Saisissez une date d'expiration valide",
     cvvInvalid: 'Saisissez un CVV valide',
@@ -608,6 +620,10 @@ const fr: Dict = {
   },
 
   deposit: {
+    paymentsOff: 'Votre demande a été enregistrée. Le paiement en ligne de l\'acompte n\'est pas encore actif ; notre équipe vous contactera.',
+    submitError: 'La demande n\'a pas pu être enregistrée. Vérifiez que vous êtes connecté.',
+    secureInfo: 'Le paiement s\'effectue sur la page sécurisée PayTR. Vos données de carte ne sont jamais transmises à FastBird.',
+    payNow: 'Passer au paiement sécurisé',
     vipCar: 'Berline VIP',
     vipMinibus: 'Minibus VIP',
     fillCard: 'Veuillez remplir toutes les informations de la carte',
@@ -657,6 +673,7 @@ const fr: Dict = {
   },
 
   contact: {
+    sendError: 'La demande n\'a pas pu être envoyée. Vérifiez que vous êtes connecté et que les informations sont correctes.',
     fillAll: 'Veuillez remplir tous les champs.',
     sentTitle: 'Succès',
     sentText: 'Votre demande de contact a été envoyée ! Nous vous répondrons au plus vite.',
@@ -675,6 +692,75 @@ const fr: Dict = {
     send: 'Envoyer la demande',
   },
 
+  social: {
+    signInGoogle: "Se connecter avec Google",
+    signUpGoogle: "S'inscrire avec Google",
+    or: "ou",
+    failed: "Connexion avec Google impossible. Veuillez réessayer.",
+    working: "Finalisation de la connexion...",
+    completeTitle: "Terminez votre inscription",
+    completeSubtitle: "Vous vous êtes connecté avec votre compte Google. Renseignez les informations restantes pour utiliser l'application.",
+    signedInAs: "Connecté en tant que {{email}}",
+    submit: "Terminer l'inscription",
+    useOther: "Continuer avec un autre compte",
+    saveFailed: "Vos informations n'ont pas pu être enregistrées. Veuillez réessayer.",
+  },
+
+  picker: {
+    search: "Rechercher",
+    noResults: "Aucun résultat",
+    selectCityFirst: "Choisissez d'abord la province",
+    selectCity: "Choisir la province",
+    selectDistrict: "Choisir le district",
+  },
+
+  ai: {
+    title: 'Demander à l\'IA',
+    greeting: 'Bonjour ! Je suis l\'assistant FastBird. Je réponds à vos questions sur la commande d\'un coursier, l\'abonnement, le paiement et le VIP.',
+    placeholder: 'Écrivez votre question…',
+    disclaimer: 'L\'IA peut se tromper. Pour les sujets importants, contactez le support.',
+    suggestions: ['Comment appeler un coursier ?', 'Quel est le prix de l\'abonnement coursier ?', 'Comment fonctionne la mise en relation ?', 'Qu\'est-ce que le service VIP ?'],
+    errUnavailable: 'L\'assistant est indisponible pour le moment. Réessayez plus tard.',
+    errBusy: 'L\'assistant est occupé. Réessayez dans quelques secondes.',
+    errLimit: 'Vous avez atteint la limite de questions du jour. Réessayez demain.',
+    errFailed: 'Aucune réponse reçue. Veuillez réessayer.',
+    askButton: 'Demander à l\'IA',
+    docsTitle: 'Mes documents',
+    docsIntro: 'Téléversez votre pièce d\'identité, permis, carte grise et une photo du véhicule. Les documents sont conservés dans un espace privé et chiffré ; seuls vous et un administrateur y avez accès.',
+    docTypes: { id_card: 'Pièce d\'identité', driver_license: 'Permis de conduire', vehicle_registration: 'Carte grise', vehicle_photo: 'Photo du véhicule' },
+    choose: 'Choisir une photo',
+    uploading: 'Envoi et vérification…',
+    statuses: { uploaded: 'Envoyé', ai_ok: 'Pré-contrôle réussi', ai_flagged: 'En examen (signalé)', ai_error: 'Pré-contrôle indisponible', approved: 'Approuvé', rejected: 'Refusé' },
+    consent: 'J\'autorise un pré-contrôle de mon document par IA. Il sert uniquement à la vérification ; la décision finale revient à un administrateur.',
+    consentNeeded: 'Cochez la case de consentement pour continuer.',
+    analysisOff: 'Le pré-contrôle IA est désactivé ; votre document sera transmis à un administrateur.',
+    uploadError: 'Le document n\'a pas pu être envoyé. Réessayez.',
+    onlyCouriers: 'Cette section est réservée aux comptes coursiers.',
+    empty: 'Vous n\'avez encore envoyé aucun document.',
+    reviewNote: 'La décision finale revient à un administrateur.',
+    pickType: 'Choisissez le type de document',
+  },
+  onboarding: {
+    art: {
+      notifTitle: 'Nouvelle demande de coursier',
+      notifTime: '10 s',
+      notifBody: 'Du plus proche au plus éloigné…',
+      perMonth: '/ mois',
+      planWalking: 'Coursier à pied',
+      planMoto: 'Coursier moto',
+      planVip: 'Coursier VIP',
+      invest: 'Opportunités d\'investissement',
+    },
+    start: 'Commencer',
+    skip: 'Passer',
+    slides: [
+      { title: 'Des solutions de coursier rapides partout dans le monde', text: 'En ville ou aux quatre coins du monde, tous vos besoins de livraison sont désormais dans une seule application !' },
+      { title: 'Tous les véhicules, une seule plateforme', text: 'Des options flexibles à pied, à vélo, à moto, en voiture, fourgonnette, camion, semi-remorque, hélicoptère, avion et véhicule VIP.' },
+      { title: 'Système de mise en relation intelligent', text: 'Restaurants ou particuliers créent une demande de leur position jusqu\'à l\'adresse de livraison. Le coursier le plus proche est notifié en 10 secondes et prend la course.' },
+      { title: 'Abonnements flexibles', text: 'Les coursiers à pied et à vélo s\'abonnent pour {{p1}}, ceux à moto, voiture et fourgonnette pour {{p2}}, ceux en camion, semi-remorque, avion et VIP pour {{p3}}. Ceux qui ont besoin d\'un coursier ne paient rien.' },
+      { title: 'Opportunités et investissements', text: 'Investissez dans les ventes d\'actions et les offres spéciales des projets de l\'écosystème FastBird et construisez l\'avenir ensemble.' },
+    ],
+  },
   welcome: {
     admin: 'Connexion admin',
   },

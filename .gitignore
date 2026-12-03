@@ -30,3 +30,6 @@ set-paytr-secrets.cmd
 
 # Ucuncu taraf arac (kendi git deposu var)
 Willtoyou/araclar/Mobile-Security-Framework-MobSF/
+
+# Supabase CLI gecici dosyalari
+**/supabase/.temp/

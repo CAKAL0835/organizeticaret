@@ -8,6 +8,7 @@ import {
   ScrollView,
   ActivityIndicator,
   Modal,
+  TextInput,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -18,6 +19,8 @@ import { supabase } from '../../utils/supabase';
 import AppHeader from '../../components/ui/AppHeader';
 import { DISPATCH_VEHICLES, vehicleById } from '../../constants/vehicles';
 import { colors, fonts } from '../../constants/theme';
+import ProvinceDistrictFields from '../../components/ui/ProvinceDistrictFields';
+import { isDistrictOf } from '../../constants/turkeyLocations';
 import { useI18n, fmt } from '../../i18n';
 import { dispatchService } from '../../services/dispatch';
 import { Coords, geocodeAddress, getCurrentCoords, reverseGeocode } from '../../utils/geo';
@@ -41,40 +44,6 @@ interface UserData {
   street?: string;
   buildingNumber?: string;
 }
-
-const mockCities = ['İstanbul', 'Ankara', 'İzmir', 'Bursa', 'Antalya'];
-const mockDistricts: {[key: string]: string[]} = {
-  'İstanbul': ['Kadıköy', 'Beşiktaş', 'Şişli', 'Üsküdar', 'Beyoğlu', 'Fatih'],
-  'Ankara': ['Çankaya', 'Kızılay', 'Ulus', 'Etimesgut', 'Keçiören'],
-  'İzmir': ['Konak', 'Karşıyaka', 'Bornova', 'Alsancak', 'Buca'],
-};
-const mockNeighborhoods: {[key: string]: string[]} = {
-  'Kadıköy': ['Moda', 'Fenerbahçe', 'Göztepe', 'Caddebostan'],
-  'Beşiktaş': ['Ortaköy', 'Bebek', 'Etiler', 'Levent'],
-  'Şişli': ['Nişantaşı', 'Osmanbey', 'Mecidiyeköy', 'Gayrettepe'],
-  'Üsküdar': ['Salacak', 'Kuzguncuk', 'Çengelköy', 'Beylerbeyi'],
-  'Beyoğlu': ['Galata', 'Karaköy', 'Taksim', 'Cihangir'],
-  'Fatih': ['Sultanahmet', 'Eminönü', 'Aksaray', 'Laleli'],
-  'Çankaya': ['Kızılay', 'Bahçelievler', 'Çukurambar', 'Balgat'],
-  'Ulus': ['Altındağ', 'Hacıbayram', 'Anafartalar', 'Hamamönü'],
-  'Etimesgut': ['Elvankent', 'Eryaman', 'Güzelkent', 'Şaşmaz'],
-  'Keçiören': ['Ovacık', 'Karşıyaka', 'Bağlum', 'Esertepe'],
-  'Konak': ['Alsancak', 'Pasaport', 'Kemeraltı', 'Basmane'],
-  'Karşıyaka': ['Mavişehir', 'Yamanlar', 'Naldöken', 'Atakent'],
-  'Bornova': ['Erzene', 'Kazımdirik', 'Çamdibi', 'Işıkkent'],
-  'Alsancak': ['Kordon', 'Kültürpark', 'Gündoğdu', 'Cumhuriyet'],
-  'Buca': ['Kuruçeşme', 'Şirinyer', 'Kaynaklar', 'Yayalar'],
-};
-
-const mockStreets = [
-  'Bağdat Caddesi', 'İstiklal Caddesi', 'Cumhuriyet Caddesi',
-  'Atatürk Bulvarı', 'Moda Caddesi', 'Bahariye Caddesi',
-  'Nişantaşı Caddesi', 'Osmanbey Sokak', 'Şair Sokak',
-  'Çiçek Sokak', 'Gül Sokak', 'Papatya Sokak'
-];
-
-const mockBuildingNumbers = Array.from({length: 50}, (_, i) => (i + 1).toString());
-const mockApartmentNumbers = ['Yok', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14', '15'];
 
 const mockDates: string[] = [];
 const today = new Date();
@@ -125,7 +94,6 @@ export default function CreateRequestScreen() {
   });
   const [userData, setUserData] = useState<UserData | null>(null);
   const [searching, setSearching] = useState(false);
-  const [locationStep, setLocationStep] = useState<'city' | 'district' | 'neighborhood' | 'street' | 'building' | 'apartment'>('city');
   const [recentRequestWarning, setRecentRequestWarning] = useState(false);
 
   useEffect(() => {
@@ -135,9 +103,19 @@ export default function CreateRequestScreen() {
 
   const loadUserData = async () => {
     try {
-      const data = await AsyncStorage.getItem('userData');
+      const { data: { user } } = await supabase.auth.getUser();
+      if (!user) return;
+      const { data } = await supabase.from('profiles').select('*').eq('id', user.id).maybeSingle();
       if (data) {
-        setUserData(JSON.parse(data));
+        setUserData({
+          fullName: data.full_name,
+          phone: data.phone,
+          city: data.city ?? undefined,
+          district: data.district ?? undefined,
+          neighborhood: data.neighborhood ?? undefined,
+          street: data.street ?? undefined,
+          buildingNumber: data.building_number ?? undefined,
+        });
       }
     } catch (error) {
       console.log('Error loading user data:', error);
@@ -159,50 +137,15 @@ export default function CreateRequestScreen() {
     }
   };
 
-  const handleLocationSelect = (field: keyof Location, value: string) => {
-    if (step === 3) {
-      setLocation(prev => {
-        const newLocation = { ...prev, [field]: value };
-        if (field === 'city') {
-          newLocation.district = '';
-          newLocation.neighborhood = '';
-          newLocation.street = '';
-          newLocation.buildingNumber = '';
-          newLocation.apartmentNumber = '';
-        } else if (field === 'district') {
-          newLocation.neighborhood = '';
-          newLocation.street = '';
-          newLocation.buildingNumber = '';
-          newLocation.apartmentNumber = '';
-        } else if (field === 'neighborhood') {
-          newLocation.street = '';
-          newLocation.buildingNumber = '';
-          newLocation.apartmentNumber = '';
-        }
-        return newLocation;
-      });
-    } else if (step === 4) {
-      setDestinationLocation(prev => {
-        const newLocation = { ...prev, [field]: value };
-        if (field === 'city') {
-          newLocation.district = '';
-          newLocation.neighborhood = '';
-          newLocation.street = '';
-          newLocation.buildingNumber = '';
-          newLocation.apartmentNumber = '';
-        } else if (field === 'district') {
-          newLocation.neighborhood = '';
-          newLocation.street = '';
-          newLocation.buildingNumber = '';
-          newLocation.apartmentNumber = '';
-        } else if (field === 'neighborhood') {
-          newLocation.street = '';
-          newLocation.buildingNumber = '';
-          newLocation.apartmentNumber = '';
-        }
-        return newLocation;
-      });
-    }
+  /** Adres formu eksiksiz mi? Eksikse kullanıcıya gösterilecek mesajı döndürür. */
+  const validateAddress = (l: Location): string | null => {
+    const need = (field: string) => fmt(t.request.selectField, { field });
+    if (!l.city) return need(t.request.fieldCity);
+    if (!l.district || !isDistrictOf(l.city, l.district)) return need(t.request.fieldDistrict);
+    if (!l.neighborhood.trim()) return need(t.request.fieldNeighborhood);
+    if (!l.street.trim()) return need(t.request.fieldStreet);
+    if (!l.buildingNumber.trim()) return need(t.request.fieldBuilding);
+    return null;
   };
 
   const handleNext = () => {
@@ -221,21 +164,24 @@ export default function CreateRequestScreen() {
 
     if (step === 2) {
       if (addressMode === 'saved') {
-        if (userData?.city && userData?.district && userData?.neighborhood) {
-          setLocation({
-            city: userData.city,
-            district: userData.district,
-            neighborhood: userData.neighborhood,
-            street: userData.street || '',
-            buildingNumber: userData.buildingNumber || '',
-            apartmentNumber: '',
-          });
-          setStep(4);
-        } else {
+        if (!userData) {
           Alert.alert(t.common.warning, t.request.savedIncomplete);
+          return;
         }
+        // Kayıtlı adres forma hazır gelir; eksik kalan alanlar (ör. sokak, bina) tamamlanır
+        setLocation({
+          city: userData.city || '',
+          district: userData.district || '',
+          neighborhood: userData.neighborhood || '',
+          street: userData.street || '',
+          buildingNumber: userData.buildingNumber || '',
+          apartmentNumber: '',
+        });
+        setStep(3);
         return;
-      } else if (addressMode === 'current') {
+      }
+      if (addressMode === 'current') {
+        // Alış noktası GPS'ten alınır; adres sorulmaz
         setLocation({
           city: '',
           district: '',
@@ -249,95 +195,27 @@ export default function CreateRequestScreen() {
       }
     }
 
-    if (step === 3) {
-      if (locationStep === 'city' && !location.city) {
-        Alert.alert(t.common.warning, fmt(t.request.selectField, { field: t.request.fieldCity }));
+    if (step === 3 || step === 4) {
+      const err = validateAddress(step === 3 ? location : destinationLocation);
+      if (err) {
+        Alert.alert(t.common.warning, err);
         return;
       }
-      if (locationStep === 'district' && !location.district) {
-        Alert.alert(t.common.warning, fmt(t.request.selectField, { field: t.request.fieldDistrict }));
-        return;
-      }
-      if (locationStep === 'neighborhood' && !location.neighborhood) {
-        Alert.alert(t.common.warning, fmt(t.request.selectField, { field: t.request.fieldNeighborhood }));
-        return;
-      }
-      if (locationStep === 'street' && !location.street) {
-        Alert.alert(t.common.warning, fmt(t.request.selectField, { field: t.request.fieldStreet }));
-        return;
-      }
-      if (locationStep === 'building' && !location.buildingNumber) {
-        Alert.alert(t.common.warning, fmt(t.request.selectField, { field: t.request.fieldBuilding }));
-        return;
-      }
-
-      if (locationStep === 'city') {
-        setLocationStep('district');
-        return;
-      } else if (locationStep === 'district') {
-        setLocationStep('neighborhood');
-        return;
-      } else if (locationStep === 'neighborhood') {
-        setLocationStep('street');
-        return;
-      } else if (locationStep === 'street') {
-        setLocationStep('building');
-        return;
-      } else if (locationStep === 'building') {
-        setLocationStep('apartment');
-        return;
-      } else if (locationStep === 'apartment') {
-        setStep(4);
-        setLocationStep('city');
-        return;
-      }
-    }
-
-    if (step === 4) {
-      if (locationStep === 'city' && !destinationLocation.city) {
-        Alert.alert(t.common.warning, fmt(t.request.selectField, { field: t.request.fieldCity }));
-        return;
-      }
-      if (locationStep === 'district' && !destinationLocation.district) {
-        Alert.alert(t.common.warning, fmt(t.request.selectField, { field: t.request.fieldDistrict }));
-        return;
-      }
-      if (locationStep === 'neighborhood' && !destinationLocation.neighborhood) {
-        Alert.alert(t.common.warning, fmt(t.request.selectField, { field: t.request.fieldNeighborhood }));
-        return;
-      }
-      if (locationStep === 'street' && !destinationLocation.street) {
-        Alert.alert(t.common.warning, fmt(t.request.selectField, { field: t.request.fieldStreet }));
-        return;
-      }
-      if (locationStep === 'building' && !destinationLocation.buildingNumber) {
-        Alert.alert(t.common.warning, fmt(t.request.selectField, { field: t.request.fieldBuilding }));
-        return;
-      }
-
-      if (locationStep === 'city') {
-        setLocationStep('district');
-        return;
-      } else if (locationStep === 'district') {
-        setLocationStep('neighborhood');
-        return;
-      } else if (locationStep === 'neighborhood') {
-        setLocationStep('street');
-        return;
-      } else if (locationStep === 'street') {
-        setLocationStep('building');
-        return;
-      } else if (locationStep === 'building') {
-        setLocationStep('apartment');
-        return;
-      } else if (locationStep === 'apartment') {
-        setStep(5);
-        setLocationStep('city');
-        return;
-      }
+      setStep(step + 1);
+      return;
     }
 
     setStep(step + 1);
+  };
+
+  const goBack = () => {
+    if (step <= 1) {
+      router.back();
+    } else if (step === 4 && addressMode === 'current') {
+      setStep(2); // GPS seçildiyse alış adresi adımı yoktu
+    } else {
+      setStep(step - 1);
+    }
   };
 
   const formatAddress = (l: Location) =>
@@ -411,17 +289,8 @@ export default function CreateRequestScreen() {
   const getStepTitle = () => {
     if (step === 1) return t.request.stepType;
     if (step === 2) return t.request.stepMode;
-    if (step === 3 || step === 4) {
-      const field = {
-        city: t.request.fieldCity,
-        district: t.request.fieldDistrict,
-        neighborhood: t.request.fieldNeighborhood,
-        street: t.request.fieldStreet,
-        building: t.request.fieldBuilding,
-        apartment: t.request.fieldApartment,
-      }[locationStep];
-      return `${step === 3 ? t.request.from : t.request.to} - ${field}`;
-    }
+    if (step === 3) return t.request.from;
+    if (step === 4) return t.request.to;
     if (step === 5) return t.request.stepSummary;
     return '';
   };
@@ -535,156 +404,36 @@ export default function CreateRequestScreen() {
     </View>
   );
 
-  const renderLocationSelection = () => {
-    const currentLocation = step === 3 ? location : destinationLocation;
-
-    if (locationStep === 'city') {
-      return (
-        <View style={styles.optionsContainer}>
-          {mockCities.map((city) => (
-            <Pressable
-              key={city}
-              style={[
-                styles.locationButton,
-                currentLocation.city === city && styles.locationButtonSelected
-              ]}
-              onPress={() => handleLocationSelect('city', city)}
-            >
-              <Text style={[
-                styles.locationButtonText,
-                currentLocation.city === city && styles.locationButtonTextSelected
-              ]}>
-                {city}
-              </Text>
-            </Pressable>
-          ))}
+  const renderAddressForm = () => {
+    const isFrom = step === 3;
+    const value = isFrom ? location : destinationLocation;
+    const set = (patch: Partial<Location>) =>
+      (isFrom ? setLocation : setDestinationLocation)((prev) => ({ ...prev, ...patch }));
+    const input = (key: keyof Location, label: string, extra: object = {}) => (
+      <TextInput
+        style={styles.addrInput}
+        value={value[key]}
+        onChangeText={(v) => set({ [key]: v })}
+        placeholder={label}
+        placeholderTextColor="#94A3B8"
+        {...extra}
+      />
+    );
+    return (
+      <View style={[styles.optionsContainer, { gap: 12 }]}>
+        <ProvinceDistrictFields
+          city={value.city}
+          district={value.district}
+          onChange={({ city, district }) => set({ city, district })}
+        />
+        {input('neighborhood', t.request.fieldNeighborhood)}
+        {input('street', t.request.fieldStreet)}
+        <View style={{ flexDirection: 'row', gap: 10 }}>
+          <View style={{ flex: 1 }}>{input('buildingNumber', t.request.fieldBuilding)}</View>
+          <View style={{ flex: 1 }}>{input('apartmentNumber', t.request.fieldApartment)}</View>
         </View>
-      );
-    }
-
-    if (locationStep === 'district') {
-      const districts = mockDistricts[currentLocation.city] || [];
-      return (
-        <View style={styles.optionsContainer}>
-          {districts.map((district) => (
-            <Pressable
-              key={district}
-              style={[
-                styles.locationButton,
-                currentLocation.district === district && styles.locationButtonSelected
-              ]}
-              onPress={() => handleLocationSelect('district', district)}
-            >
-              <Text style={[
-                styles.locationButtonText,
-                currentLocation.district === district && styles.locationButtonTextSelected
-              ]}>
-                {district}
-              </Text>
-            </Pressable>
-          ))}
-        </View>
-      );
-    }
-
-    if (locationStep === 'neighborhood') {
-      const neighborhoods = mockNeighborhoods[currentLocation.district] || [];
-      return (
-        <View style={styles.optionsContainer}>
-          {neighborhoods.map((neighborhood) => (
-            <Pressable
-              key={neighborhood}
-              style={[
-                styles.locationButton,
-                currentLocation.neighborhood === neighborhood && styles.locationButtonSelected
-              ]}
-              onPress={() => handleLocationSelect('neighborhood', neighborhood)}
-            >
-              <Text style={[
-                styles.locationButtonText,
-                currentLocation.neighborhood === neighborhood && styles.locationButtonTextSelected
-              ]}>
-                {neighborhood}
-              </Text>
-            </Pressable>
-          ))}
-        </View>
-      );
-    }
-
-    if (locationStep === 'street') {
-      return (
-        <View style={styles.optionsContainer}>
-          {mockStreets.map((street) => (
-            <Pressable
-              key={street}
-              style={[
-                styles.locationButton,
-                currentLocation.street === street && styles.locationButtonSelected
-              ]}
-              onPress={() => handleLocationSelect('street', street)}
-            >
-              <Text style={[
-                styles.locationButtonText,
-                currentLocation.street === street && styles.locationButtonTextSelected
-              ]}>
-                {street}
-              </Text>
-            </Pressable>
-          ))}
-        </View>
-      );
-    }
-
-    if (locationStep === 'building') {
-      return (
-        <ScrollView style={styles.gridScrollContainer}>
-          <View style={styles.gridContainer}>
-            {mockBuildingNumbers.map((number) => (
-              <Pressable
-                key={number}
-                style={[
-                  styles.gridButton,
-                  currentLocation.buildingNumber === number && styles.gridButtonSelected
-                ]}
-                onPress={() => handleLocationSelect('buildingNumber', number)}
-              >
-                <Text style={[
-                  styles.gridButtonText,
-                  currentLocation.buildingNumber === number && styles.gridButtonTextSelected
-                ]}>
-                  {number}
-                </Text>
-              </Pressable>
-            ))}
-          </View>
-        </ScrollView>
-      );
-    }
-
-    if (locationStep === 'apartment') {
-      return (
-        <View style={styles.gridContainer}>
-          {mockApartmentNumbers.map((number) => (
-            <Pressable
-              key={number}
-              style={[
-                styles.gridButton,
-                currentLocation.apartmentNumber === number && styles.gridButtonSelected
-              ]}
-              onPress={() => handleLocationSelect('apartmentNumber', number)}
-            >
-              <Text style={[
-                styles.gridButtonText,
-                currentLocation.apartmentNumber === number && styles.gridButtonTextSelected
-              ]}>
-                {number === 'Yok' ? t.request.none : number}
-              </Text>
-            </Pressable>
-          ))}
-        </View>
-      );
-    }
+      </View>
+    );
   };
 
   const renderStep5 = () => (
@@ -735,7 +484,7 @@ export default function CreateRequestScreen() {
           <View style={styles.phoneInfo}>
             <Phone size={20} color="#4caf50" />
             <Text style={styles.phoneText}>
-              {fmt(t.request.willCall, { phone: userData?.phone ?? '' })}
+              {userData?.phone ? fmt(t.request.willCall, { phone: userData.phone }) : ''}
             </Text>
           </View>
           <Text style={styles.summaryInfoText}>
@@ -773,15 +522,15 @@ export default function CreateRequestScreen() {
 
   return (
     <View style={styles.container}>
-      <AppHeader title={t.titles.request} onBack={() => router.back()} />
+      <AppHeader title={t.titles.request} onBack={goBack} />
 
       <View style={styles.content}>
-        <ScrollView style={styles.stepContent} showsVerticalScrollIndicator={false}>
+        <ScrollView style={styles.stepContent} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
           <Text style={styles.stepTitle}>{getStepTitle()}</Text>
 
           {step === 1 && renderStep1()}
           {step === 2 && renderStep2()}
-          {(step === 3 || step === 4) && renderLocationSelection()}
+          {(step === 3 || step === 4) && renderAddressForm()}
           {step === 5 && renderStep5()}
         </ScrollView>
 
@@ -795,7 +544,7 @@ export default function CreateRequestScreen() {
               style={styles.nextButtonGradient}
             >
               <Text style={styles.nextButtonText}>
-                {(step === 3 || step === 4) && locationStep === 'apartment' ? t.common.continue : t.common.next}
+                {step === 4 ? t.common.continue : t.common.next}
               </Text>
             </LinearGradient>
           </Pressable>
@@ -868,6 +617,17 @@ export default function CreateRequestScreen() {
 }
 
 const styles = StyleSheet.create({
+  addrInput: {
+    backgroundColor: '#FFFFFF',
+    borderWidth: 1,
+    borderColor: '#E0E0E0',
+    borderRadius: 8,
+    paddingHorizontal: 14,
+    height: 50,
+    fontSize: 16,
+    fontFamily: fonts.regular,
+    color: colors.text,
+  },
   container: {
     flex: 1,
     backgroundColor: colors.bg,
