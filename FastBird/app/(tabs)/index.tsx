@@ -2,8 +2,10 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, Pressable, Modal, ImageBackground } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router, useFocusEffect } from 'expo-router';
+import { useIsFocused } from '@react-navigation/native';
+import { StatusBar } from 'expo-status-bar';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { Store, Zap, ArrowRight, Truck, Crown, CircleHelp, X, CarFront, BusFront } from 'lucide-react-native';
+import { Store, Zap, ArrowRight, Truck, Crown, X, CarFront, BusFront } from 'lucide-react-native';
 import AppHeader from '../../components/ui/AppHeader';
 import MotorcycleIcon from '../../components/ui/MotorcycleIcon';
 import CourierOnlineToggle from '../../components/CourierOnlineToggle';
@@ -21,10 +23,9 @@ interface Slide {
   badge?: string;
 }
 
-const STEP_COLORS = [colors.primary, colors.navy, colors.emeraldMid];
-
 export default function HomeScreen() {
   const { t } = useI18n();
+  const focused = useIsFocused();
   const { Fwd, Back, Chev } = useDirIcons();
   // Supabase'de aktif slayt yoksa çeviri dosyasındaki varsayılanlar gösterilir
   const defaultSlides: Slide[] = t.home.slides.map((s, i) => ({ id: `d${i}`, ...s }));
@@ -104,49 +105,81 @@ export default function HomeScreen() {
 
   return (
     <View style={styles.container}>
-      <AppHeader title={t.titles.home} />
+      {focused && <StatusBar style="light" />}
+      <AppHeader title={t.titles.home} variant="dark" />
 
       <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
         <CourierOnlineToggle />
 
-        {/* İş ortağı kartı */}
-        <View style={styles.partnerCard}>
+        {/* Ana eylem */}
+        <LinearGradient colors={['#1A2332', '#141A25', '#2A170C']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.hero}>
           <View style={styles.rowBetween}>
-            <View style={styles.row}>
-              <View style={styles.partnerIcon}>
-                <Store size={16} color="#FFFFFF" />
-              </View>
-              <Text style={styles.partnerLabel}>{t.home.partnerLabel}</Text>
+            <View style={[styles.row, { flexShrink: 1 }]}>
+              <View style={styles.liveDot} />
+              <Text style={styles.liveText}>
+                {onlineCount ? fmt(t.home.onlineCount, { count: onlineCount }) : t.home.onlineNone}
+              </Text>
             </View>
             <View style={styles.freePill}>
-              <View style={styles.freeDot} />
               <Text style={styles.freeText}>{t.home.free}</Text>
             </View>
           </View>
-          <Text style={styles.partnerTitle}>{t.home.greeting}</Text>
-          <Text style={styles.partnerText}>
+          <Text style={styles.heroTitle}>{t.home.greeting}</Text>
+          <Text style={styles.heroText}>
             {t.home.introBefore}
             <Text style={styles.accent}>{t.home.introAccent}</Text>
             {t.home.introAfter}
           </Text>
-          {onlineCount !== null && (
-            <View style={[styles.row, { marginTop: 10 }]}>
-              <View style={styles.liveDot} />
-              <Text style={styles.liveText}>
-                {onlineCount > 0 ? fmt(t.home.onlineCount, { count: onlineCount }) : t.home.onlineNone}
-              </Text>
+          <Pressable style={({ pressed }) => [styles.cta, pressed && styles.pressed]} onPress={() => router.push('/(tabs)/kurye-cagir')}>
+            <View style={styles.ctaIcon}>
+              <Truck size={22} color={colors.primary} />
             </View>
-          )}
+            <View style={{ flex: 1 }}>
+              <Text style={styles.ctaTitle}>{t.home.ctaTitle}</Text>
+              <Text style={styles.ctaSub}>{t.home.ctaSub}</Text>
+            </View>
+            <Fwd size={22} color="#FFFFFF" />
+          </Pressable>
+        </LinearGradient>
+
+        {/* Kategoriler: uygulama ikonları gibi 3'lü ızgara */}
+        <View style={styles.sectionHead}>
+          <Text style={styles.sectionTitle}>{t.home.categories}</Text>
+          <Text style={styles.sectionMeta}>{fmt(t.home.fleetCount, { count: DISPATCH_VEHICLES.length })}</Text>
         </View>
+        <View style={styles.grid}>
+          {DISPATCH_VEHICLES.map((v) => {
+            const popular = v.id === 'motorcycle';
+            return (
+              <Pressable
+                key={v.id}
+                style={({ pressed }) => [styles.tile, popular && styles.tilePopular, pressed && styles.pressed]}
+                onPress={() => router.push({ pathname: '/request/create', params: { preselectedType: v.id } })}
+              >
+                <View style={[styles.tileIcon, popular && { backgroundColor: colors.primary }]}>
+                  <v.Icon size={24} color={popular ? '#FFFFFF' : colors.primary} />
+                </View>
+                <Text style={styles.tileName} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t.vehicles[v.id].short}</Text>
+              </Pressable>
+            );
+          })}
+        </View>
+
+        {campaign && (
+          <View style={styles.campaign}>
+            <Text style={styles.campaignTitle}>{campaign.title}</Text>
+            <Text style={styles.campaignText}>{campaign.description}</Text>
+          </View>
+        )}
 
         {/* Slider (5 sn) */}
         <ImageBackground
           source={slide.imageUrl ? { uri: slide.imageUrl } : undefined}
           style={styles.slider}
-          imageStyle={{ borderRadius: radius.xl }}
+          imageStyle={{ borderRadius: radius.xxl }}
         >
           <LinearGradient
-            colors={slide.imageUrl ? ['rgba(13,33,55,0.35)', 'rgba(13,33,55,0.92)'] : ['#1B3350', '#0D2137', '#3A2418']}
+            colors={slide.imageUrl ? ['rgba(11,15,23,0.35)', 'rgba(11,15,23,0.92)'] : ['#FF6600', '#B84300']}
             start={{ x: 0, y: 0 }}
             end={{ x: 1, y: 1 }}
             style={styles.sliderInner}
@@ -156,7 +189,7 @@ export default function HomeScreen() {
                 <Zap size={12} color="#FFFFFF" fill="#FFFFFF" />
                 <Text style={styles.sliderBadgeText}>{slide.badge ?? 'FastBird'}</Text>
               </View>
-              <MotorcycleIcon size={30} color="rgba(255,255,255,0.45)" />
+              <MotorcycleIcon size={34} color="rgba(255,255,255,0.6)" />
             </View>
             <View>
               <Text style={styles.sliderTitle}>{slide.title}</Text>
@@ -170,112 +203,49 @@ export default function HomeScreen() {
           </LinearGradient>
         </ImageBackground>
 
-        {/* Hemen kurye çağır */}
-        <Pressable style={styles.cta} onPress={() => router.push('/(tabs)/kurye-cagir')}>
-          <View style={styles.ctaIcon}>
-            <Truck size={20} color="#FFFFFF" />
-          </View>
-          <View style={{ flex: 1 }}>
-            <Text style={styles.ctaTitle}>{t.home.ctaTitle}</Text>
-            <Text style={styles.ctaSub}>{t.home.ctaSub}</Text>
-          </View>
-          <Fwd size={22} color="#FFFFFF" />
-        </Pressable>
-
-        {campaign && (
-          <View style={styles.campaign}>
-            <Text style={styles.campaignTitle}>{campaign.title}</Text>
-            <Text style={styles.campaignText}>{campaign.description}</Text>
-          </View>
-        )}
-
-        {/* Kategoriler */}
+        {/* VIP: yan yana iki kart */}
         <View style={styles.sectionHead}>
-          <View style={styles.row}>
-            <Truck size={20} color={colors.primary} />
-            <Text style={styles.sectionTitle}>{t.home.categories}</Text>
+          <View style={[styles.row, { flexShrink: 1 }]}>
+            <Crown size={20} color="#FBBF24" fill="#FBBF24" />
+            <Text style={styles.sectionTitle}>{t.home.vipTitle}</Text>
           </View>
-          <Text style={styles.sectionMeta}>{fmt(t.home.fleetCount, { count: DISPATCH_VEHICLES.length })}</Text>
+          <Text style={styles.vipBadgeText}>{t.home.vipBadge}</Text>
         </View>
-        <View style={styles.grid}>
-          {DISPATCH_VEHICLES.map((v) => {
-            const popular = v.id === 'motorcycle';
-            return (
-              <Pressable
-                key={v.id}
-                style={[styles.catCard, popular && styles.catCardPopular]}
-                onPress={() => router.push({ pathname: '/request/create', params: { preselectedType: v.id } })}
-              >
-                <View style={styles.rowBetween}>
-                  <View style={[styles.catIcon, popular && { backgroundColor: colors.primary }]}>
-                    <v.Icon size={22} color={popular ? '#FFFFFF' : colors.primaryText} />
-                  </View>
-                  {popular && (
-                    <View style={styles.popularPill}>
-                      <Text style={styles.popularText}>{t.home.popular}</Text>
-                    </View>
-                  )}
-                </View>
-                <Text style={styles.catName}>{t.vehicles[v.id].name}</Text>
-                <Text style={styles.catDesc} numberOfLines={2}>{t.vehicles[v.id].desc}</Text>
-              </Pressable>
-            );
-          })}
-        </View>
-
-        {/* VIP */}
-        <View style={styles.vipCard}>
-          <View style={styles.rowBetween}>
-            <View style={styles.row}>
-              <Crown size={22} color="#FBBF24" fill="#FBBF24" />
-              <Text style={styles.vipTitle}>{t.home.vipTitle}</Text>
-            </View>
-            <View style={styles.vipBadge}>
-              <Text style={styles.vipBadgeText}>{t.home.vipBadge}</Text>
-            </View>
-          </View>
-          <Text style={styles.vipText}>{t.home.vipText}</Text>
+        <View style={styles.vipWrap}>
           {[
             { type: 'car', ...t.home.vipCar, Icon: CarFront },
             { type: 'minibus', ...t.home.vipMinibus, Icon: BusFront },
           ].map((item) => (
             <Pressable
               key={item.type}
-              style={styles.vipRow}
+              style={({ pressed }) => [styles.vipCard, pressed && styles.pressed]}
               onPress={() => router.push({ pathname: '/vip-request/create', params: { type: item.type } })}
             >
               <View style={styles.vipIcon}>
-                <item.Icon size={20} color="#CBD5E1" />
+                <item.Icon size={24} color="#FBBF24" />
               </View>
-              <View style={{ flex: 1 }}>
-                <View style={styles.rowBetween}>
-                  <Text style={styles.vipRowTitle}>{item.title}</Text>
-                  <Text style={styles.vipTag}>{item.tag}</Text>
-                </View>
-                <Text style={styles.vipRowText}>{item.text}</Text>
-              </View>
+              <Text style={styles.vipRowTitle}>{item.title}</Text>
+              <Text style={styles.vipTag}>{item.tag}</Text>
+              <Text style={styles.vipRowText} numberOfLines={4}>{item.text}</Text>
             </Pressable>
           ))}
         </View>
 
-        {/* Nasıl çalışır */}
-        <View style={styles.howCard}>
-          <View style={[styles.row, { marginBottom: 14 }]}>
-            <CircleHelp size={20} color={colors.primaryText} />
-            <Text style={styles.sectionTitle}>{t.home.howTitle}</Text>
-          </View>
+        {/* Nasıl çalışır: yana kaydırmalı */}
+        <View style={styles.sectionHead}>
+          <Text style={styles.sectionTitle}>{t.home.howTitle}</Text>
+        </View>
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.stepScroll} contentContainerStyle={styles.stepRow}>
           {t.home.steps.map((s, i) => (
             <View key={i} style={styles.step}>
-              <View style={[styles.stepNum, { backgroundColor: STEP_COLORS[i % STEP_COLORS.length] }]}>
+              <View style={styles.stepNum}>
                 <Text style={styles.stepNumText}>{i + 1}</Text>
               </View>
-              <View style={{ flex: 1 }}>
-                <Text style={styles.stepTitle}>{s.title}</Text>
-                <Text style={styles.stepText}>{s.text}</Text>
-              </View>
+              <Text style={styles.stepTitle}>{s.title}</Text>
+              <Text style={styles.stepText}>{s.text}</Text>
             </View>
           ))}
-        </View>
+        </ScrollView>
       </ScrollView>
 
       {/* Kurye üyeliği hatırlatma */}
@@ -316,72 +286,66 @@ export default function HomeScreen() {
   );
 }
 
+const dark = { bg: '#0B0F17', surface: '#151B26', line: '#242D3D', text: '#F8FAFC', muted: '#94A3B8' };
+
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: colors.bg },
-  scroll: { padding: 16, paddingBottom: 32, gap: 16 },
+  container: { flex: 1, backgroundColor: dark.bg },
+  scroll: { padding: 16, paddingBottom: 96, gap: 14 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   rowBetween: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
-  accent: { color: colors.primaryText, fontFamily: fonts.bold },
+  pressed: { opacity: 0.8, transform: [{ scale: 0.97 }] },
+  accent: { color: colors.primary, fontFamily: fonts.bold },
 
-  partnerCard: { backgroundColor: colors.cardTint, borderRadius: radius.xl, padding: 16, borderWidth: 1, borderColor: colors.cardTint2 },
-  partnerIcon: { width: 28, height: 28, borderRadius: 8, backgroundColor: colors.primary, alignItems: 'center', justifyContent: 'center' },
-  partnerLabel: { fontFamily: fonts.bold, fontSize: 12, letterSpacing: 0.8, color: colors.primaryText },
-  freePill: { flexDirection: 'row', alignItems: 'center', gap: 5, backgroundColor: colors.emeraldBadge, paddingHorizontal: 10, paddingVertical: 4, borderRadius: radius.full },
-  freeDot: { width: 6, height: 6, borderRadius: 3, backgroundColor: colors.emerald },
-  freeText: { fontFamily: fonts.bold, fontSize: 10, color: colors.emerald, letterSpacing: 0.4 },
-  partnerTitle: { ...type.h2, marginTop: 12 },
-  partnerText: { ...type.body, fontSize: 14, color: colors.text, marginTop: 4, lineHeight: 21 },
-  liveDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: colors.primary },
-  liveText: { fontFamily: fonts.semibold, fontSize: 12, color: colors.textMuted },
-
-  slider: { height: 150, borderRadius: radius.xl, ...shadows.float },
-  sliderInner: { flex: 1, borderRadius: radius.xl, padding: 16, justifyContent: 'space-between' },
-  sliderBadge: { flexDirection: 'row', alignItems: 'center', gap: 4, backgroundColor: colors.primary, borderRadius: radius.full, paddingHorizontal: 10, paddingVertical: 4 },
-  sliderBadgeText: { fontFamily: fonts.bold, fontSize: 11, color: '#FFFFFF' },
-  sliderTitle: { fontFamily: fonts.bold, fontSize: 20, color: '#FFFFFF' },
-  sliderText: { fontFamily: fonts.medium, fontSize: 12, color: '#E2E8F0', marginTop: 2 },
-  dots: { position: 'absolute', right: 14, bottom: 12, flexDirection: 'row', gap: 4 },
-  dot: { width: 6, height: 6, borderRadius: 3, backgroundColor: 'rgba(255,255,255,0.45)' },
-  dotActive: { width: 18, backgroundColor: colors.primary },
-
-  cta: { flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: colors.primary, borderRadius: radius.xl, padding: 14, ...shadows.glow },
-  ctaIcon: { width: 40, height: 40, borderRadius: 20, backgroundColor: 'rgba(255,255,255,0.22)', alignItems: 'center', justifyContent: 'center' },
+  hero: { borderRadius: radius.xxl, padding: 18, borderWidth: 1, borderColor: dark.line, gap: 10 },
+  liveDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: '#34D399' },
+  liveText: { flexShrink: 1, fontFamily: fonts.semibold, fontSize: 12, color: dark.muted },
+  freePill: { backgroundColor: 'rgba(52,211,153,0.14)', paddingHorizontal: 10, paddingVertical: 4, borderRadius: radius.full },
+  freeText: { fontFamily: fonts.bold, fontSize: 10, color: '#6EE7B7', letterSpacing: 0.4 },
+  heroTitle: { fontFamily: fonts.extrabold, fontSize: 24, lineHeight: 30, letterSpacing: -0.4, color: dark.text },
+  heroText: { fontFamily: fonts.regular, fontSize: 13, lineHeight: 19, color: '#CBD5E1' },
+  cta: { flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: colors.primary, borderRadius: radius.xl, padding: 14, marginTop: 6, ...shadows.glow },
+  ctaIcon: { width: 42, height: 42, borderRadius: 21, backgroundColor: '#FFFFFF', alignItems: 'center', justifyContent: 'center' },
   ctaTitle: { fontFamily: fonts.bold, fontSize: 16, color: '#FFFFFF' },
   ctaSub: { fontFamily: fonts.medium, fontSize: 12, color: '#FFE3D1' },
 
-  campaign: { backgroundColor: colors.primarySoft, borderRadius: radius.xl, padding: 16, borderWidth: 1, borderColor: colors.primarySoftBorder },
-  campaignTitle: { ...type.h3, color: colors.primaryText },
-  campaignText: { ...type.bodySm, color: colors.text, marginTop: 4 },
+  sectionHead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8, marginTop: 6 },
+  sectionTitle: { flexShrink: 1, fontFamily: fonts.bold, fontSize: 18, color: dark.text },
+  sectionMeta: { fontFamily: fonts.medium, fontSize: 12, color: dark.muted },
+  grid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: 10 },
+  tile: { width: '23.5%', minHeight: 94, alignItems: 'center', justifyContent: 'center', gap: 8, paddingVertical: 10, paddingHorizontal: 3, backgroundColor: dark.surface, borderRadius: 18, borderWidth: 1, borderColor: dark.line },
+  tilePopular: { borderColor: colors.primary, backgroundColor: '#22170F' },
+  tileIcon: { width: 46, height: 46, borderRadius: 23, backgroundColor: 'rgba(255,102,0,0.12)', alignItems: 'center', justifyContent: 'center' },
+  tileName: { alignSelf: 'stretch', textAlign: 'center', fontFamily: fonts.semibold, fontSize: 11, color: dark.text },
 
-  sectionHead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 4 },
-  sectionTitle: { ...type.h2 },
-  sectionMeta: { fontFamily: fonts.medium, fontSize: 12, color: colors.textMuted },
-  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
-  catCard: { width: '48.5%', backgroundColor: colors.cardTint, borderRadius: radius.lg, padding: 12, minHeight: 112, gap: 4 },
-  catCardPopular: { backgroundColor: colors.primarySoft, borderWidth: 1, borderColor: colors.primarySoftBorder },
-  catIcon: { width: 40, height: 40, borderRadius: 10, backgroundColor: '#FFFFFF', alignItems: 'center', justifyContent: 'center', marginBottom: 8 },
-  popularPill: { backgroundColor: colors.primaryText, borderRadius: radius.full, paddingHorizontal: 8, paddingVertical: 3 },
-  popularText: { fontFamily: fonts.bold, fontSize: 11, color: '#FFFFFF' },
-  catName: { fontFamily: fonts.semibold, fontSize: 15, color: colors.text },
-  catDesc: { fontFamily: fonts.regular, fontSize: 12, color: colors.textMuted },
+  campaign: { backgroundColor: '#22170F', borderRadius: radius.xl, padding: 16, borderWidth: 1, borderColor: '#5A2E0F' },
+  campaignTitle: { fontFamily: fonts.semibold, fontSize: 16, color: colors.primary },
+  campaignText: { fontFamily: fonts.regular, fontSize: 13, lineHeight: 18, color: '#E2E8F0', marginTop: 4 },
 
-  vipCard: { backgroundColor: colors.navy, borderRadius: radius.xl, padding: 16, gap: 12, ...shadows.float },
-  vipTitle: { fontFamily: fonts.bold, fontSize: 19, color: '#FFFFFF' },
-  vipBadge: { backgroundColor: colors.primary, borderRadius: radius.full, paddingHorizontal: 10, paddingVertical: 3 },
-  vipBadgeText: { fontFamily: fonts.bold, fontSize: 11, color: '#FFFFFF' },
-  vipText: { fontFamily: fonts.regular, fontSize: 13, lineHeight: 19, color: '#CBD5E1' },
-  vipRow: { flexDirection: 'row', gap: 12, backgroundColor: 'rgba(255,255,255,0.07)', borderRadius: radius.lg, padding: 12, borderWidth: 1, borderColor: 'rgba(255,255,255,0.08)' },
-  vipIcon: { width: 40, height: 40, borderRadius: 10, backgroundColor: 'rgba(255,255,255,0.1)', alignItems: 'center', justifyContent: 'center' },
-  vipRowTitle: { fontFamily: fonts.semibold, fontSize: 15, color: '#FFFFFF' },
+  slider: { height: 160, borderRadius: radius.xxl },
+  sliderInner: { flex: 1, borderRadius: radius.xxl, padding: 16, justifyContent: 'space-between' },
+  sliderBadge: { flexDirection: 'row', alignItems: 'center', gap: 4, backgroundColor: 'rgba(0,0,0,0.3)', borderRadius: radius.full, paddingHorizontal: 10, paddingVertical: 4 },
+  sliderBadgeText: { fontFamily: fonts.bold, fontSize: 11, color: '#FFFFFF' },
+  sliderTitle: { fontFamily: fonts.bold, fontSize: 19, color: '#FFFFFF' },
+  sliderText: { fontFamily: fonts.medium, fontSize: 12, color: '#FFF1E8', marginTop: 2, paddingRight: 48 },
+  dots: { position: 'absolute', right: 14, bottom: 12, flexDirection: 'row', gap: 4 },
+  dot: { width: 6, height: 6, borderRadius: 3, backgroundColor: 'rgba(255,255,255,0.45)' },
+  dotActive: { width: 18, backgroundColor: '#FFFFFF' },
+
+  vipWrap: { flexDirection: 'row', gap: 10 },
+  vipCard: { flex: 1, minWidth: 0, gap: 6, padding: 14, backgroundColor: dark.surface, borderRadius: 20, borderWidth: 1, borderColor: '#4A3B14' },
+  vipIcon: { width: 46, height: 46, borderRadius: 14, backgroundColor: 'rgba(251,191,36,0.12)', alignItems: 'center', justifyContent: 'center' },
+  vipBadgeText: { fontFamily: fonts.bold, fontSize: 11, color: '#FBBF24' },
+  vipRowTitle: { fontFamily: fonts.semibold, fontSize: 14, color: dark.text },
   vipTag: { fontFamily: fonts.bold, fontSize: 11, color: '#FFB596' },
-  vipRowText: { fontFamily: fonts.regular, fontSize: 12, lineHeight: 17, color: '#CBD5E1', marginTop: 2 },
+  vipRowText: { fontFamily: fonts.regular, fontSize: 11, lineHeight: 16, color: dark.muted },
 
-  howCard: { backgroundColor: colors.cardTint, borderRadius: radius.xl, padding: 16 },
-  step: { flexDirection: 'row', gap: 12, marginBottom: 14 },
-  stepNum: { width: 28, height: 28, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
+  stepScroll: { marginHorizontal: -16 },
+  stepRow: { paddingHorizontal: 16, gap: 10 },
+  step: { width: 200, gap: 8, padding: 14, backgroundColor: dark.surface, borderRadius: 20, borderWidth: 1, borderColor: dark.line },
+  stepNum: { width: 30, height: 30, borderRadius: 15, backgroundColor: colors.primary, alignItems: 'center', justifyContent: 'center' },
   stepNumText: { fontFamily: fonts.bold, color: '#FFFFFF', fontSize: 13 },
-  stepTitle: { fontFamily: fonts.semibold, fontSize: 15, color: colors.text },
-  stepText: { fontFamily: fonts.regular, fontSize: 12, lineHeight: 17, color: colors.textMuted, marginTop: 2 },
+  stepTitle: { fontFamily: fonts.semibold, fontSize: 14, color: dark.text },
+  stepText: { fontFamily: fonts.regular, fontSize: 12, lineHeight: 17, color: dark.muted },
 
   modalOverlay: { flex: 1, backgroundColor: 'rgba(13,33,55,0.5)', justifyContent: 'center', padding: 24 },
   modal: { ...card, padding: 20 },

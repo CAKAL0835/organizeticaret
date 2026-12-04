@@ -1,3 +1,4 @@
+import { colors } from '../../constants/theme';
 import React, { useEffect, useState } from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -217,14 +218,14 @@ const styles = StyleSheet.create({
     color: '#FFD700',
   },
   infoBox: {
-    backgroundColor: '#e3f2fd',
+    backgroundColor: colors.infoSoft,
     padding: 16,
     borderRadius: 12,
     marginBottom: 24,
   },
   infoText: {
     fontSize: 14,
-    color: '#0d47a1',
+    color: '#8AB4F8',
     textAlign: 'center',
     lineHeight: 20,
   },

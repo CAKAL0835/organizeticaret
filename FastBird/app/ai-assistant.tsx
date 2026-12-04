@@ -106,7 +106,7 @@ const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.bg },
   scroll: { padding: 16, gap: 10, paddingBottom: 24 },
   bubble: { maxWidth: '88%', padding: 12, borderRadius: radius.xl, flexDirection: 'row', gap: 8, alignItems: 'flex-start' },
-  bot: { alignSelf: 'flex-start', backgroundColor: '#FFFFFF', ...shadows.card },
+  bot: { alignSelf: 'flex-start', backgroundColor: colors.card, ...shadows.card },
   user: { alignSelf: 'flex-end', backgroundColor: colors.primary },
   botText: { flexShrink: 1, fontFamily: fonts.regular, fontSize: 15, lineHeight: 22, color: colors.text },
   userText: { flexShrink: 1, fontFamily: fonts.medium ?? fonts.regular, fontSize: 15, lineHeight: 22, color: '#FFFFFF' },
@@ -115,7 +115,7 @@ const styles = StyleSheet.create({
   chipText: { fontFamily: fonts.semibold, fontSize: 13.5, color: colors.primaryText },
   error: { fontFamily: fonts.semibold, fontSize: 13, color: colors.danger, textAlign: 'center' },
   disclaimer: { fontFamily: fonts.regular, fontSize: 11.5, color: colors.textSoft, textAlign: 'center', marginTop: 8 },
-  inputBar: { flexDirection: 'row', gap: 10, alignItems: 'flex-end', padding: 12, backgroundColor: '#FFFFFF', borderTopWidth: 1, borderTopColor: colors.border },
+  inputBar: { flexDirection: 'row', gap: 10, alignItems: 'flex-end', padding: 12, backgroundColor: colors.card, borderTopWidth: 1, borderTopColor: colors.border },
   input: { flex: 1, maxHeight: 110, minHeight: 46, backgroundColor: colors.chip, borderRadius: radius.xl, paddingHorizontal: 16, paddingVertical: 12, fontFamily: fonts.regular, fontSize: 15, color: colors.text },
   sendBtn: { width: 46, height: 46, borderRadius: 23, backgroundColor: colors.primary, alignItems: 'center', justifyContent: 'center', ...shadows.glow },
 });

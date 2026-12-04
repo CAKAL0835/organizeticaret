@@ -338,7 +338,7 @@ const en: Dict = {
         subtitle: 'Funding Completed',
         badge: '',
         description: 'The Acil Destek share round was completed successfully.',
-        highlight: '204 investors worldwide bought shares!',
+        highlight: '',
       },
     },
   },

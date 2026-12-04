@@ -112,7 +112,7 @@ const styles = StyleSheet.create({
   pill: { flexDirection: 'row', alignItems: 'center', gap: 5, alignSelf: 'flex-start', backgroundColor: colors.primarySoft, borderRadius: radius.full, paddingHorizontal: 10, paddingVertical: 4, marginBottom: 10 },
   pillText: { fontFamily: fonts.bold, fontSize: 11, color: colors.primaryText, letterSpacing: 0.4 },
   features: { flexDirection: 'row', gap: 8, marginTop: 14 },
-  feature: { flex: 1, flexBasis: 0, minWidth: 0, justifyContent: 'flex-start', backgroundColor: '#FFFFFF', borderRadius: radius.lg, padding: 10, alignItems: 'center', gap: 2, borderWidth: 1, borderColor: colors.border },
+  feature: { flex: 1, flexBasis: 0, minWidth: 0, justifyContent: 'flex-start', backgroundColor: colors.card, borderRadius: radius.lg, padding: 10, alignItems: 'center', gap: 2, borderWidth: 1, borderColor: colors.border },
   featureTitle: { alignSelf: 'stretch', textAlign: 'center', fontFamily: fonts.bold, fontSize: 13, color: colors.text },
   featureSub: { alignSelf: 'stretch', textAlign: 'center', fontFamily: fonts.regular, fontSize: 11, color: colors.textMuted },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },

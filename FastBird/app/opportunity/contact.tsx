@@ -1,3 +1,4 @@
+import { colors } from '../../constants/theme';
 import React, { useState } from 'react';
 import {
   View,
@@ -199,10 +200,10 @@ const styles = StyleSheet.create({
   },
   content: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: colors.bg,
   },
   infoCard: {
-    backgroundColor: '#fff3e0',
+    backgroundColor: colors.primarySoft,
     margin: 16,
     borderRadius: 12,
     padding: 20,
@@ -217,11 +218,11 @@ const styles = StyleSheet.create({
   },
   infoText: {
     fontSize: 14,
-    color: '#666',
+    color: colors.textMuted,
     lineHeight: 20,
   },
   formCard: {
-    backgroundColor: '#ffffff',
+    backgroundColor: colors.card,
     margin: 16,
     borderRadius: 12,
     padding: 20,
@@ -234,7 +235,7 @@ const styles = StyleSheet.create({
   formTitle: {
     fontSize: 18,
     fontWeight: 'bold',
-    color: '#333',
+    color: colors.text,
     marginBottom: 16,
   },
   inputGroup: {
@@ -243,24 +244,24 @@ const styles = StyleSheet.create({
   inputLabel: {
     fontSize: 14,
     fontWeight: '500',
-    color: '#333',
+    color: colors.text,
     marginBottom: 8,
   },
   inputContainer: {
     flexDirection: 'row',
     alignItems: 'flex-start',
-    backgroundColor: '#f8f9fa',
+    backgroundColor: colors.chip,
     borderRadius: 8,
     paddingHorizontal: 12,
     borderWidth: 1,
-    borderColor: '#e0e0e0',
+    borderColor: colors.border,
   },
   input: {
     flex: 1,
     paddingVertical: 12,
     paddingLeft: 8,
     fontSize: 16,
-    color: '#333',
+    color: colors.text,
   },
   textArea: {
     minHeight: 80,

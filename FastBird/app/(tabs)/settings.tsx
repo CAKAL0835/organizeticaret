@@ -1,3 +1,4 @@
+import { colors } from '../../constants/theme';
 import { clearLocalSession } from '../../utils/session';
 import React, { useState } from 'react';
 import {
@@ -205,10 +206,10 @@ const styles = StyleSheet.create({
   },
   content: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: colors.bg,
   },
   section: {
-    backgroundColor: '#ffffff',
+    backgroundColor: colors.card,
     marginHorizontal: 16,
     marginTop: 16,
     borderRadius: 12,
@@ -221,7 +222,7 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontSize: 16,
     fontWeight: 'bold',
-    color: '#333',
+    color: colors.text,
     padding: 16,
     paddingBottom: 8,
   },
@@ -230,7 +231,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     padding: 16,
     borderBottomWidth: 1,
-    borderBottomColor: '#f0f0f0',
+    borderBottomColor: colors.border,
   },
   settingIcon: {
     width: 40,
@@ -247,11 +248,11 @@ const styles = StyleSheet.create({
   settingTitle: {
     fontSize: 16,
     fontWeight: '500',
-    color: '#333',
+    color: colors.text,
   },
   settingSubtitle: {
     fontSize: 12,
-    color: '#666',
+    color: colors.textMuted,
     marginTop: 2,
   },
   logoutButton: {
@@ -272,7 +273,7 @@ const styles = StyleSheet.create({
   },
   appVersion: {
     fontSize: 12,
-    color: '#666',
+    color: colors.textMuted,
   },
   appCopyright: {
     fontSize: 10,

@@ -95,7 +95,7 @@ export default function WelcomeScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F8FAFC',
+    backgroundColor: colors.bg,
   },
   scrollContent: {
     flexGrow: 1,
@@ -139,7 +139,7 @@ const styles = StyleSheet.create({
   languageButton: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.card,
     padding: 16,
     borderRadius: 12,
     borderWidth: 1,
@@ -154,7 +154,7 @@ const styles = StyleSheet.create({
     marginLeft: 12,
   },
   languageList: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.card,
     borderRadius: 12,
     borderWidth: 1,
     borderColor: colors.border,
@@ -166,12 +166,12 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     padding: 16,
     borderBottomWidth: 1,
-    borderBottomColor: '#F3F4F6',
+    borderBottomColor: colors.border,
   },
   selectedLanguage: {
     backgroundColor: colors.primarySoft,
   },
-  languageFlag: {
+  languageFlag: { color: colors.text,
     fontSize: 20,
     marginRight: 12,
   },
@@ -208,9 +208,9 @@ const styles = StyleSheet.create({
     marginRight: 8,
   },
   loginButton: {
-    backgroundColor: colors.navy,
+    backgroundColor: colors.navySurface,
     borderWidth: 2,
-    borderColor: colors.navy,
+    borderColor: colors.navySurface,
     padding: 18,
     borderRadius: 12,
     alignItems: 'center',

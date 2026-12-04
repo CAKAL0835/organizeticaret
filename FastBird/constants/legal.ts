@@ -1,11 +1,10 @@
 // Hukuki metinler. DİKKAT: Bunlar TASLAKTIR; yayına almadan önce avukat/KVKK danışmanı onayından geçirin,
-// MERSİS numarası öğrenilince CONTACT_TR / CONTACT_EN satırlarına eklenebilir.
 
 export type LegalKind = 'contract' | 'kvkk';
 export interface LegalDoc { title: string; sections: { h: string; p: string }[] }
 
-const CONTACT_TR = 'Organize Ticaret A.Ş., İnönü Mah. 6715 Sk. Soyak Toplu Konut No: 159 B1 İç Kapı No: 4, 35000 Karşıyaka/İzmir, e-posta: info@organizeticaret.com';
-const CONTACT_EN = 'Organize Ticaret A.Ş., İnönü Mah. 6715 Sk. Soyak Toplu Konut No: 159 B1 Unit: 4, 35000 Karşıyaka/İzmir, Türkiye, e-mail: info@organizeticaret.com';
+const CONTACT_TR = 'Organize Ticaret A.Ş., İnönü Mah. 6715 Sk. Soyak Toplu Konut No: 159 B1 İç Kapı No: 4, 35000 Karşıyaka/İzmir, MERSİS: 0015149943800001, e-posta: info@organizeticaret.com';
+const CONTACT_EN = 'Organize Ticaret A.Ş., İnönü Mah. 6715 Sk. Soyak Toplu Konut No: 159 B1 Unit: 4, 35000 Karşıyaka/İzmir, Türkiye, MERSİS: 0015149943800001, e-mail: info@organizeticaret.com';
 
 const TR: Record<LegalKind, LegalDoc> = {
   contract: {

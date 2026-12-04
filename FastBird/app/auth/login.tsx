@@ -1,3 +1,4 @@
+import { colors } from '../../constants/theme';
 import React, { useState, useEffect } from 'react';
 import {
   View,
@@ -160,7 +161,7 @@ export default function LoginScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: colors.bg,
   },
   scrollContent: {
     flexGrow: 1,
@@ -168,7 +169,7 @@ const styles = StyleSheet.create({
     padding: 20,
   },
   formContainer: {
-    backgroundColor: '#fff',
+    backgroundColor: colors.card,
     borderRadius: 10,
     padding: 20,
     shadowColor: '#000',
@@ -180,26 +181,26 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 24,
     fontWeight: 'bold',
-    color: '#333',
+    color: colors.text,
     textAlign: 'center',
     marginBottom: 10,
   },
   subtitle: {
     fontSize: 16,
-    color: '#666',
+    color: colors.textMuted,
     textAlign: 'center',
     marginBottom: 30,
   },
   inputContainer: {
     marginBottom: 15,
   },
-  input: {
+  input: { color: colors.text,
     borderWidth: 1,
-    borderColor: '#ddd',
+    borderColor: colors.border,
     borderRadius: 8,
     padding: 15,
     fontSize: 16,
-    backgroundColor: '#fff',
+    backgroundColor: colors.card,
   },
   inputError: {
     borderColor: '#ff4444',
@@ -230,7 +231,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   linkText: {
-    color: '#A33E00',
+    color: '#FF9150',
     fontSize: 16,
   },
   backButton: {
@@ -238,7 +239,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   backButtonText: {
-    color: '#666',
+    color: colors.textMuted,
     fontSize: 14,
   },
 });

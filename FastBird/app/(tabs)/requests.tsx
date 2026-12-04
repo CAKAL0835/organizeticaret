@@ -1,3 +1,4 @@
+import { colors } from '../../constants/theme';
 import React, { useCallback, useState } from 'react';
 import {
   View,
@@ -167,13 +168,13 @@ const styles = StyleSheet.create({
   },
   content: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: colors.bg,
   },
   requestsList: {
     padding: 16,
   },
   requestCard: {
-    backgroundColor: '#ffffff',
+    backgroundColor: colors.card,
     borderRadius: 12,
     padding: 16,
     marginBottom: 12,
@@ -197,7 +198,7 @@ const styles = StyleSheet.create({
   locationText: {
     fontSize: 16,
     fontWeight: '600',
-    color: '#333',
+    color: colors.text,
     marginLeft: 8,
   },
   statusBadge: {
@@ -217,7 +218,7 @@ const styles = StyleSheet.create({
   },
   timeText: {
     fontSize: 14,
-    color: '#666',
+    color: colors.textMuted,
     marginLeft: 4,
   },
   courierInfo: {
@@ -229,7 +230,7 @@ const styles = StyleSheet.create({
   courierName: {
     fontSize: 14,
     fontWeight: '500',
-    color: '#333',
+    color: colors.text,
   },
   callButton: {
     flexDirection: 'row',
@@ -271,7 +272,7 @@ const styles = StyleSheet.create({
     marginLeft: 4,
   },
   progressInfo: {
-    backgroundColor: '#e8f5e8',
+    backgroundColor: colors.emeraldSoft,
     padding: 12,
     borderRadius: 8,
     marginBottom: 8,
@@ -284,7 +285,7 @@ const styles = StyleSheet.create({
   },
   emptyText: {
     textAlign: 'center',
-    color: '#888',
+    color: colors.textMuted,
     fontSize: 15,
     marginTop: 40,
     lineHeight: 22,

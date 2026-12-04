@@ -324,7 +324,7 @@ export default function CreateRequestScreen() {
         onPress={() => setAddressMode('saved')}
       >
         <LinearGradient
-          colors={addressMode === 'saved' ? [colors.primary, colors.primary] : ['#ffffff', '#ffffff']}
+          colors={addressMode === 'saved' ? [colors.primary, colors.primary] : [colors.card, colors.card]}
           style={styles.addressModeGradient}
         >
           <Home size={32} color={addressMode === 'saved' ? '#ffffff' : colors.primary} />
@@ -347,7 +347,7 @@ export default function CreateRequestScreen() {
         onPress={() => setAddressMode('current')}
       >
         <LinearGradient
-          colors={addressMode === 'current' ? [colors.emerald, colors.emeraldMid] : ['#ffffff', '#ffffff']}
+          colors={addressMode === 'current' ? [colors.emeraldSurface, colors.emeraldSurface] : [colors.card, colors.card]}
           style={styles.addressModeGradient}
         >
           <Navigation size={32} color={addressMode === 'current' ? '#ffffff' : colors.emerald} />
@@ -365,7 +365,7 @@ export default function CreateRequestScreen() {
         onPress={() => setAddressMode('scheduled')}
       >
         <LinearGradient
-          colors={addressMode === 'scheduled' ? [colors.navy, colors.navySoft] : ['#ffffff', '#ffffff']}
+          colors={addressMode === 'scheduled' ? [colors.navySurface, colors.navySurface] : [colors.card, colors.card]}
           style={styles.addressModeGradient}
         >
           <Calendar size={32} color={addressMode === 'scheduled' ? '#ffffff' : colors.navy} />
@@ -618,9 +618,9 @@ export default function CreateRequestScreen() {
 
 const styles = StyleSheet.create({
   addrInput: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.card,
     borderWidth: 1,
-    borderColor: '#E0E0E0',
+    borderColor: colors.border,
     borderRadius: 8,
     paddingHorizontal: 14,
     height: 50,
@@ -671,7 +671,7 @@ const styles = StyleSheet.create({
     paddingBottom: 20,
   },
   warningBox: {
-    backgroundColor: '#fff3cd',
+    backgroundColor: colors.primarySoft,
     borderRadius: 12,
     padding: 16,
     flexDirection: 'row',
@@ -687,11 +687,11 @@ const styles = StyleSheet.create({
   warningText: {
     flex: 1,
     fontSize: 13,
-    color: '#856404',
+    color: '#FFD27A',
     lineHeight: 18,
   },
   locationButton: {
-    backgroundColor: '#ffffff',
+    backgroundColor: colors.card,
     borderRadius: 12,
     padding: 16,
     alignItems: 'center',
@@ -773,7 +773,7 @@ const styles = StyleSheet.create({
     marginTop: 12,
   },
   schedulePickerButton: {
-    backgroundColor: 'rgba(255,255,255,0.9)',
+    backgroundColor: colors.card,
     borderRadius: 8,
     padding: 12,
     flexDirection: 'row',
@@ -797,7 +797,7 @@ const styles = StyleSheet.create({
   gridButton: {
     width: 70,
     height: 70,
-    backgroundColor: '#ffffff',
+    backgroundColor: colors.card,
     borderRadius: 12,
     justifyContent: 'center',
     alignItems: 'center',
@@ -826,7 +826,7 @@ const styles = StyleSheet.create({
     paddingBottom: 20,
   },
   summaryCard: {
-    backgroundColor: '#ffffff',
+    backgroundColor: colors.card,
     borderRadius: 16,
     padding: 20,
     shadowColor: '#000',
@@ -914,7 +914,7 @@ const styles = StyleSheet.create({
     lineHeight: 20,
   },
   searchingContainer: {
-    backgroundColor: '#ffffff',
+    backgroundColor: colors.card,
     borderRadius: 16,
     padding: 32,
     alignItems: 'center',
@@ -973,7 +973,7 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-end',
   },
   pickerModal: {
-    backgroundColor: '#ffffff',
+    backgroundColor: colors.card,
     borderTopLeftRadius: 20,
     borderTopRightRadius: 20,
     maxHeight: '70%',

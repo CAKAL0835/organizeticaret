@@ -332,7 +332,7 @@ const zh: Dict = {
         subtitle: '融资已完成',
         badge: '',
         description: 'Acil Destek 股份轮已成功完成。',
-        highlight: '全球 204 位投资者购买了股份！',
+        highlight: '',
       },
     },
   },

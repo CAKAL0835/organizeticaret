@@ -1,3 +1,4 @@
+import { colors } from '../../constants/theme';
 import React, { useState, useEffect } from 'react';
 import {
   View,
@@ -496,7 +497,7 @@ export default function RegisterScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: colors.bg,
   },
   scrollContent: {
     flexGrow: 1,
@@ -508,7 +509,7 @@ const styles = StyleSheet.create({
     marginBottom: 30,
   },
   formContainer: {
-    backgroundColor: '#fff',
+    backgroundColor: colors.card,
     borderRadius: 10,
     padding: 20,
     shadowColor: '#000',
@@ -518,7 +519,7 @@ const styles = StyleSheet.create({
     elevation: 3,
   },
   verificationContainer: {
-    backgroundColor: '#fff',
+    backgroundColor: colors.card,
     borderRadius: 10,
     padding: 30,
     margin: 20,
@@ -532,13 +533,13 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 24,
     fontWeight: 'bold',
-    color: '#333',
+    color: colors.text,
     textAlign: 'center',
     marginBottom: 10,
   },
   subtitle: {
     fontSize: 16,
-    color: '#666',
+    color: colors.textMuted,
     textAlign: 'center',
     marginBottom: 30,
   },
@@ -547,12 +548,12 @@ const styles = StyleSheet.create({
   },
   input: {
     borderWidth: 1,
-    borderColor: '#ddd',
+    borderColor: colors.border,
     borderRadius: 8,
     padding: 15,
     fontSize: 16,
-    color: '#111827',
-    backgroundColor: '#fff',
+    color: colors.text,
+    backgroundColor: colors.card,
   },
   inputError: {
     borderColor: '#ff4444',
@@ -583,7 +584,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   linkText: {
-    color: '#A33E00',
+    color: '#FF9150',
     fontSize: 16,
   },
   userTypeSection: {
@@ -592,7 +593,7 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontSize: 16,
     fontWeight: 'bold',
-    color: '#333',
+    color: colors.text,
     marginBottom: 10,
   },
   userTypeButtons: {
@@ -601,7 +602,7 @@ const styles = StyleSheet.create({
   },
   userTypeButton: {
     flex: 1,
-    backgroundColor: '#f0f0f0',
+    backgroundColor: colors.chip,
     borderRadius: 8,
     padding: 15,
     alignItems: 'center',
@@ -615,7 +616,7 @@ const styles = StyleSheet.create({
   userTypeText: {
     fontSize: 14,
     fontWeight: '600',
-    color: '#666',
+    color: colors.textMuted,
   },
   userTypeTextActive: {
     color: '#fff',
@@ -629,7 +630,7 @@ const styles = StyleSheet.create({
   },
   addressTypeButton: {
     flex: 1,
-    backgroundColor: '#f0f0f0',
+    backgroundColor: colors.chip,
     borderRadius: 8,
     padding: 12,
     alignItems: 'center',
@@ -643,20 +644,20 @@ const styles = StyleSheet.create({
   addressTypeText: {
     fontSize: 12,
     fontWeight: '600',
-    color: '#666',
+    color: colors.textMuted,
   },
   addressTypeTextActive: {
     color: '#fff',
   },
   locationInfo: {
-    backgroundColor: '#e3f2fd',
+    backgroundColor: colors.infoSoft,
     borderRadius: 8,
     padding: 12,
     marginTop: 10,
   },
   locationInfoText: {
     fontSize: 12,
-    color: '#1976d2',
+    color: '#8AB4F8',
     lineHeight: 16,
   },
   backButton: {
@@ -664,7 +665,7 @@ const styles = StyleSheet.create({
     padding: 10,
   },
   backButtonText: {
-    color: '#666',
+    color: colors.textMuted,
     fontSize: 16,
   },
 });

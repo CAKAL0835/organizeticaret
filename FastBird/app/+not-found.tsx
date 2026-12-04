@@ -1,3 +1,4 @@
+import { colors } from '../constants/theme';
 import { Link, Stack } from 'expo-router';
 import { StyleSheet, Text, View } from 'react-native';
 
@@ -22,7 +23,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     padding: 20,
   },
-  text: {
+  text: { color: colors.text,
     fontSize: 20,
     fontWeight: 600,
   },

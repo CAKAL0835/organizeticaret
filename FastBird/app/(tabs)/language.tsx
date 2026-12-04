@@ -46,7 +46,7 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 16, paddingVertical: 14 },
   rowOn: { backgroundColor: colors.primarySoft },
   divider: { borderBottomWidth: 1, borderBottomColor: colors.border },
-  flag: { fontSize: 22 },
+  flag: { color: colors.text, fontSize: 22 },
   name: { flex: 1, fontFamily: fonts.semibold, fontSize: 16, color: colors.text },
   code: { fontFamily: fonts.bold, fontSize: 12, color: colors.textSoft },
   check: { width: 24, height: 24, borderRadius: radius.full, backgroundColor: colors.primary, alignItems: 'center', justifyContent: 'center' },

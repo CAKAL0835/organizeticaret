@@ -133,9 +133,9 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     gap: 8,
     height: 50,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.card,
     borderWidth: 1,
-    borderColor: '#E0E0E0',
+    borderColor: colors.border,
     borderRadius: 8,
     paddingHorizontal: 14,
   },
@@ -146,7 +146,7 @@ const styles = StyleSheet.create({
   error: { fontFamily: fonts.medium, fontSize: 12, color: colors.danger },
 
   overlay: { flex: 1, backgroundColor: 'rgba(13,33,55,0.5)', justifyContent: 'flex-end' },
-  sheet: { backgroundColor: '#FFFFFF', borderTopLeftRadius: radius.xxl, borderTopRightRadius: radius.xxl, paddingTop: 16, maxHeight: '85%' },
+  sheet: { backgroundColor: colors.card, borderTopLeftRadius: radius.xxl, borderTopRightRadius: radius.xxl, paddingTop: 16, maxHeight: '85%' },
   header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 20, paddingBottom: 12 },
   title: { fontFamily: fonts.bold, fontSize: 18, color: colors.text },
   searchBox: {

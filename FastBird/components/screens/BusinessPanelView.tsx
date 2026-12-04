@@ -127,7 +127,7 @@ export default function BusinessPanelView() {
             <Pressable style={[styles.smallBtn, { backgroundColor: colors.primary }]} onPress={() => router.push('/auth/login')}>
               <Text style={styles.smallBtnText}>{t.business.login}</Text>
             </Pressable>
-            <Pressable style={[styles.smallBtn, { backgroundColor: colors.navy }]} onPress={() => router.push('/auth/register')}>
+            <Pressable style={[styles.smallBtn, { backgroundColor: colors.navySurface }]} onPress={() => router.push('/auth/register')}>
               <Text style={styles.smallBtnText}>{t.business.register}</Text>
             </Pressable>
           </View>
@@ -321,7 +321,7 @@ const styles = StyleSheet.create({
   greenPill: { backgroundColor: colors.emeraldBadge, borderRadius: radius.full, paddingHorizontal: 10, paddingVertical: 3 },
   greenPillText: { fontFamily: fonts.bold, fontSize: 11, color: colors.emerald },
   livePill: { flexDirection: 'row', alignItems: 'center', gap: 4, backgroundColor: colors.emeraldBadge, borderRadius: radius.full, paddingHorizontal: 8, paddingVertical: 3, alignSelf: 'flex-start' },
-  liveDot: { width: 7, height: 7, borderRadius: 4, backgroundColor: colors.emerald },
+  liveDot: { width: 7, height: 7, borderRadius: 4, backgroundColor: colors.emeraldSurface },
   livePillText: { fontFamily: fonts.bold, fontSize: 11, color: colors.emerald },
   smallBtn: { flex: 1, borderRadius: radius.lg, paddingVertical: 12, alignItems: 'center' },
   smallBtnText: { fontFamily: fonts.bold, fontSize: 14, color: '#FFFFFF' },
@@ -333,7 +333,7 @@ const styles = StyleSheet.create({
   statValue: { fontFamily: fonts.extrabold, fontSize: 24, color: colors.text },
   statUnit: { fontFamily: fonts.medium, fontSize: 13, color: colors.textMuted },
 
-  guarantee: { flexDirection: 'row', gap: 12, backgroundColor: colors.emeraldMid, borderRadius: radius.xl, padding: 14, ...shadows.float },
+  guarantee: { flexDirection: 'row', gap: 12, backgroundColor: colors.emeraldSurface, borderRadius: radius.xl, padding: 14, ...shadows.float },
   guaranteeIcon: { width: 40, height: 40, borderRadius: 20, backgroundColor: 'rgba(255,255,255,0.15)', alignItems: 'center', justifyContent: 'center' },
   guaranteeTitle: { fontFamily: fonts.bold, fontSize: 15, color: '#FFFFFF' },
   guaranteeText: { fontFamily: fonts.regular, fontSize: 13, lineHeight: 18, color: '#E3F4EE', marginTop: 2 },
@@ -352,7 +352,7 @@ const styles = StyleSheet.create({
 
   plusIcon: { width: 36, height: 36, borderRadius: 10, backgroundColor: colors.primary, alignItems: 'center', justifyContent: 'center' },
   quickChip: { flex: 1, alignItems: 'center', gap: 4, backgroundColor: colors.cardTint, borderRadius: radius.lg, paddingVertical: 10 },
-  quickChipOn: { backgroundColor: colors.navy },
+  quickChipOn: { backgroundColor: colors.navySurface },
   quickText: { fontFamily: fonts.semibold, fontSize: 12, color: colors.text },
   inputBox: { flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: colors.bg, borderWidth: 1, borderColor: colors.border, borderRadius: radius.lg, paddingHorizontal: 12, height: 48 },
   input: { flex: 1, fontFamily: fonts.regular, fontSize: 14, color: colors.text },

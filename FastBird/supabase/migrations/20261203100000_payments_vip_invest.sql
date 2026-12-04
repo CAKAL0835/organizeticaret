@@ -68,7 +68,7 @@ INSERT INTO investment_rounds (id, title, subtitle, description, status, badge, 
   'FastBird ekosisteminin yeni uygulaması WillToYou için hisse satışı fırsatı. FastBird kullanıcılarına ve kuryelerine özel erken yatırım ortaklığı.',
   'open', 'Hisse Satışı Aktif', NULL, NULL, 1),
  ('acil-destek', 'Acil Destek', 'Fonlama Tamamlandı', 'Acil Destek hisse turu başarıyla tamamlandı.',
-  'completed', NULL, 204, 'Dünya çapında 204 yatırımcı hisselerini satın aldı!', 2)
+  'completed', NULL, NULL, NULL, 2)
 ON CONFLICT (id) DO NOTHING;
 
 -- ---------------------------------------------------------------------------

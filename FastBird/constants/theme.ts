@@ -2,29 +2,32 @@
 import { Platform, ViewStyle } from 'react-native';
 
 export const colors = {
+  // Koyu tema. navy/emerald metin rengidir; koyu dolgu için *Surface kullanın.
+  navySurface: '#1B2942',
+  emeraldSurface: '#0F5240',
   primary: '#FF6600',        // hız turuncusu: ana aksiyonlar, canlı takip
   primaryDark: '#E65C00',
-  primaryText: '#A33E00',    // turuncu zemin üstü/etiket metni
-  primarySoft: '#FFF1E8',
-  primarySoftBorder: '#FFD3B8',
-  navy: '#0D2137',           // logo laciverti: koyu kartlar, başlıklar
-  navySoft: '#1B3350',
-  emerald: '#0A4335',        // onay, başarı
-  emeraldMid: '#356758',
-  emeraldSoft: '#E3F4EE',
-  emeraldBadge: '#B8EEDA',
-  bg: '#F8FAFC',
-  card: '#FFFFFF',
-  cardTint: '#F2F3FF',
-  cardTint2: '#EAEDFF',
-  border: '#E2E8F0',
-  text: '#0F172A',
-  textMuted: '#64748B',
-  textSoft: '#94A3B8',
-  chip: '#F1F5F9',
-  danger: '#BA1A1A',
-  dangerSoft: '#FFDAD6',
-  infoSoft: '#D2E4FF',
+  primaryText: '#FF9150',    // turuncu zemin üstü/etiket metni
+  primarySoft: '#2A1A0F',
+  primarySoftBorder: '#5A2E0F',
+  navy: '#E2E8F0',           // logo laciverti: koyu kartlar, başlıklar
+  navySoft: '#CBD5E1',
+  emerald: '#5FD3AE',        // onay, başarı
+  emeraldMid: '#6FB8A0',
+  emeraldSoft: '#10291F',
+  emeraldBadge: '#164534',
+  bg: '#0B0F17',
+  card: '#151B26',
+  cardTint: '#1B2230',
+  cardTint2: '#232C3D',
+  border: '#283245',
+  text: '#F1F5F9',
+  textMuted: '#94A3B8',
+  textSoft: '#64748B',
+  chip: '#222B3A',
+  danger: '#FF6B6B',
+  dangerSoft: '#3A1717',
+  infoSoft: '#172A47',
 };
 
 export const fonts = {

@@ -338,7 +338,7 @@ const fr: Dict = {
         subtitle: 'Financement terminé',
         badge: '',
         description: "Le tour de parts d'Acil Destek s'est terminé avec succès.",
-        highlight: '204 investisseurs du monde entier ont acheté des parts !',
+        highlight: '',
       },
     },
   },

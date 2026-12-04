@@ -198,7 +198,7 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   muted: { fontFamily: fonts.regular, fontSize: 12, lineHeight: 17, color: colors.textMuted },
   userCard: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 14 },
-  avatar: { width: 56, height: 56, borderRadius: 28, backgroundColor: colors.primaryText, alignItems: 'center', justifyContent: 'center' },
+  avatar: { width: 56, height: 56, borderRadius: 28, backgroundColor: colors.primaryDark, alignItems: 'center', justifyContent: 'center' },
   name: { fontFamily: fonts.bold, fontSize: 18, color: colors.text },
   typePill: { alignSelf: 'flex-start', backgroundColor: colors.primarySoft, borderRadius: radius.full, paddingHorizontal: 10, paddingVertical: 3, marginTop: 6 },
   typePillText: { fontFamily: fonts.bold, fontSize: 11, color: colors.primaryText },

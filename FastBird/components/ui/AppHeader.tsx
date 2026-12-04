@@ -1,11 +1,14 @@
 import React from 'react';
-import { View, Text, StyleSheet, Pressable } from 'react-native';
+import { View, Text, StyleSheet, Pressable, Image } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
 import { useI18n, useDirIcons } from '../../i18n';
 import { Globe, ChevronDown, Bell, User, ArrowLeft } from 'lucide-react-native';
 import Logo from '../Logo';
 import { colors, fonts, radius } from '../../constants/theme';
+
+// Koyu zeminde yalnızca turuncu kuş (şeffaf PNG)
+const BIRD = require('../../assets/images/fastbird-bird.png');
 
 /**
  * Tüm ekranlarda ortak üst başlık: logo, sayfa adı, dil, bildirimler, profil.
@@ -17,21 +20,23 @@ export default function AppHeader({
   onBack,
 }: {
   title: string;
-  variant?: 'light' | 'brand';
+  variant?: 'light' | 'brand' | 'dark';
   onBack?: () => void;
 }) {
   const insets = useSafeAreaInsets();
   const lang = useI18n().lang.toUpperCase();
   const { Fwd, Back, Chev } = useDirIcons();
-  const brand = variant === 'brand';
-  const fg = brand ? '#FFFFFF' : colors.text;
-  const pillBg = brand ? 'rgba(255,255,255,0.2)' : colors.cardTint2;
+  const brand: boolean = false; // tüm ekranlar koyu başlık kullanır
+  void variant;
+  const dark = !brand;
+  const fg = brand || dark ? '#FFFFFF' : colors.text;
+  const pillBg = brand ? 'rgba(255,255,255,0.2)' : dark ? 'rgba(255,255,255,0.1)' : colors.cardTint2;
 
   return (
     <View
       style={[
         styles.wrap,
-        { paddingTop: insets.top + 8, backgroundColor: brand ? colors.primary : 'rgba(248,250,252,0.97)' },
+        { paddingTop: insets.top + 8, backgroundColor: brand ? colors.primary : colors.bg },
         !brand && styles.lightBorder,
       ]}
     >
@@ -42,11 +47,15 @@ export default function AppHeader({
       ) : null}
 
       <View style={[styles.logoChip, brand && styles.logoChipBrand]}>
-        <Logo width={86} height={30} />
+        {dark ? (
+          <Image source={BIRD} style={styles.bird} resizeMode="contain" accessibilityLabel="FastBird" />
+        ) : (
+          <Logo width={86} height={30} onLight />
+        )}
       </View>
 
       <View style={styles.titleBox}>
-        <Text style={[styles.brandLabel, { color: brand ? '#FFE3D1' : colors.primaryText }]}>FASTBIRD</Text>
+        <Text style={[styles.brandLabel, { color: brand ? '#FFE3D1' : dark ? colors.primary : colors.primaryText }]}>FASTBIRD</Text>
         <Text style={[styles.title, { color: fg }]} numberOfLines={1}>
           {title}
         </Text>
@@ -65,7 +74,7 @@ export default function AppHeader({
       {!onBack && (
         <Pressable style={[styles.round, brand && { backgroundColor: pillBg }]} onPress={() => router.push('/(tabs)/requests')}>
           <Bell size={20} color={fg} />
-          <View style={[styles.dot, brand && { backgroundColor: '#FFFFFF' }]} />
+          <View style={[styles.dot, brand && { backgroundColor: colors.card }]} />
         </Pressable>
       )}
 
@@ -89,6 +98,7 @@ const styles = StyleSheet.create({
   },
   lightBorder: { borderBottomWidth: 1, borderBottomColor: colors.border },
   logoChip: { borderRadius: radius.lg, paddingHorizontal: 4, paddingVertical: 2 },
+  bird: { width: 48, height: 36 },
   logoChipBrand: { backgroundColor: '#FFFFFF', paddingHorizontal: 6, paddingVertical: 4 },
   titleBox: { flex: 1, minWidth: 0 },
   brandLabel: { fontFamily: fonts.bold, fontSize: 10, letterSpacing: 1 },

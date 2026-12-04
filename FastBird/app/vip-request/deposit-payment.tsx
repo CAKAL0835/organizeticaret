@@ -1,3 +1,4 @@
+import { colors } from '../../constants/theme';
 import React, { useRef, useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, Pressable, Alert, ActivityIndicator } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -238,7 +239,7 @@ const styles = StyleSheet.create({
   paymentMethodText: {
     fontSize: 14,
     fontWeight: '600',
-    color: '#64748b',
+    color: colors.textMuted,
   },
   paymentMethodTextActive: {
     color: '#ffffff',
@@ -266,7 +267,7 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   bankInfoBox: {
-    backgroundColor: '#e3f2fd',
+    backgroundColor: colors.infoSoft,
     padding: 16,
     borderRadius: 12,
     marginBottom: 16,
@@ -274,12 +275,12 @@ const styles = StyleSheet.create({
   bankInfoTitle: {
     fontSize: 16,
     fontWeight: 'bold',
-    color: '#0d47a1',
+    color: '#8AB4F8',
     marginBottom: 8,
   },
   bankInfoText: {
     fontSize: 14,
-    color: '#1565c0',
+    color: '#8AB4F8',
     marginBottom: 4,
   },
   transferNote: {
@@ -322,6 +323,6 @@ const styles = StyleSheet.create({
   payButtonText: {
     fontSize: 18,
     fontWeight: 'bold',
-    color: '#000000',
+    color: colors.text,
   },
 });

@@ -338,7 +338,7 @@ const de: Dict = {
         subtitle: 'Finanzierung abgeschlossen',
         badge: '',
         description: 'Die Anteilsrunde von Acil Destek wurde erfolgreich abgeschlossen.',
-        highlight: '204 Investoren weltweit haben Anteile gekauft!',
+        highlight: '',
       },
     },
   },

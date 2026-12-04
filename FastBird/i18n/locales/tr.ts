@@ -340,7 +340,7 @@ const tr = {
         subtitle: 'Fonlama Tamamlandı',
         badge: '',
         description: 'Acil Destek hisse turu başarıyla tamamlandı.',
-        highlight: 'Dünya çapında 204 yatırımcı hisselerini satın aldı!',
+        highlight: '',
       },
     },
   },

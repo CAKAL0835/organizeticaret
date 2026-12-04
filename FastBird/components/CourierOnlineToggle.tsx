@@ -84,8 +84,8 @@ const styles = StyleSheet.create({
     padding: 16,
     borderRadius: radius.xl,
   },
-  cardOnline: { backgroundColor: colors.emerald },
-  cardOffline: { backgroundColor: colors.navy },
+  cardOnline: { backgroundColor: colors.emeraldSurface },
+  cardOffline: { backgroundColor: colors.navySurface },
   title: { color: '#ffffff', fontFamily: fonts.bold, fontSize: 16 },
   subtitle: { color: '#CBD5E1', fontFamily: fonts.regular, fontSize: 13, marginTop: 2 },
 });

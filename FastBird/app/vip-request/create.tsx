@@ -122,7 +122,7 @@ export default function VipRequestCreate() {
             const on = segment === s.id;
             return (
               <Pressable key={s.id} style={[card, styles.segment, !on && { backgroundColor: colors.cardTint }]} onPress={() => setSegment(s.id)}>
-                <LinearGradient colors={['#334155', colors.navy]} style={styles.segmentImg}>
+                <LinearGradient colors={['#334155', colors.navySurface]} style={styles.segmentImg}>
                   <s.Icon size={34} color="#CBD5E1" />
                 </LinearGradient>
                 <View style={{ flex: 1, gap: 4 }}>
@@ -207,7 +207,7 @@ export default function VipRequestCreate() {
               </View>
             </View>
             <View style={styles.routeRow}>
-              <View style={[styles.routeDot, { backgroundColor: colors.emerald }]} />
+              <View style={[styles.routeDot, { backgroundColor: colors.emeraldSurface }]} />
               <View style={{ flex: 1 }}>
                 <Text style={[styles.routeLabel, { color: colors.emerald }]}>{t.vip.dropoffLabel}</Text>
                 <View style={styles.inputBox}>
@@ -313,10 +313,10 @@ const styles = StyleSheet.create({
   inputBox: { flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: colors.cardTint, borderRadius: radius.lg, paddingHorizontal: 12, height: 46 },
   input: { flex: 1, fontFamily: fonts.medium, fontSize: 14, color: colors.text },
   timeBtn: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, backgroundColor: colors.cardTint2, borderRadius: radius.lg, height: 44 },
-  timeBtnOn: { backgroundColor: colors.navy },
+  timeBtnOn: { backgroundColor: colors.navySurface },
   timeText: { fontFamily: fonts.semibold, fontSize: 13, color: colors.navy },
 
-  priceCard: { backgroundColor: colors.navy, borderRadius: radius.xl, padding: 16, gap: 14, marginTop: 8, ...shadows.sheet },
+  priceCard: { backgroundColor: colors.navySurface, borderRadius: radius.xl, padding: 16, gap: 14, marginTop: 8, ...shadows.sheet },
   priceLabel: { fontFamily: fonts.bold, fontSize: 11, color: '#9DD1BE', letterSpacing: 0.5 },
   price: { fontFamily: fonts.extrabold, fontSize: 30, color: '#FFFFFF' },
   priceNote: { fontFamily: fonts.regular, fontSize: 12, lineHeight: 17, color: '#CBD5E1' },

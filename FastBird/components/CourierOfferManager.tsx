@@ -241,7 +241,7 @@ export default function CourierOfferManager() {
       <View style={styles.screen}>
         <View style={[styles.topBar, { paddingTop: insets.top + 10 }]}>
           <View style={styles.logoChip}>
-            <Logo width={86} height={30} />
+            <Logo width={86} height={30} onLight />
           </View>
           <View style={{ flex: 1 }}>
             <Text style={styles.topLabel}>FASTBIRD</Text>
@@ -298,7 +298,7 @@ export default function CourierOfferManager() {
               <View style={styles.routeTrack}>
                 <View style={[styles.routeDot, { backgroundColor: colors.primary }]} />
                 <View style={styles.routeLine} />
-                <View style={[styles.routeDot, { backgroundColor: colors.emerald }]} />
+                <View style={[styles.routeDot, { backgroundColor: colors.emeraldSurface }]} />
               </View>
               <View style={{ flex: 1, gap: 12 }}>
                 <View>
@@ -390,7 +390,7 @@ const styles = StyleSheet.create({
   commission: { flexDirection: 'row', alignItems: 'center', gap: 4, backgroundColor: colors.emeraldBadge, borderRadius: radius.full, paddingHorizontal: 10, paddingVertical: 5 },
   commissionText: { fontFamily: fonts.bold, fontSize: 13, color: colors.emerald },
   keepText: { fontFamily: fonts.semibold, fontSize: 12, color: colors.emeraldMid },
-  acceptBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10, backgroundColor: colors.emeraldMid, borderRadius: radius.xl, height: 64, ...shadows.float },
+  acceptBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10, backgroundColor: colors.emeraldSurface, borderRadius: radius.xl, height: 64, ...shadows.float },
   acceptText: { fontFamily: fonts.extrabold, fontSize: 17, color: '#FFFFFF', letterSpacing: 0.3 },
   passBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, backgroundColor: colors.cardTint2, borderRadius: radius.xl, height: 54 },
   passText: { fontFamily: fonts.semibold, fontSize: 15, color: colors.navySoft },

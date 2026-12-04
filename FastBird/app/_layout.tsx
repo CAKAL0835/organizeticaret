@@ -58,7 +58,7 @@ export default function RootLayout() {
 
   return (
     <I18nProvider>
-      <Stack screenOptions={{ headerShown: false }}>
+      <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: '#0B0F17' } }}>
         <Stack.Screen name="index" options={{ headerShown: false }} />
         <Stack.Screen name="onboarding" options={{ headerShown: false, animation: 'fade' }} />
         <Stack.Screen name="ai-assistant" options={{ headerShown: false }} />
@@ -76,7 +76,7 @@ export default function RootLayout() {
       </Stack>
       <CourierOfferManager />
       <AuthGate />
-      <StatusBar style="dark" />
+      <StatusBar style="light" />
     </I18nProvider>
   );
 }

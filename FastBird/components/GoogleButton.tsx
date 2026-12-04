@@ -45,7 +45,7 @@ export default function GoogleButton({ mode }: { mode: 'login' | 'register' }) {
         <View style={styles.line} />
       </View>
       <Pressable style={[styles.btn, busy && { opacity: 0.6 }]} onPress={press} disabled={busy}>
-        {busy ? <ActivityIndicator color={colors.text} /> : <GoogleG />}
+        {busy ? <ActivityIndicator color='#1F2937' /> : <GoogleG />}
         <Text style={styles.text}>{mode === 'login' ? t.social.signInGoogle : t.social.signUpGoogle}</Text>
       </Pressable>
     </View>
@@ -68,5 +68,5 @@ const styles = StyleSheet.create({
     borderRadius: radius.lg,
     ...shadows.card,
   },
-  text: { fontFamily: fonts.semibold, fontSize: 15, color: colors.text },
+  text: { fontFamily: fonts.semibold, fontSize: 15, color: '#1F2937' },
 });

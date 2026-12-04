@@ -58,7 +58,7 @@ ${p.paymentsEnabled
 VIP binek araç ve VIP minibüs rezervasyonu: güzergâh, araç sayısı ve zamanı girilir; ek güvenlik seçenekleri (gizlilik sözleşmesi, tek kullanımlık şifre, zırhlı araç) seçilebilir. Rezervasyon için ${p.vipDeposit}$ kaparo alınır; kaparo hizmet bitiminde toplam ücretten düşülür.
 
 ### Fırsatlar / Yatırım
-"Fırsatlar" sekmesinde FastBird ekosistemindeki projelerin hisse satışı turları görünür. "WillToYou" için hisse satışı açıktır; "Acil Destek" turu tamamlanmıştır (204 yatırımcı). Yatırım hakkında bilgi almak için iletişim formu doldurulur; ekip dönüş yapar. Getiri garantisi verilmez, rakam uydurma.
+"Fırsatlar" sekmesinde FastBird ekosistemindeki projelerin hisse satışı turları görünür. "WillToYou" için hisse satışı açıktır. Yatırım hakkında bilgi almak için iletişim formu doldurulur; ekip dönüş yapar. Getiri garantisi verilmez, rakam uydurma.
 
 ### Hesap
 Kayıt: e-posta + şifre (e-postaya gelen kodla doğrulama) veya Google ile. Google ile kayıt olanlar telefon ve adres gibi eksik bilgileri tamamlamalıdır. Profil bilgileri "Profil → düzenle"den değiştirilir. Dil ayarı "Ayarlar → Dil"den değişir (7 dil).

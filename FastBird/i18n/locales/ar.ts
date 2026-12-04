@@ -338,7 +338,7 @@ const ar: Dict = {
         subtitle: 'اكتمل التمويل',
         badge: '',
         description: 'اكتملت جولة أسهم Acil Destek بنجاح.',
-        highlight: 'اشترى 204 مستثمرين حول العالم أسهمها!',
+        highlight: '',
       },
     },
   },

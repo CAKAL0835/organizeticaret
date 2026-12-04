@@ -6,19 +6,22 @@ interface LogoProps {
   height?: number;
   style?: ViewStyle;
   withFrame?: boolean;
+  onLight?: boolean;
   /** Eski kullanım için; yok sayılır. */
   size?: string;
   /** Eski kullanım için; yok sayılır. */
   color?: string;
 }
 
+// Koyu zeminde yazı açık renk; beyaz kutu içinde (onLight) orijinal logo kullanılır
 const LOGO = require('../assets/images/fastbird-logo.png');
+const LOGO_DARK = require('../assets/images/fastbird-logo-dark.png');
 
 /** FastBird — Hızlı Kuş resmi logosu */
-export default function Logo({ width = 120, height = 50, style, withFrame = false }: LogoProps) {
+export default function Logo({ width = 120, height = 50, style, withFrame = false, onLight = false }: LogoProps) {
   const logo = (
     <Image
-      source={LOGO}
+      source={onLight || withFrame ? LOGO : LOGO_DARK}
       style={[{ width, height }, style as any]}
       resizeMode="contain"
       accessibilityLabel="FastBird - Hızlı Kuş"

@@ -13,15 +13,16 @@ export default function TabLayout() {
       screenOptions={{
         headerShown: false,
         tabBarStyle: {
-          backgroundColor: '#FFFFFF',
+          backgroundColor: colors.card,
           borderTopColor: colors.border,
           height: Platform.OS === 'ios' ? 86 : 68,
           paddingBottom: Platform.OS === 'ios' ? 26 : 10,
           paddingTop: 8,
         },
         tabBarActiveTintColor: colors.primary,
-        tabBarInactiveTintColor: colors.text,
+        tabBarInactiveTintColor: colors.textMuted,
         tabBarLabelStyle: { fontSize: 11, fontFamily: fonts.semibold },
+        tabBarAllowFontScaling: false,
       }}
     >
       <Tabs.Screen
@@ -61,7 +62,7 @@ export default function TabLayout() {
       onPress={() => router.push('/ai-assistant' as any)}
       style={{
         position: 'absolute', end: 16, bottom: (Platform.OS === 'ios' ? 86 : 68) + 14, width: 54, height: 54, borderRadius: 27,
-        backgroundColor: colors.navy, alignItems: 'center', justifyContent: 'center',
+        backgroundColor: colors.navySurface, alignItems: 'center', justifyContent: 'center',
         shadowColor: '#000', shadowOpacity: 0.25, shadowRadius: 8, shadowOffset: { width: 0, height: 4 }, elevation: 6,
       }}
     >

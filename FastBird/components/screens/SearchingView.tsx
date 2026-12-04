@@ -239,7 +239,7 @@ export default function SearchingView({ requestId }: { requestId: string }) {
   return (
     <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
       {/* Canlı radar */}
-      <LinearGradient colors={['#13304F', colors.navy]} style={styles.radar}>
+      <LinearGradient colors={['#13304F', colors.navySurface]} style={styles.radar}>
         <Svg width="100%" height="100%" style={StyleSheet.absoluteFill} viewBox="0 0 360 170" preserveAspectRatio="xMidYMid slice">
           {[30, 60, 90, 120].map((r) => (
             <Circle key={r} cx="180" cy="95" r={r} stroke="rgba(255,102,0,0.28)" strokeWidth="1.5" fill="none" />
@@ -290,7 +290,7 @@ export default function SearchingView({ requestId }: { requestId: string }) {
           <View style={styles.routeTrack}>
             <View style={[styles.routeDot, { backgroundColor: colors.primary }]} />
             <View style={styles.routeLine} />
-            <View style={[styles.routeDot, { backgroundColor: colors.emerald }]} />
+            <View style={[styles.routeDot, { backgroundColor: colors.emeraldSurface }]} />
           </View>
           <View style={{ flex: 1, gap: 14 }}>
             <View>
@@ -389,7 +389,7 @@ export default function SearchingView({ requestId }: { requestId: string }) {
           {request.status === 'accepted' ? (
             <View style={[styles.row, { alignSelf: 'stretch', gap: 10 }]}>
               <Pressable
-                style={[styles.halfBtn, { backgroundColor: colors.emerald }]}
+                style={[styles.halfBtn, { backgroundColor: colors.emeraldSurface }]}
                 disabled={busy}
                 onPress={() => handleAgreement(true)}
               >
@@ -466,7 +466,7 @@ const styles = StyleSheet.create({
   muted: { fontFamily: fonts.regular, fontSize: 13, color: colors.textMuted, lineHeight: 18 },
 
   radar: { height: 170, borderRadius: radius.xl, padding: 12, justifyContent: 'space-between', overflow: 'hidden', ...shadows.float },
-  radarPill: { flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: 'rgba(255,255,255,0.92)', borderRadius: radius.full, paddingHorizontal: 10, paddingVertical: 5, flexShrink: 1 },
+  radarPill: { flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: colors.card, borderRadius: radius.full, paddingHorizontal: 10, paddingVertical: 5, flexShrink: 1 },
   radarPillText: { fontFamily: fonts.bold, fontSize: 11, color: colors.text, letterSpacing: 0.3, flexShrink: 1 },
   liveDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: colors.primary },
   radarDark: { flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: 'rgba(13,33,55,0.85)', borderRadius: radius.md, paddingHorizontal: 10, paddingVertical: 6 },
@@ -484,7 +484,7 @@ const styles = StyleSheet.create({
   routeText: { fontFamily: fonts.medium, fontSize: 15, color: colors.text, marginTop: 2 },
   metaBar: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, alignItems: 'center', justifyContent: 'space-between', backgroundColor: colors.cardTint, borderRadius: radius.lg, padding: 10, marginTop: 16 },
   metaText: { fontFamily: fonts.semibold, fontSize: 13, color: colors.text },
-  tariff: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', flexShrink: 1, gap: 4, backgroundColor: '#FFFFFF', borderRadius: radius.md, paddingHorizontal: 8, paddingVertical: 4 },
+  tariff: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', flexShrink: 1, gap: 4, backgroundColor: colors.card, borderRadius: radius.md, paddingHorizontal: 8, paddingVertical: 4 },
   tariffLabel: { fontFamily: fonts.semibold, fontSize: 11, color: colors.primaryText },
   tariffValue: { fontFamily: fonts.bold, fontSize: 12, color: colors.text },
 
@@ -499,10 +499,10 @@ const styles = StyleSheet.create({
   queueName: { fontFamily: fonts.semibold, fontSize: 15, color: colors.text },
   queueKm: { fontFamily: fonts.medium, fontSize: 12, color: colors.textSoft },
   queueStatus: { fontFamily: fonts.regular, fontSize: 12, color: colors.textMuted, marginTop: 1 },
-  rankPill: { backgroundColor: colors.primaryText, borderRadius: radius.sm, paddingHorizontal: 8, paddingVertical: 3 },
+  rankPill: { backgroundColor: colors.primaryDark, borderRadius: radius.sm, paddingHorizontal: 8, paddingVertical: 3 },
   rankText: { fontFamily: fonts.bold, fontSize: 11, color: '#FFFFFF' },
 
-  successIcon: { width: 68, height: 68, borderRadius: 34, backgroundColor: colors.emerald, alignItems: 'center', justifyContent: 'center' },
+  successIcon: { width: 68, height: 68, borderRadius: 34, backgroundColor: colors.emeraldSurface, alignItems: 'center', justifyContent: 'center' },
   courierName: { fontFamily: fonts.bold, fontSize: 18, color: colors.primaryText },
   primaryBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, alignSelf: 'stretch', backgroundColor: colors.primary, borderRadius: radius.xl, height: 52, ...shadows.glow },
   primaryBtnText: { fontFamily: fonts.bold, fontSize: 15, color: '#FFFFFF' },

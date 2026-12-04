@@ -1,3 +1,4 @@
+import { colors } from '../constants/theme';
 import React, { useState } from 'react';
 import {
   View,
@@ -101,7 +102,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
   },
   tooltipContainer: {
-    backgroundColor: '#ffffff',
+    backgroundColor: colors.card,
     borderRadius: 12,
     padding: 20,
     maxWidth: '90%',
@@ -113,7 +114,7 @@ const styles = StyleSheet.create({
   },
   tooltipText: {
     fontSize: 16,
-    color: '#333',
+    color: colors.text,
     textAlign: 'center',
     marginBottom: 20,
     lineHeight: 22,
@@ -134,10 +135,10 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   dontShowButton: {
-    backgroundColor: '#e0e0e0',
+    backgroundColor: colors.chip,
   },
   dontShowButtonText: {
-    color: '#666',
+    color: colors.textMuted,
     fontSize: 14,
     fontWeight: '500',
   },

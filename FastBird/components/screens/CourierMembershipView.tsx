@@ -115,7 +115,7 @@ export default function CourierMembershipView() {
       </View>
 
       {/* Banner */}
-      <LinearGradient colors={['#13304F', colors.navy]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.banner}>
+      <LinearGradient colors={['#13304F', colors.navySurface]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.banner}>
         <MotorcycleIcon size={64} color="rgba(255,255,255,0.18)" />
         <View style={styles.bannerRow}>
           <View style={styles.row}>
@@ -174,7 +174,7 @@ export default function CourierMembershipView() {
               </View>
             )}
             <View style={styles.row}>
-              <View style={[styles.pkgIcon, sel && { backgroundColor: colors.primaryText }]}>
+              <View style={[styles.pkgIcon, sel && { backgroundColor: colors.primaryDark }]}>
                 {PKG_ICONS[id]({ size: 22, color: sel ? '#FFFFFF' : colors.navy })}
               </View>
               <View style={{ flex: 1 }}>
@@ -307,7 +307,7 @@ const styles = StyleSheet.create({
   pillText: { fontFamily: fonts.bold, fontSize: 11, color: colors.primaryText, letterSpacing: 0.4 },
   heroText: { fontFamily: fonts.regular, fontSize: 14, lineHeight: 21, color: colors.textMuted, marginTop: 8 },
   stats: { flexDirection: 'row', gap: 8, marginTop: 14 },
-  stat: { flex: 1, backgroundColor: 'rgba(255,255,255,0.7)', borderRadius: radius.lg, padding: 10, alignItems: 'center', gap: 2 },
+  stat: { flex: 1, backgroundColor: colors.card, borderRadius: radius.lg, padding: 10, alignItems: 'center', gap: 2 },
   statTitle: { fontFamily: fonts.bold, fontSize: 12, color: colors.text, textAlign: 'center' },
   statSub: { fontFamily: fonts.regular, fontSize: 11, color: colors.textMuted },
 
@@ -325,7 +325,7 @@ const styles = StyleSheet.create({
   sectionHead: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 4 },
   pkg: { padding: 14 },
   pkgSelected: { borderColor: colors.primary, borderWidth: 1.5, backgroundColor: colors.primarySoft },
-  popular: { position: 'absolute', top: -11, alignSelf: 'center', backgroundColor: colors.primaryText, borderRadius: radius.full, paddingHorizontal: 12, paddingVertical: 3 },
+  popular: { position: 'absolute', top: -11, alignSelf: 'center', backgroundColor: colors.primaryDark, borderRadius: radius.full, paddingHorizontal: 12, paddingVertical: 3 },
   popularText: { fontFamily: fonts.bold, fontSize: 10, color: '#FFFFFF', letterSpacing: 0.4 },
   pkgIcon: { width: 44, height: 44, borderRadius: radius.lg, backgroundColor: colors.cardTint2, alignItems: 'center', justifyContent: 'center' },
   pkgTitle: { fontFamily: fonts.semibold, fontSize: 15, color: colors.text },
@@ -336,7 +336,7 @@ const styles = StyleSheet.create({
   radioOn: { backgroundColor: colors.primary },
 
   freeCard: { flexDirection: 'row', gap: 12, backgroundColor: colors.emeraldSoft, borderRadius: radius.xl, padding: 14 },
-  freeIcon: { width: 40, height: 40, borderRadius: 20, backgroundColor: colors.emerald, alignItems: 'center', justifyContent: 'center' },
+  freeIcon: { width: 40, height: 40, borderRadius: 20, backgroundColor: colors.emeraldSurface, alignItems: 'center', justifyContent: 'center' },
   freeTitle: { fontFamily: fonts.bold, fontSize: 15, color: colors.text },
   freeText: { fontFamily: fonts.regular, fontSize: 12, lineHeight: 17, color: colors.textMuted, marginTop: 4 },
 

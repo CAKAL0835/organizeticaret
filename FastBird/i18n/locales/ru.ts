@@ -338,7 +338,7 @@ const ru: Dict = {
         subtitle: 'Финансирование завершено',
         badge: '',
         description: 'Раунд продажи долей Acil Destek успешно завершён.',
-        highlight: '204 инвестора со всего мира купили доли!',
+        highlight: '',
       },
     },
   },

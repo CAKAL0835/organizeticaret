@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { View, Text, StyleSheet, Pressable, ScrollView, ImageBackground } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
-import { Sparkles, Users, Zap, ArrowRight, CircleCheck, BadgeCheck, Trophy, Scale, ChevronRight, Rocket } from 'lucide-react-native';
+import { Sparkles, Zap, ArrowRight, CircleCheck, Scale, ChevronRight, Rocket } from 'lucide-react-native';
 import { PERKS, InvestmentRound } from '../../constants/opportunities';
 import { investmentService, Round } from '../../services/payments';
 import { colors, fonts, radius, shadows, card, type } from '../../constants/theme';
@@ -37,13 +37,11 @@ export default function OpportunitiesView() {
     ).catch(() => setRounds([]));
   }, []);
   const open = rounds.filter((r) => r.status === 'open');
-  const completed = rounds.filter((r) => r.status === 'completed');
-  const totalInvestors = rounds.reduce((n, r) => n + (r.investorCount ?? 0), 0);
 
   return (
     <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
       {/* Hero */}
-      <LinearGradient colors={['#2F6B57', colors.emerald]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.hero}>
+      <LinearGradient colors={['#2F6B57', colors.emeraldSurface]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.hero}>
         <View style={styles.heroPill}>
           <Sparkles size={12} color="#FFFFFF" />
           <Text style={styles.heroPillText}>{t.opps.pill}</Text>
@@ -51,17 +49,6 @@ export default function OpportunitiesView() {
         <Text style={styles.heroTitle}>{t.opps.title}</Text>
         <Text style={styles.heroText}>{t.opps.text}</Text>
         <View style={styles.heroStats}>
-          {totalInvestors > 0 && (
-            <View style={styles.heroStat}>
-              <View style={styles.heroStatIcon}>
-                <Users size={18} color="#FFB596" />
-              </View>
-              <View style={{ alignSelf: 'stretch' }}>
-                <Text style={styles.heroStatLabel} numberOfLines={2}>{t.opps.partners}</Text>
-                <Text style={styles.heroStatValue} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{fmt(t.opps.investors, { count: totalInvestors })}</Text>
-              </View>
-            </View>
-          )}
           <View style={styles.heroStat}>
             <View style={styles.heroStatIcon}>
               <Rocket size={18} color="#9DD1BE" />
@@ -92,7 +79,7 @@ export default function OpportunitiesView() {
           <View style={[card, { overflow: 'hidden' }]}>
             <ImageBackground source={r.imageUrl ? { uri: r.imageUrl } : undefined} style={styles.cover}>
               <LinearGradient
-                colors={r.imageUrl ? ['rgba(13,33,55,0.1)', 'rgba(13,33,55,0.9)'] : ['#1B3350', colors.navy, '#5A2A0E']}
+                colors={r.imageUrl ? ['rgba(13,33,55,0.1)', 'rgba(13,33,55,0.9)'] : ['#1B3350', colors.navySurface, '#5A2A0E']}
                 start={{ x: 0, y: 0 }}
                 end={{ x: 1, y: 1 }}
                 style={styles.coverInner}
@@ -147,7 +134,7 @@ export default function OpportunitiesView() {
                   </View>
                   <View style={styles.track}>
                     <LinearGradient
-                      colors={[colors.emeraldMid, colors.primary]}
+                      colors={[colors.emeraldSurface, colors.primary]}
                       start={{ x: 0, y: 0 }}
                       end={{ x: 1, y: 0 }}
                       style={[styles.fill, { width: `${r.fundedPercent}%` }]}
@@ -179,32 +166,6 @@ export default function OpportunitiesView() {
           </View>
         </View>
       ))}
-
-      {/* Tamamlanan */}
-      {completed.length > 0 && (
-        <View style={{ gap: 10 }}>
-          <View style={styles.sectionHead}>
-            <Text style={type.h2}>{t.opps.fundedProjects}</Text>
-            <View style={styles.row}>
-              <BadgeCheck size={16} color={colors.emeraldMid} />
-              <Text style={styles.done}>{t.opps.done}</Text>
-            </View>
-          </View>
-          {completed.map((r) => (
-            <View key={r.id} style={styles.completedCard}>
-              {!!(rt(r.id)?.highlight || r.highlight) && (
-                <View style={styles.highlight}>
-                  <Trophy size={16} color={colors.emerald} />
-                  <Text style={styles.highlightText}>{rt(r.id)?.highlight || r.highlight}</Text>
-                </View>
-              )}
-              <Text style={styles.roundDone}>{t.opps.roundDone}</Text>
-              <Text style={type.h2}>{r.title}</Text>
-              <Text style={[styles.desc, { marginTop: 4 }]}>{rt(r.id)?.description ?? r.description}</Text>
-            </View>
-          ))}
-        </View>
-      )}
 
       {PERKS.length > 0 && (
         <View style={{ gap: 10 }}>
